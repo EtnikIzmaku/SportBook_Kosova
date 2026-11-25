@@ -1,0 +1,24 @@
+﻿# IDE
+.idea/
+*.iml
+
+# Java / Maven
+backend/target/
+*.class
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local Spring configuration
+backend/src/main/resources/application-local.properties
+
