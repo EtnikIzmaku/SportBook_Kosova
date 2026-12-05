@@ -1,0 +1,40 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram id="sportbook-layers" name="SportBook Kosova Layers">
+    <mxGraphModel dx="925" dy="607" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="presentation" value="Presentation Layer (UI)&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;React + Vite&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="480" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="application" value="Application Layer (Service)&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;controllers, DTO &amp;ndash; package presentation&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="100" y="100" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="domain" value="Domain Layer (Business Logic)&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;services, models &amp;ndash; package business&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="160" y="160" width="360" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="data" value="Data Access Layer (Persistence)&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;repositories, MySQL &amp;ndash; package data&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="220" y="220" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="40" y="320" width="480" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="Legend" style="text;html=1;verticalAlign=middle;fontColor=#000000;fontFamily=Arial;fontSize=14;align=center;fillColor=#FFFFFF;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="52" y="310" width="64" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="64" y="348" width="46" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-layer" value="Layer" style="text;html=1;verticalAlign=middle;fontColor=#000000;fontFamily=Arial;fontSize=14;align=left;" parent="1" vertex="1">
+          <mxGeometry x="126" y="350" width="80" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-below" value="&lt;i&gt;Directly&lt;br&gt;below&lt;/i&gt;" style="text;html=1;verticalAlign=middle;fontColor=#000000;fontFamily=Arial;fontSize=14;align=center;" parent="1" vertex="1">
+          <mxGeometry x="270" y="340" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-uses" value="Uses" style="text;html=1;verticalAlign=middle;fontColor=#000000;fontFamily=Arial;fontSize=14;align=left;" parent="1" vertex="1">
+          <mxGeometry x="370" y="350" width="80" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
