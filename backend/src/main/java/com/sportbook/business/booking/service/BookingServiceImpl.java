@@ -5,6 +5,7 @@ import com.sportbook.data.booking.entity.BookingEntity;
 import com.sportbook.data.booking.mapper.BookingMapper;
 import com.sportbook.data.booking.repository.BookingRepository;
 import java.time.LocalDateTime;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +25,16 @@ public class BookingServiceImpl implements BookingService {
         this.bookingMapper = bookingMapper;
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Booking> getBookingsForUser(int userID) {
+        if (userID <= 0) {
+            throw new IllegalArgumentException("userID must be positive");
+        }
+        return bookingRepository.findBookingsForUser(userID).stream()
+                .map(bookingMapper::toModel)
+                .toList();
+    }
     @Override
     @Transactional
     public Booking createBooking(int userID, int courtID,
