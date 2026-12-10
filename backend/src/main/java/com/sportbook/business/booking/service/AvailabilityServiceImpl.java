@@ -1,19 +1,13 @@
 package com.sportbook.business.booking.service;
 
 import com.sportbook.business.booking.model.TimeSlot;
-import com.sportbook.business.facility.model.Court;
 import com.sportbook.business.facility.model.OperatingSchedule;
 import com.sportbook.business.facility.model.ScheduleType;
+import com.sportbook.business.facility.service.ScheduleService;
 import com.sportbook.data.booking.entity.BookingEntity;
 import com.sportbook.data.booking.repository.BookingRepository;
-import com.sportbook.data.facility.entity.CourtEntity;
-import com.sportbook.data.facility.mapper.CourtMapper;
-import com.sportbook.data.facility.mapper.OperatingScheduleMapper;
-import com.sportbook.data.facility.repository.CourtRepository;
-import com.sportbook.data.facility.repository.OperatingScheduleRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -23,22 +17,11 @@ import org.springframework.stereotype.Service;
 public class AvailabilityServiceImpl implements AvailabilityService {
 
     private final BookingRepository bookingRepository;
-    private final CourtRepository courtRepository;
-    private final OperatingScheduleRepository scheduleRepository;
-    private final CourtMapper courtMapper;
-    private final OperatingScheduleMapper scheduleMapper;
+    private final ScheduleService scheduleService;
 
-    public AvailabilityServiceImpl(
-            BookingRepository bookingRepository,
-            CourtRepository courtRepository,
-            OperatingScheduleRepository scheduleRepository,
-            CourtMapper courtMapper,
-            OperatingScheduleMapper scheduleMapper) {
+    public AvailabilityServiceImpl(BookingRepository bookingRepository, ScheduleService scheduleService) {
         this.bookingRepository = bookingRepository;
-        this.courtRepository = courtRepository;
-        this.scheduleRepository = scheduleRepository;
-        this.courtMapper = courtMapper;
-        this.scheduleMapper = scheduleMapper;
+        this.scheduleService = scheduleService;
     }
 
     @Override
@@ -47,18 +30,7 @@ public class AvailabilityServiceImpl implements AvailabilityService {
             throw new IllegalArgumentException("A valid court and date are required");
         }
 
-        CourtEntity courtEntity = courtRepository.findById(courtID)
-                .orElseThrow(() -> new IllegalArgumentException("Court not found: " + courtID));
-        Court court = courtMapper.toModel(courtEntity);
-        if (!court.isBookable()) {
-            return List.of();
-        }
-
-        List<OperatingSchedule> schedules = scheduleRepository.findByCourtID(courtID).stream()
-                .map(scheduleMapper::toModel)
-                .filter(schedule -> schedule.appliesTo(date))
-                .toList();
-
+        List<OperatingSchedule> schedules = scheduleService.getOperatingHours(courtID, date);
         List<Window> available = schedules.stream()
                 .filter(schedule -> schedule.getScheduleType() == ScheduleType.REGULAR)
                 .map(schedule -> new Window(
@@ -67,22 +39,12 @@ public class AvailabilityServiceImpl implements AvailabilityService {
                 .toList();
 
         List<Window> blocked = new ArrayList<>();
-        for (OperatingSchedule schedule : schedules) {
-            if (schedule.getScheduleType() == ScheduleType.CLOSURE) {
-                LocalDateTime closureStart = schedule.getStartTime() == null
-                        ? date.atStartOfDay() : date.atTime(schedule.getStartTime());
-                LocalDateTime closureEnd = schedule.getEndTime() == null
-                        ? date.plusDays(1).atStartOfDay() : date.atTime(schedule.getEndTime());
-                blocked.add(new Window(closureStart, closureEnd));
-            }
-        }
         for (BookingEntity booking : bookingRepository.findActiveOverlappingBookings(
                 courtID, date.atStartOfDay(), date.plusDays(1).atStartOfDay())) {
             blocked.add(new Window(booking.getStartDateTime(), booking.getEndDateTime()));
         }
 
-        List<Window> free = subtract(available, blocked);
-        return free.stream()
+        return subtract(available, blocked).stream()
                 .filter(window -> window.start().toLocalDate().equals(date)
                         && window.end().toLocalDate().equals(date))
                 .map(window -> new TimeSlot(window.start().toLocalTime(), window.end().toLocalTime()))
