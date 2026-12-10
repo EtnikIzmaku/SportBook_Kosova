@@ -78,6 +78,23 @@ public class Booking {
                 cancellationReason);
     }
 
+    public void confirm() {
+        if (status != BookingStatus.PENDING) {
+            throw new IllegalStateException("Only a pending booking can be confirmed");
+        }
+        status = BookingStatus.CONFIRMED;
+    }
+
+    public void complete(LocalDateTime completedAt) {
+        Objects.requireNonNull(completedAt, "completedAt must not be null");
+        if (status != BookingStatus.CONFIRMED) {
+            throw new IllegalStateException("Only a confirmed booking can be completed");
+        }
+        if (completedAt.isBefore(endDateTime)) {
+            throw new IllegalStateException("A booking cannot be completed before its end time");
+        }
+        status = BookingStatus.COMPLETED;
+    }
     public void cancel(String reason) {
         if (status == BookingStatus.CANCELLED) {
             throw new IllegalStateException("Booking is already cancelled");
