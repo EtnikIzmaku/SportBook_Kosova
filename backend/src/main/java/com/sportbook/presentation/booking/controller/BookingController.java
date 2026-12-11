@@ -3,17 +3,16 @@ package com.sportbook.presentation.booking.controller;
 import com.sportbook.business.booking.model.Booking;
 import com.sportbook.business.booking.service.AvailabilityService;
 import com.sportbook.business.booking.service.BookingService;
-import com.sportbook.common.security.User;
+import com.sportbook.common.security.CurrentUser;
 import com.sportbook.presentation.booking.dto.AvailabilityResponse;
 import com.sportbook.presentation.booking.dto.BookingRequest;
 import com.sportbook.presentation.booking.dto.BookingResponse;
 import com.sportbook.presentation.booking.dto.TimeSlotResponse;
+import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,7 +22,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/bookings")
@@ -32,25 +30,28 @@ public class BookingController {
 
     private final BookingService bookingService;
     private final AvailabilityService availabilityService;
+    private final CurrentUser currentUser;
 
-    public BookingController(BookingService bookingService, AvailabilityService availabilityService) {
+    public BookingController(
+            BookingService bookingService,
+            AvailabilityService availabilityService,
+            CurrentUser currentUser) {
         this.bookingService = bookingService;
         this.availabilityService = availabilityService;
+        this.currentUser = currentUser;
     }
 
     @GetMapping
-    public List<BookingResponse> getMyBookings(@AuthenticationPrincipal User user) {
-        return bookingService.getBookingsForUser(requireUser(user).userID()).stream()
+    public List<BookingResponse> getMyBookings() {
+        return bookingService.getBookingsForUser(currentUser.getCurrentUser().userID()).stream()
                 .map(BookingResponse::from)
                 .toList();
     }
 
     @PostMapping
-    public ResponseEntity<BookingResponse> createBooking(
-            @AuthenticationPrincipal User user,
-            @Valid @RequestBody BookingRequest request) {
+    public ResponseEntity<BookingResponse> createBooking(@Valid @RequestBody BookingRequest request) {
         Booking booking = bookingService.createBooking(
-                requireUser(user).userID(),
+                currentUser.getCurrentUser().userID(),
                 request.courtID(),
                 request.startDateTime(),
                 request.endDateTime());
@@ -58,10 +59,9 @@ public class BookingController {
     }
 
     @DeleteMapping("/{bookingID}")
-    public BookingResponse cancelBooking(
-            @AuthenticationPrincipal User user,
-            @PathVariable int bookingID) {
-        return BookingResponse.from(bookingService.cancelBooking(requireUser(user).userID(), bookingID));
+    public BookingResponse cancelBooking(@PathVariable int bookingID) {
+        return BookingResponse.from(
+                bookingService.cancelBooking(currentUser.getCurrentUser().userID(), bookingID));
     }
 
     @GetMapping("/availability")
@@ -74,12 +74,5 @@ public class BookingController {
                 availabilityService.getAvailableSlots(courtID, date).stream()
                         .map(TimeSlotResponse::from)
                         .toList());
-    }
-
-    private User requireUser(User user) {
-        if (user == null || user.userID() <= 0) {
-            throw new AccessDeniedException("An authenticated user is required");
-        }
-        return user;
     }
 }
