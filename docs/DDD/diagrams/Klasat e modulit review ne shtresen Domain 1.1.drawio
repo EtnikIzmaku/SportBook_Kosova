@@ -1,0 +1,113 @@
+<mxfile host="Electron">
+  <diagram name="Figura 4.2" id="Figura-4-2">
+    <mxGraphModel dx="1755" dy="1224" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2400" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pM" parent="1" style="shape=folder;tabWidth=169;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="business.review.model" vertex="1">
+          <mxGeometry height="287" width="1060" x="40" y="836" as="geometry" />
+        </mxCell>
+        <mxCell id="pS" parent="1" style="shape=folder;tabWidth=184;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="business.review.service" vertex="1">
+          <mxGeometry height="516" width="1060" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pF" parent="1" style="shape=folder;tabWidth=199;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="business.facility.service" vertex="1">
+          <mxGeometry height="150" width="680" x="420" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pB" parent="1" style="shape=folder;tabWidth=192;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="business.booking.service" vertex="1">
+          <mxGeometry height="150" width="340" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;BookingService&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+isBookingCompleted(bookingID : int) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;boolean&lt;br&gt;+getBooking(bookingID : int) : Booking&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="300" x="60" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;FacilityService&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+updateAverageRating(facilityID : int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;avgRating : BigDecimal) : void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="300" x="760" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;CourtService&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+getCourtDetails(courtID : int) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Optional&amp;lt;Court&amp;gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="300" x="440" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="i1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ReviewService&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+submitReview(client : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;bookingID : int, rating : int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;comment : String) : Review&lt;br&gt;+moderateReview(admin : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;reviewID : int, approved : boolean) : void&lt;br&gt;+replyToReview(owner : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;reviewID : int, response : String) : void&lt;br&gt;+getFacilityReviews(facilityID : int) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;Review&amp;gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="169" width="340" x="60" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ReviewReportService&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+reportReview(user : User, reviewID : int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;reason : String, details : String) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ReviewReport&lt;br&gt;+resolveReviewReport(admin : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;reportID : int, removeReview : boolean) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="128" width="340" x="480" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ReviewServiceImpl&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-reviewRepository : ReviewRepository&lt;br&gt;-reviewMapper : ReviewMapper&lt;br&gt;-bookingService : BookingService&lt;br&gt;-courtService : CourtService&lt;br&gt;-facilityService : FacilityService&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-findReview(reviewID : int) : Review&lt;br&gt;-checkClient(client : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;booking : Booking) : void&lt;br&gt;-checkOwner(owner : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;review : Review) : void&lt;br&gt;-checkAdmin(user : User) : void&lt;br&gt;-updateFacilityRating(facilityID : int) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="217" width="340" x="60" y="519" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ReviewReportServiceImpl&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-reviewReportRepository :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ReviewReportRepository&lt;br&gt;-reviewReportMapper : ReviewReportMapper&lt;br&gt;-reviewRepository : ReviewRepository&lt;br&gt;-reviewMapper : ReviewMapper&lt;br&gt;-facilityService : FacilityService&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-findReport(reportID : int) : ReviewReport&lt;br&gt;-checkAdmin(user : User) : void&lt;br&gt;-updateFacilityRating(facilityID : int) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="177" width="340" x="480" y="519" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="r1" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;endArrow=block;endFill=0;endSize=13;dashed=1;dashPattern=6 4;edgeStyle=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="i1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="r2" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;endArrow=block;endFill=0;endSize=13;dashed=1;dashPattern=6 4;edgeStyle=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="i2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="r1" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;endArrow=open;endSize=10;dashed=1;dashPattern=6 4;edgeStyle=none;exitX=0;exitY=0.12;exitDx=0;exitDy=0;entryX=0.1;entryY=1;entryDx=0;entryDy=0;" target="b1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="48" y="545.04" />
+              <mxPoint x="48" y="220" />
+              <mxPoint x="90" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="r1" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;endArrow=open;endSize=10;dashed=1;dashPattern=6 4;edgeStyle=none;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="f2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="562.4" />
+              <mxPoint x="430" y="210" />
+              <mxPoint x="530" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="r1" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;endArrow=open;endSize=10;dashed=1;dashPattern=6 4;edgeStyle=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="f1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="584.1" />
+              <mxPoint x="450" y="230" />
+              <mxPoint x="850" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="r2" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;endArrow=open;endSize=10;dashed=1;dashPattern=6 4;edgeStyle=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" target="f1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="572.1" />
+              <mxPoint x="1080" y="200" />
+              <mxPoint x="1000" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;Review&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-reviewID : int&lt;br&gt;-bookingID : int&lt;br&gt;-facilityID : int&lt;br&gt;-rating : int&lt;br&gt;-comment : String&lt;br&gt;-createdAt : LocalDateTime&lt;br&gt;-status : ReviewStatus&lt;br&gt;-ownerResponse : String&lt;br&gt;-ownerResponseAt : LocalDateTime&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+approve() : void&lt;br&gt;+remove() : void&lt;br&gt;+reply(response : String) : void&lt;br&gt;+isApproved() : boolean&lt;/div&gt;" vertex="1">
+          <mxGeometry height="217" width="300" x="60" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ReviewReport&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-reportID : int&lt;br&gt;-userID : int&lt;br&gt;-reason : String&lt;br&gt;-details : String&lt;br&gt;-status : ReviewReportStatus&lt;br&gt;-createdAt : LocalDateTime&lt;br&gt;-resolvedAt : LocalDateTime&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+resolve() : void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="300" x="480" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ReviewStatus&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;PENDING&lt;br&gt;APPROVED&lt;br&gt;REMOVED&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="240" x="820" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ReviewReportStatus&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;PENDING&lt;br&gt;RESOLVED&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="240" x="820" y="996" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="m2" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;endArrow=open;endSize=10;edgeStyle=none;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" target="m1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7l0" connectable="0" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" value="*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7l1" connectable="0" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="pS" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;endArrow=open;endSize=10;dashed=1;dashPattern=6 4;edgeStyle=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pM" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
