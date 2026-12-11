@@ -2,7 +2,9 @@ package com.sportbook.data.payment.mapper;
 
 import com.sportbook.business.payment.model.PriceRule;
 import com.sportbook.data.payment.entity.PriceRuleEntity;
+import org.springframework.stereotype.Component;
 
+@Component
 public class PriceRuleMapper {
 
     public PriceRule toDomain(PriceRuleEntity entity) {

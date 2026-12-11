@@ -11,6 +11,8 @@ import org.springframework.data.repository.query.Param;
 
 public interface PriceRuleRepository extends JpaRepository<PriceRuleEntity, Integer> {
 
+    List<PriceRuleEntity> findByCourtIDAndIsActiveTrueOrderByPricePerHourAsc(int courtID);
+
     @Query("""
             SELECT rule
             FROM PriceRuleEntity rule

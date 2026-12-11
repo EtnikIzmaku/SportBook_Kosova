@@ -3,7 +3,9 @@ package com.sportbook.data.payment.mapper;
 import com.sportbook.business.payment.model.Payment;
 import com.sportbook.business.payment.model.PaymentStatus;
 import com.sportbook.data.payment.entity.PaymentEntity;
+import org.springframework.stereotype.Component;
 
+@Component
 public class PaymentMapper {
 
     public Payment toDomain(PaymentEntity entity) {
