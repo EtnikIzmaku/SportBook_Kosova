@@ -1,0 +1,72 @@
+package com.sportbook.presentation.payment.controller;
+
+import com.sportbook.business.payment.model.PriceRule;
+import com.sportbook.business.payment.service.PricingService;
+import com.sportbook.common.security.CurrentUser;
+import com.sportbook.presentation.payment.dto.PriceRuleRequest;
+import com.sportbook.presentation.payment.dto.PriceRuleResponse;
+import jakarta.validation.Valid;
+import java.math.BigDecimal;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/payment")
+@Validated
+public class PricingController {
+
+    private final PricingService pricingService;
+    private final CurrentUser currentUser;
+
+    public PricingController(PricingService pricingService, CurrentUser currentUser) {
+        this.pricingService = pricingService;
+        this.currentUser = currentUser;
+    }
+
+    @PostMapping("/price-rules")
+    @ResponseStatus(HttpStatus.CREATED)
+    public PriceRuleResponse create(@Valid @RequestBody PriceRuleRequest request) {
+        return PriceRuleResponse.from(pricingService.createPriceRule(currentUser.getCurrentUser(), request.toModel()));
+    }
+
+    @PutMapping("/price-rules/{ruleID}")
+    public PriceRuleResponse update(@PathVariable int ruleID, @Valid @RequestBody PriceRuleRequest request) {
+        PriceRule changes = request.toModel();
+        return PriceRuleResponse.from(pricingService.updatePriceRule(currentUser.getCurrentUser(), ruleID, changes));
+    }
+
+    @PutMapping("/price-rules/{ruleID}/activate")
+    public PriceRuleResponse activate(@PathVariable int ruleID) {
+        return PriceRuleResponse.from(pricingService.activatePriceRule(currentUser.getCurrentUser(), ruleID));
+    }
+
+    @PutMapping("/price-rules/{ruleID}/deactivate")
+    public PriceRuleResponse deactivate(@PathVariable int ruleID) {
+        return PriceRuleResponse.from(pricingService.deactivatePriceRule(currentUser.getCurrentUser(), ruleID));
+    }
+
+    @GetMapping("/price-rules/{ruleID}")
+    public PriceRuleResponse get(@PathVariable int ruleID) {
+        return PriceRuleResponse.from(pricingService.getPriceRule(ruleID));
+    }
+
+    @GetMapping("/price-rules")
+    public List<PriceRuleResponse> getForCourt(@RequestParam int courtID) {
+        return pricingService.getPriceRulesForCourt(courtID).stream().map(PriceRuleResponse::from).toList();
+    }
+
+    @GetMapping("/courts/{courtID}/current-price")
+    public BigDecimal getCurrentPrice(@PathVariable int courtID) {
+        return pricingService.getCurrentPrice(courtID);
+    }
+}
