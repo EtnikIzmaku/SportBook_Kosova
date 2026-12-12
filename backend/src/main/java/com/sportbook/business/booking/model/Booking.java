@@ -44,6 +44,9 @@ public class Booking {
     }
 
     public static Booking create(int userID, int courtID, LocalDateTime startDateTime, LocalDateTime endDateTime) {
+        if (startDateTime == null || !startDateTime.isAfter(LocalDateTime.now())) {
+            throw new IllegalArgumentException("A booking must start in the future");
+        }
         return new Booking(
                 0,
                 userID,

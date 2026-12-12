@@ -35,6 +35,32 @@ public class BookingServiceImpl implements BookingService {
                 .map(bookingMapper::toModel)
                 .toList();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Booking getBookingForUser(int userID, int bookingID) {
+        if (userID <= 0 || bookingID <= 0) {
+            throw new IllegalArgumentException("userID and bookingID must be positive");
+        }
+        BookingEntity entity = bookingRepository.findById(bookingID)
+                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        if (entity.getUserID() != userID) {
+            throw new SecurityException("Only the booking owner can view this booking");
+        }
+        return bookingMapper.toModel(entity);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean isBookingCompleted(int bookingID) {
+        if (bookingID <= 0) {
+            throw new IllegalArgumentException("bookingID must be positive");
+        }
+        BookingEntity booking = bookingRepository.findById(bookingID)
+                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        return "COMPLETED".equals(booking.getStatus());
+    }
+
     @Override
     @Transactional
     public Booking createBooking(int userID, int courtID,
@@ -54,18 +80,24 @@ public class BookingServiceImpl implements BookingService {
     @Override
     @Transactional
     public Booking cancelBooking(int userID, int bookingID) {
+        return cancelBooking(userID, bookingID, null);
+    }
+
+    @Override
+    @Transactional
+    public Booking cancelBooking(int userID, int bookingID, String reason) {
         if (userID <= 0 || bookingID <= 0) {
             throw new IllegalArgumentException("userID and bookingID must be positive");
         }
 
         BookingEntity entity = bookingRepository.findById(bookingID)
-                .orElseThrow(() -> new IllegalArgumentException("Booking not found: " + bookingID));
+                .orElseThrow(() -> new BookingNotFoundException(bookingID));
         Booking booking = bookingMapper.toModel(entity);
         if (booking.getUserID() != userID) {
             throw new SecurityException("Only the owner can cancel this booking");
         }
 
-        booking.cancel(null);
+        booking.cancel(reason);
         return bookingMapper.toModel(bookingRepository.save(bookingMapper.toEntity(booking)));
     }
 }

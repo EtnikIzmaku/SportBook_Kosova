@@ -37,7 +37,7 @@ public class UserAccountEntity {
     @Column(name = "role_name", nullable = false, length = 40)
     private Set<String> roles = new HashSet<>();
 
-    protected UserAccountEntity() {
+    public UserAccountEntity() {
     }
 
     public int getUserID() {

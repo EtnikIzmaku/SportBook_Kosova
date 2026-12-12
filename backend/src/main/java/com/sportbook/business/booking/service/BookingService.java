@@ -10,5 +10,11 @@ public interface BookingService {
 
     Booking cancelBooking(int userID, int bookingID);
 
+    Booking cancelBooking(int userID, int bookingID, String reason);
+
     List<Booking> getBookingsForUser(int userID);
+
+    Booking getBookingForUser(int userID, int bookingID);
+
+    boolean isBookingCompleted(int bookingID);
 }

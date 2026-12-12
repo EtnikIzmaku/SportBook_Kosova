@@ -7,6 +7,7 @@ import com.sportbook.common.security.CurrentUser;
 import com.sportbook.presentation.booking.dto.AvailabilityResponse;
 import com.sportbook.presentation.booking.dto.BookingRequest;
 import com.sportbook.presentation.booking.dto.BookingResponse;
+import com.sportbook.presentation.booking.dto.CancelBookingRequest;
 import com.sportbook.presentation.booking.dto.TimeSlotResponse;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
@@ -41,11 +42,17 @@ public class BookingController {
         this.currentUser = currentUser;
     }
 
-    @GetMapping
+    @GetMapping({"", "/me"})
     public List<BookingResponse> getMyBookings() {
         return bookingService.getBookingsForUser(currentUser.getCurrentUser().userID()).stream()
                 .map(BookingResponse::from)
                 .toList();
+    }
+
+    @GetMapping("/{bookingID}")
+    public BookingResponse getBooking(@PathVariable int bookingID) {
+        return BookingResponse.from(bookingService.getBookingForUser(
+                currentUser.getCurrentUser().userID(), bookingID));
     }
 
     @PostMapping
@@ -62,6 +69,14 @@ public class BookingController {
     public BookingResponse cancelBooking(@PathVariable int bookingID) {
         return BookingResponse.from(
                 bookingService.cancelBooking(currentUser.getCurrentUser().userID(), bookingID));
+    }
+
+    @PostMapping("/{bookingID}/cancel")
+    public BookingResponse cancelBooking(
+            @PathVariable int bookingID,
+            @Valid @RequestBody CancelBookingRequest request) {
+        return BookingResponse.from(bookingService.cancelBooking(
+                currentUser.getCurrentUser().userID(), bookingID, request.reason()));
     }
 
     @GetMapping("/availability")
