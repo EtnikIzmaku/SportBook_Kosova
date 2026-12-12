@@ -2,6 +2,7 @@ package com.sportbook.business.payment.service;
 
 import com.sportbook.business.payment.model.Payment;
 import com.sportbook.business.payment.model.PaymentStatus;
+import com.sportbook.business.booking.service.BookingService;
 import com.sportbook.data.payment.entity.PaymentEntity;
 import com.sportbook.data.payment.mapper.PaymentMapper;
 import com.sportbook.data.payment.repository.PaymentRepository;
@@ -18,12 +19,14 @@ public class PaymentServiceImpl implements PaymentService {
     private final PaymentRepository paymentRepository;
     private final PaymentMapper paymentMapper;
     private final PriceRuleRepository priceRuleRepository;
+    private final BookingService bookingService;
 
     public PaymentServiceImpl(PaymentRepository paymentRepository, PaymentMapper paymentMapper,
-                              PriceRuleRepository priceRuleRepository) {
+                              PriceRuleRepository priceRuleRepository, BookingService bookingService) {
         this.paymentRepository = paymentRepository;
         this.paymentMapper = paymentMapper;
         this.priceRuleRepository = priceRuleRepository;
+        this.bookingService = bookingService;
     }
 
     @Override
@@ -54,12 +57,15 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     @Transactional
-    public Payment refundPayment(int paymentID, BigDecimal amount) {
-        if (paymentID <= 0) throw new IllegalArgumentException("paymentID must be positive");
+    public Payment refundPayment(int paymentID, int userID, BigDecimal amount) {
+        if (paymentID <= 0 || userID <= 0) throw new IllegalArgumentException("paymentID and userID must be positive");
         if (amount == null || amount.signum() <= 0) throw new IllegalArgumentException("Refund amount must be positive");
         PaymentEntity entity = paymentRepository.findById(paymentID)
                 .orElseThrow(() -> new IllegalArgumentException("Payment not found: " + paymentID));
         Payment payment = paymentMapper.toDomain(entity);
+        boolean ownsBooking = bookingService.getBookingsForUser(userID).stream()
+                .anyMatch(booking -> booking.getBookingID() == payment.getBookingID());
+        if (!ownsBooking) throw new SecurityException("Only the booking owner can request a refund");
         if (payment.getStatus() != PaymentStatus.SUCCESS && payment.getStatus() != PaymentStatus.PARTIALLY_REFUNDED)
             throw new IllegalStateException("Only successful, not fully refunded payments can be refunded");
         BigDecimal alreadyRefunded = payment.getRefundAmount() == null ? BigDecimal.ZERO : payment.getRefundAmount();

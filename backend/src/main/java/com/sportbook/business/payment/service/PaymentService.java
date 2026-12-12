@@ -7,5 +7,5 @@ public interface PaymentService {
 
     Payment simulatePayment(int bookingID, int pRuleID, BigDecimal amount, String currency, String method);
 
-    Payment refundPayment(int paymentID, BigDecimal amount);
+    Payment refundPayment(int paymentID, int userID, BigDecimal amount);
 }
