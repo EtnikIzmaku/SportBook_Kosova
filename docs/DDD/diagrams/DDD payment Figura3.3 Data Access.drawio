@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="Electron" pages="1">
+  <diagram id="figura-3.3-data-access" name="Figura 3.3 Data Access">
+    <mxGraphModel dx="2979" dy="1861" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1420" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_entity" parent="1" style="swimlane;html=1;startSize=34;horizontal=1;rounded=0;fillColor=#ffffff;strokeColor=#222222;fontStyle=1;fontSize=16;" value="data.payment.entity" vertex="1">
+          <mxGeometry height="360" width="2130" x="35" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p_repo" parent="1" style="swimlane;html=1;startSize=34;horizontal=1;rounded=0;fillColor=#ffffff;strokeColor=#222222;fontStyle=1;fontSize=16;" value="data.payment.repository" vertex="1">
+          <mxGeometry height="310" width="2130" x="35" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="p_mapper" parent="1" style="swimlane;html=1;startSize=34;horizontal=1;rounded=0;fillColor=#ffffff;strokeColor=#222222;fontStyle=1;fontSize=16;" value="data.payment.mapper" vertex="1">
+          <mxGeometry height="310" width="1030" x="35" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="p_modeladj" parent="1" style="swimlane;html=1;startSize=34;horizontal=1;rounded=0;fillColor=#ffffff;strokeColor=#222222;fontStyle=1;fontSize=16;" value="business.payment.model (adjacent layer)" vertex="1">
+          <mxGeometry height="310" width="1065" x="1100" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="price_entity" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PriceRuleEntity «entity»&lt;/b&gt;&lt;br&gt;pRuleID / courtID : int; name : String&lt;br&gt;dayOfWeek : DayOfWeek (EnumType.STRING)&lt;br&gt;startTime / endTime : LocalTime&lt;br&gt;pricePerHour : BigDecimal; currency : String&lt;br&gt;validFrom / validTo : LocalDate; isActive : boolean" vertex="1">
+          <mxGeometry height="230" width="790" x="130" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_entity" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentEntity «entity»&lt;/b&gt;&lt;br&gt;paymentID / bookingID / pRuleID : int&lt;br&gt;amount / refundAmount : BigDecimal&lt;br&gt;currency / method / status : String&lt;br&gt;createdAt / processedAt : LocalDateTime&lt;br&gt;transactionReference : String&lt;br&gt;pRuleID is a scalar column, not a JPA association" vertex="1">
+          <mxGeometry height="230" width="850" x="1200" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="price_repo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PriceRuleRepository&lt;/b&gt;&lt;br&gt;extends JpaRepository&amp;lt;PriceRuleEntity, Integer&amp;gt;&lt;br&gt;+findApplicableRules(courtID, day, date, start, end)&lt;br&gt;+existsActiveOverlap(..., excludedRuleID)&lt;br&gt;+findByCourtIDAndIsActiveTrueOrderByPricePerHourAsc(courtID)" vertex="1">
+          <mxGeometry height="220" width="850" x="130" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_repo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentRepository&lt;/b&gt;&lt;br&gt;extends JpaRepository&amp;lt;PaymentEntity, Integer&amp;gt;&lt;br&gt;+findByBookingIDOrderByCreatedAtDesc(bookingID)" vertex="1">
+          <mxGeometry height="220" width="850" x="1200" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="price_mapper" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PriceRuleMapper&lt;/b&gt;&lt;br&gt;+toDomain(entity) : PriceRule&lt;br&gt;+toEntity(rule) : PriceRuleEntity" vertex="1">
+          <mxGeometry height="200" width="430" x="90" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_mapper" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentMapper&lt;/b&gt;&lt;br&gt;+toDomain(entity) : Payment&lt;br&gt;+toEntity(payment) : PaymentEntity" vertex="1">
+          <mxGeometry height="200" width="430" x="565" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="domain_names" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;Domain models&lt;/b&gt;&lt;br&gt;PriceRule; Payment; PaymentStatus&lt;br&gt;Quote (calculated value, not persisted)&lt;br&gt;Maps use toDomain / toEntity methods" vertex="1">
+          <mxGeometry height="200" width="900" x="1180" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="x1" edge="1" parent="1" source="price_repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;;exitX=0.5;exitY=0;entryX=0.5;entryY=1" target="price_entity" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x2" edge="1" parent="1" source="payment_repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;;exitX=0.5;exitY=0;entryX=0.5;entryY=1" target="payment_entity" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x3" edge="1" parent="1" source="price_mapper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;;exitX=0.5;exitY=0;entryX=0.5;entryY=1" target="price_entity" value="uses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="305" y="620" />
+              <mxPoint x="490" y="620" />
+              <mxPoint x="490" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x4" edge="1" parent="1" source="payment_mapper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;;exitX=0.5;exitY=0;entryX=0.5;entryY=1" target="payment_entity" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x5" edge="1" parent="1" source="price_mapper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="domain_names" value="maps to">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x6" edge="1" parent="1" source="payment_mapper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="domain_names" value="maps to">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x7" edge="1" parent="1" source="price_entity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="payment_entity" value="logical pRuleID reference; no JPA association">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
