@@ -5,6 +5,7 @@ import com.sportbook.business.facility.model.FacilityStatus;
 import com.sportbook.business.facility.model.GeoLocation;
 import com.sportbook.common.security.User;
 import java.math.BigDecimal;
+import java.util.List;
 
 public interface FacilityService {
 
@@ -19,4 +20,8 @@ public interface FacilityService {
     void changeFacilityStatus(User user, int facilityID, FacilityStatus status);
 
     void updateAverageRating(int facilityID, BigDecimal avgRating);
+
+    List<Facility> getFacilitiesByStatus(User admin, FacilityStatus status);
+
+    List<Facility> getFacilitiesByOwner(User owner);
 }

@@ -10,13 +10,15 @@ import com.sportbook.presentation.facility.dto.FacilityResponse;
 import com.sportbook.presentation.facility.dto.ReviewDecisionRequest;
 import com.sportbook.presentation.facility.dto.StatusRequest;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -50,16 +52,31 @@ public class FacilityController {
         return FacilityResponse.from(facility);
     }
 
-    @PostMapping("/{facilityID}/review")
+    @PutMapping("/{facilityID}/review")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void reviewFacility(@PathVariable int facilityID, @RequestBody ReviewDecisionRequest request) {
         facilityService.reviewFacility(currentUser.getCurrentUser(), facilityID, request.approved());
     }
 
-    @PatchMapping("/{facilityID}/status")
+    @PutMapping("/{facilityID}/status")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void changeFacilityStatus(@PathVariable int facilityID, @Valid @RequestBody StatusRequest request) {
         facilityService.changeFacilityStatus(currentUser.getCurrentUser(), facilityID,
                 FacilityStatus.valueOf(request.status()));
+    }
+
+    @GetMapping
+    public List<FacilityResponse> getFacilitiesByStatus(@RequestParam String status) {
+        return facilityService.getFacilitiesByStatus(currentUser.getCurrentUser(), FacilityStatus.valueOf(status))
+                .stream()
+                .map(FacilityResponse::from)
+                .toList();
+    }
+
+    @GetMapping("/mine")
+    public List<FacilityResponse> getMyFacilities() {
+        return facilityService.getFacilitiesByOwner(currentUser.getCurrentUser()).stream()
+                .map(FacilityResponse::from)
+                .toList();
     }
 }

@@ -7,6 +7,7 @@ import com.sportbook.common.security.User;
 import com.sportbook.data.facility.mapper.FacilityMapper;
 import com.sportbook.data.facility.repository.FacilityRepository;
 import java.math.BigDecimal;
+import java.util.List;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -81,6 +82,23 @@ public class FacilityServiceImpl implements FacilityService {
         Facility facility = findFacility(facilityID);
         facility.updateAverageRating(avgRating);
         save(facility);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Facility> getFacilitiesByStatus(User admin, FacilityStatus status) {
+        checkAdmin(admin);
+        return facilityRepository.findByStatus(status.name()).stream()
+                .map(facilityMapper::toModel)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Facility> getFacilitiesByOwner(User owner) {
+        return facilityRepository.findByOwnerID(owner.userID()).stream()
+                .map(facilityMapper::toModel)
+                .toList();
     }
 
     private Facility findFacility(int facilityID) {
