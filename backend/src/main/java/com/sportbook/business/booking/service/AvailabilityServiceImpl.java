@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AvailabilityServiceImpl implements AvailabilityService {
@@ -25,6 +26,7 @@ public class AvailabilityServiceImpl implements AvailabilityService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<TimeSlot> getAvailableSlots(int courtID, LocalDate date) {
         if (courtID <= 0 || date == null) {
             throw new IllegalArgumentException("A valid court and date are required");
@@ -52,6 +54,7 @@ public class AvailabilityServiceImpl implements AvailabilityService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public boolean isAvailable(int courtID, LocalDateTime start, LocalDateTime end) {
         if (start == null || end == null || !end.isAfter(start)) {
             throw new IllegalArgumentException("Requested end must be after requested start");
