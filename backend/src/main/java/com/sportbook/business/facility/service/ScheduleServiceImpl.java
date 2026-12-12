@@ -50,6 +50,9 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Override
     @Transactional(readOnly = true)
     public List<OperatingSchedule> getOperatingHours(int courtID, LocalDate date) {
+        if (courtRepository.findById(courtID).isEmpty()) {
+            throw new IllegalArgumentException("Court not found: " + courtID);
+        }
         List<OperatingSchedule> applicable = findSchedules(courtID).stream()
                 .filter(schedule -> schedule.appliesTo(date))
                 .toList();
