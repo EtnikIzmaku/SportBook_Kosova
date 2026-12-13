@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <mxfile host="Electron">
   <diagram id="payment-module" name="Figura 4-2">
     <mxGraphModel dx="1776" dy="1079" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
@@ -25,7 +26,7 @@
         <mxCell id="paymentSvc" parent="dom" style="swimlane;html=1;startSize=60;horizontal=1;rounded=0;" value="&lt;b&gt;PaymentService «interface»&lt;/b&gt;&lt;br&gt;simulatePayment(bookingID, pRuleID, amount,&amp;nbsp;&lt;div&gt;currency,&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;method)&lt;/span&gt;&lt;div&gt;refundPayment(paymentID, userID, amount)&lt;/div&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="310" x="720" y="58" as="geometry" />
         </mxCell>
-        <mxCell id="priceSvc" parent="1" style="swimlane;html=1;startSize=100;horizontal=1;rounded=0;" value="&lt;b&gt;PricingService «interface»&lt;/b&gt;&lt;br&gt;createPriceRule(actor, rule)&lt;br&gt;updatePriceRule(actor, id, changes)&lt;br&gt;activatePriceRule / deactivatePriceRule&lt;br&gt;getPriceRule / getPriceRulesForCourt&lt;br&gt;&lt;b&gt;CourtPricing:&lt;/b&gt; getCurrentPrice(courtID)" vertex="1">
+        <mxCell id="priceSvc" parent="1" style="swimlane;html=1;startSize=100;horizontal=1;rounded=0;" value="&lt;b&gt;PricingService «interface»&lt;/b&gt;&lt;br&gt;createPriceRule(actor, rule)&lt;br&gt;updatePriceRule(actor, id, changes)&lt;br&gt;activatePriceRule / deactivatePriceRule&lt;br&gt;getPriceRule / getPriceRulesForCourt" vertex="1">
           <mxGeometry height="155" width="300" x="90" y="340" as="geometry" />
         </mxCell>
         <mxCell id="quoteSvc" parent="1" style="swimlane;html=1;startSize=44;horizontal=1;rounded=0;" value="«interface»&lt;br&gt;&lt;b&gt;QuoteService&lt;/b&gt;&lt;br&gt;calculateQuote()" vertex="1">
@@ -55,13 +56,13 @@
         <mxCell id="auth" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="«interface»&lt;br&gt;&lt;b&gt;CurrentUser&lt;/b&gt;&lt;br&gt;common.security&lt;br&gt;getCurrentUser()" vertex="1">
           <mxGeometry height="105" width="500" x="1260" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="court" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;BookingService «interface»&lt;/b&gt;&lt;br&gt;moduli Rezervimet dhe Disponueshmëria&lt;br&gt;getBookingsForUser(userID) — përdoret për verifikimin e pronësisë gjatë rimbursimit" vertex="1">
+        <mxCell id="court" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;CourtService «interface»&lt;/b&gt;&lt;br&gt;Facility: getCourtDetails(courtID) për pronësinë&lt;br&gt;&lt;br&gt;&lt;b&gt;BookingService «interface»&lt;/b&gt;&lt;br&gt;Booking: getBookingsForUser(userID) për rimbursimin" vertex="1">
           <mxGeometry height="135" width="500" x="1260" y="190" as="geometry" />
         </mxCell>
-        <mxCell id="consHead" parent="1" style="text;html=1;align=center;fontStyle=1;fontSize=16;" value="Kontrata e ofruar dhe konsumuesit e synuar" vertex="1">
+        <mxCell id="consHead" parent="1" style="text;html=1;align=center;fontStyle=1;fontSize=16;" value="Modulet që konsumojnë ose kërkojnë kontrata nga Payment" vertex="1">
           <mxGeometry height="42" width="520" x="1250" y="340" as="geometry" />
         </mxCell>
-        <mxCell id="cons" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Facility: CourtPricing.getCurrentPrice(courtID) — kontrata ofrohet nga Payment&lt;br&gt;Booking: planifikon përdorimin e kontratës së çmimit gjatë rezervimit; integrimi i drejtpërdrejtë ende nuk është bërë" vertex="1">
+        <mxCell id="cons" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Facility: CourtServiceImpl konsumon CourtPricing.getCurrentPrice(courtID)&lt;br&gt;Booking: integrimi i drejtpërdrejtë me çmimet gjatë rezervimit mbetet për t’u lidhur" vertex="1">
           <mxGeometry height="125" width="500" x="1260" y="400" as="geometry" />
         </mxCell>
         <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=top;strokeColor=default;" value="Legjenda&lt;br&gt;- - - - -  thirrjet / përdorimi («uses»)&lt;br&gt;────  lidhje mes koncepteve&lt;br&gt;- - - - -  shtresa brenda modulit" vertex="1">
@@ -83,7 +84,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="x5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="court" value="uses">
+        <mxCell id="x5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="court" value="uses" source="priceSvc">
           <mxGeometry relative="1" x="0.039" as="geometry">
             <mxPoint x="1080" y="382" as="sourcePoint" />
             <mxPoint x="1510" y="307" as="targetPoint" />
@@ -94,6 +95,15 @@
         </mxCell>
         <mxCell id="x7" edge="1" parent="1" source="cons" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;" target="boundary" value="uses">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="courtPricing" parent="dom" style="swimlane;html=1;startSize=100;horizontal=1;rounded=0;" value="&lt;b&gt;CourtPricing «interface»&lt;/b&gt;&lt;br&gt;+getCurrentPrice(courtID) : BigDecimal&lt;br&gt;&lt;br&gt;&lt;b&gt;CourtPricingImpl&lt;/b&gt;&lt;br&gt;uses PriceRuleRepository; returns null if unset" vertex="1">
+          <mxGeometry height="145" width="310" x="780" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="x8" edge="1" parent="1" source="pc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;" target="courtPricing" value="uses">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="x9" edge="1" parent="1" source="paymentSvc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;" target="court" value="uses">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

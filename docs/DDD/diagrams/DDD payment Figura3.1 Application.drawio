@@ -41,7 +41,7 @@
         <mxCell id="user" value="&lt;b&gt;User&lt;/b&gt;&lt;hr&gt;-userID : int; -fullName : String&lt;br&gt;-email : String; -roles : Set&lt;String&gt;&lt;br&gt;+hasRole(role : String) : boolean" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="1325" y="285" width="500" height="170" as="geometry" />
         </mxCell>
-        <mxCell id="pricing_ctrl" value="&lt;b&gt;PricingController&lt;/b&gt;&lt;br&gt;-pricingService : PricingService&lt;br&gt;-currentUser : CurrentUser&lt;br&gt;+create / updatePriceRule(request)&lt;br&gt;+activate / deactivatePriceRule(id)&lt;br&gt;+getPriceRule(id) / getPriceRulesForCourt(courtID)&lt;br&gt;+getCurrentPrice(courtID)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+        <mxCell id="pricing_ctrl" value="&lt;b&gt;PricingController&lt;/b&gt;&lt;br&gt;-pricingService : PricingService&lt;br&gt;-courtPricing : CourtPricing&lt;br&gt;-currentUser : CurrentUser&lt;br&gt;+create / updatePriceRule(request)&lt;br&gt;+activate / deactivatePriceRule(id)&lt;br&gt;+getPriceRule / getPriceRulesForCourt(courtID)&lt;br&gt;+getCurrentPrice(courtID)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="65" y="610" width="530" height="300" as="geometry" />
         </mxCell>
         <mxCell id="quote_ctrl" value="&lt;b&gt;QuoteController&lt;/b&gt;&lt;hr&gt;-quoteService : QuoteService&lt;br&gt;+calculateQuote(request) : QuoteResponse" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
@@ -50,7 +50,7 @@
         <mxCell id="payment_ctrl" value="&lt;b&gt;PaymentController&lt;/b&gt;&lt;br&gt;-paymentService : PaymentService&lt;br&gt;-bookingService : BookingService&lt;br&gt;-quoteService : QuoteService&lt;br&gt;-currentUser : CurrentUser&lt;br&gt;+simulatePayment(request): PaymentResponse&lt;br&gt;+refundPayment(paymentID, request): PaymentResponse" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="1265" y="610" width="530" height="245" as="geometry" />
         </mxCell>
-        <mxCell id="pricing_if" value="&lt;b&gt;PricingService «interface»&lt;/b&gt;&lt;br&gt;+createPriceRule(actor, rule) : PriceRule&lt;br&gt;+updatePriceRule(actor, id, changes) : PriceRule&lt;br&gt;+activatePriceRule / deactivatePriceRule(id)&lt;br&gt;+getPriceRule / getPriceRulesForCourt(...)&lt;br&gt;+getCurrentPrice(courtID) : BigDecimal" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+        <mxCell id="pricing_if" value="&lt;b&gt;PricingService «interface»&lt;/b&gt;&lt;br&gt;+createPriceRule(actor, rule) : PriceRule&lt;br&gt;+updatePriceRule(actor, id, changes) : PriceRule&lt;br&gt;+activatePriceRule / deactivatePriceRule(id)&lt;br&gt;+getPriceRule / getPriceRulesForCourt(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="65" y="1110" width="390" height="185" as="geometry" />
         </mxCell>
         <mxCell id="quote_if" value="&lt;b&gt;QuoteService&lt;/b&gt;&lt;hr&gt;«interface»&lt;br&gt;+calculateQuote(courtID, start, end) : Quote" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
@@ -97,6 +97,9 @@
               <mxPoint x="1300" y="180" />
             </Array>
           </mxGeometry>
+        </mxCell>
+        <mxCell id="a5" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" edge="1" parent="1" source="pricing_ctrl" target="courtpricing_if">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
