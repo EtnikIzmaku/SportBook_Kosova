@@ -4,7 +4,7 @@ import com.sportbook.business.payment.model.PriceRule;
 import com.sportbook.common.security.User;
 import java.util.List;
 
-public interface PricingService extends CourtPricing {
+public interface PricingService {
 
     PriceRule createPriceRule(User actor, PriceRule rule);
 

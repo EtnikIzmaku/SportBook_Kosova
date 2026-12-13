@@ -1,15 +1,12 @@
 package com.sportbook.business.payment.service;
 
 import com.sportbook.business.payment.model.PriceRule;
-import com.sportbook.data.facility.repository.CourtRepository;
+import com.sportbook.business.facility.model.Court;
+import com.sportbook.business.facility.service.CourtService;
 import com.sportbook.data.payment.entity.PriceRuleEntity;
 import com.sportbook.data.payment.mapper.PriceRuleMapper;
 import com.sportbook.data.payment.repository.PriceRuleRepository;
 import com.sportbook.common.security.User;
-import java.math.BigDecimal;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,22 +16,21 @@ public class PricingServiceImpl implements PricingService {
 
     private final PriceRuleRepository priceRuleRepository;
     private final PriceRuleMapper priceRuleMapper;
-    private final CourtRepository courtRepository;
+    private final CourtService courtService;
 
     public PricingServiceImpl(PriceRuleRepository priceRuleRepository,
                               PriceRuleMapper priceRuleMapper,
-                              CourtRepository courtRepository) {
+                              CourtService courtService) {
         this.priceRuleRepository = priceRuleRepository;
         this.priceRuleMapper = priceRuleMapper;
-        this.courtRepository = courtRepository;
+        this.courtService = courtService;
     }
 
     @Override
     @Transactional
     public PriceRule createPriceRule(User actor, PriceRule rule) {
-        requireOwner(actor);
         validateRule(rule);
-        requireCourt(rule.getCourtID());
+        requireCourtOwner(actor, rule.getCourtID());
         rule.setPRuleID(0);
         if (rule.isActive()) {
             requireNoOverlap(rule, null);
@@ -45,10 +41,10 @@ public class PricingServiceImpl implements PricingService {
     @Override
     @Transactional
     public PriceRule updatePriceRule(User actor, int ruleID, PriceRule changes) {
-        requireOwner(actor);
         if (changes == null) throw new IllegalArgumentException("Price rule changes are required");
         PriceRuleEntity entity = findEntity(ruleID);
         PriceRule current = priceRuleMapper.toDomain(entity);
+        requireCourtOwner(actor, current.getCourtID());
         changes.setPRuleID(ruleID);
         // A rule cannot be moved to a different court by updating it.
         changes.setCourtID(current.getCourtID());
@@ -61,9 +57,9 @@ public class PricingServiceImpl implements PricingService {
     @Override
     @Transactional
     public PriceRule activatePriceRule(User actor, int ruleID) {
-        requireOwner(actor);
         PriceRuleEntity entity = findEntity(ruleID);
         PriceRule rule = priceRuleMapper.toDomain(entity);
+        requireCourtOwner(actor, rule.getCourtID());
         validateRule(rule);
         requireNoOverlap(rule, ruleID);
         entity.setActive(true);
@@ -73,8 +69,8 @@ public class PricingServiceImpl implements PricingService {
     @Override
     @Transactional
     public PriceRule deactivatePriceRule(User actor, int ruleID) {
-        requireOwner(actor);
         PriceRuleEntity entity = findEntity(ruleID);
+        requireCourtOwner(actor, entity.getCourtID());
         entity.setActive(false);
         return priceRuleMapper.toDomain(priceRuleRepository.save(entity));
     }
@@ -93,33 +89,18 @@ public class PricingServiceImpl implements PricingService {
                 .stream().map(priceRuleMapper::toDomain).toList();
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public BigDecimal getCurrentPrice(int courtID) {
-        if (courtID <= 0) throw new IllegalArgumentException("courtID must be positive");
-        LocalDate today = LocalDate.now();
-        DayOfWeek day = today.getDayOfWeek();
-        LocalTime now = LocalTime.now();
-        return priceRuleRepository.findApplicableRules(courtID, day, today, now, now.plusNanos(1))
-                .stream().findFirst().map(PriceRuleEntity::getPricePerHour)
-                .orElseThrow(() -> new IllegalArgumentException("No active price for court " + courtID));
-    }
-
     private PriceRuleEntity findEntity(int ruleID) {
         if (ruleID <= 0) throw new IllegalArgumentException("ruleID must be positive");
         return priceRuleRepository.findById(ruleID)
                 .orElseThrow(() -> new IllegalArgumentException("Price rule not found: " + ruleID));
     }
 
-    private void requireCourt(int courtID) {
-        if (courtID <= 0 || courtRepository.findById(courtID).isEmpty()) {
-            throw new IllegalArgumentException("Court not found: " + courtID);
-        }
-    }
-
-    private void requireOwner(User actor) {
-        if (actor == null || !actor.hasRole(User.OWNER) && !actor.hasRole(User.ADMIN)) {
-            throw new SecurityException("Only a court owner or admin can manage price rules");
+    private void requireCourtOwner(User actor, int courtID) {
+        if (courtID <= 0) throw new IllegalArgumentException("courtID must be positive");
+        Court court = courtService.getCourtDetails(courtID)
+                .orElseThrow(() -> new IllegalArgumentException("Court not found: " + courtID));
+        if (actor == null || !court.getFacility().isOwnedBy(actor.userID()) && !actor.hasRole(User.ADMIN)) {
+            throw new SecurityException("Only the court owner or an admin can manage price rules");
         }
     }
 

@@ -1,6 +1,7 @@
 package com.sportbook.presentation.payment.controller;
 
 import com.sportbook.business.payment.model.PriceRule;
+import com.sportbook.business.payment.service.CourtPricing;
 import com.sportbook.business.payment.service.PricingService;
 import com.sportbook.common.security.CurrentUser;
 import com.sportbook.presentation.payment.dto.PriceRuleRequest;
@@ -26,10 +27,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class PricingController {
 
     private final PricingService pricingService;
+    private final CourtPricing courtPricing;
     private final CurrentUser currentUser;
 
-    public PricingController(PricingService pricingService, CurrentUser currentUser) {
+    public PricingController(PricingService pricingService, CourtPricing courtPricing, CurrentUser currentUser) {
         this.pricingService = pricingService;
+        this.courtPricing = courtPricing;
         this.currentUser = currentUser;
     }
 
@@ -67,6 +70,6 @@ public class PricingController {
 
     @GetMapping("/courts/{courtID}/current-price")
     public BigDecimal getCurrentPrice(@PathVariable int courtID) {
-        return pricingService.getCurrentPrice(courtID);
+        return courtPricing.getCurrentPrice(courtID);
     }
 }
