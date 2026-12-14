@@ -130,8 +130,7 @@ public class BookingServiceImpl implements BookingService {
         if (bookingID <= 0) {
             throw new IllegalArgumentException("bookingID must be positive");
         }
-        BookingEntity entity = bookingRepository.findById(bookingID)
-                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        BookingEntity entity = findBookingForUpdate(bookingID);
         Booking booking = bookingMapper.toModel(entity);
         booking.confirm();
         BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));
@@ -144,8 +143,7 @@ public class BookingServiceImpl implements BookingService {
         if (bookingID <= 0 || reason == null || reason.isBlank()) {
             throw new IllegalArgumentException("A valid booking ID and cancellation reason are required");
         }
-        BookingEntity entity = bookingRepository.findById(bookingID)
-                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        BookingEntity entity = findBookingForUpdate(bookingID);
         Booking booking = bookingMapper.toModel(entity);
         if (booking.getStatus() != BookingStatus.PENDING) {
             throw new IllegalStateException("Only a pending booking can be cancelled for payment failure or timeout");
@@ -157,16 +155,50 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional
+    public int expirePendingBookings(LocalDateTime expiredBefore) {
+        if (expiredBefore == null) {
+            throw new IllegalArgumentException("An expiration cutoff is required");
+        }
+        List<BookingEntity> expired = bookingRepository.findExpiredPendingBookingsForUpdate(expiredBefore);
+        for (BookingEntity entity : expired) {
+            Booking booking = bookingMapper.toModel(entity);
+            booking.cancel("Payment expired");
+            bookingRepository.save(bookingMapper.toEntity(booking));
+        }
+        return expired.size();
+    }
+
+    @Override
+    @Transactional
+    public int completeEndedBookings(LocalDateTime endedBefore) {
+        if (endedBefore == null) {
+            throw new IllegalArgumentException("A completion cutoff is required");
+        }
+        List<BookingEntity> ended = bookingRepository.findEndedConfirmedBookingsForUpdate(endedBefore);
+        for (BookingEntity entity : ended) {
+            Booking booking = bookingMapper.toModel(entity);
+            booking.complete(endedBefore);
+            bookingRepository.save(bookingMapper.toEntity(booking));
+        }
+        return ended.size();
+    }
+
+    @Override
+    @Transactional
     public Booking completeBooking(int bookingID, LocalDateTime completedAt) {
         if (bookingID <= 0 || completedAt == null) {
             throw new IllegalArgumentException("A valid booking ID and completion time are required");
         }
-        BookingEntity entity = bookingRepository.findById(bookingID)
-                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        BookingEntity entity = findBookingForUpdate(bookingID);
         Booking booking = bookingMapper.toModel(entity);
         booking.complete(completedAt);
         BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));
         return bookingMapper.toModel(saved);
+    }
+
+    private BookingEntity findBookingForUpdate(int bookingID) {
+        return bookingRepository.findByIdForUpdate(bookingID)
+                .orElseThrow(() -> new BookingNotFoundException(bookingID));
     }
 
     @Override
@@ -182,8 +214,7 @@ public class BookingServiceImpl implements BookingService {
             throw new IllegalArgumentException("userID and bookingID must be positive");
         }
 
-        BookingEntity entity = bookingRepository.findById(bookingID)
-                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        BookingEntity entity = findBookingForUpdate(bookingID);
         Booking booking = bookingMapper.toModel(entity);
         if (booking.getUserID() != userID) {
             throw new SecurityException("Only the owner can cancel this booking");

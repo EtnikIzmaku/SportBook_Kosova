@@ -19,6 +19,7 @@ import com.sportbook.common.security.User;
 import com.sportbook.data.booking.entity.BookingEntity;
 import com.sportbook.data.booking.mapper.BookingMapper;
 import com.sportbook.data.booking.repository.BookingRepository;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.time.LocalDateTime;
@@ -52,6 +53,7 @@ class BookingServiceImplTest {
         bookingEntity = mock(BookingEntity.class);
         booking = mock(Booking.class);
         when(bookingRepository.findById(12)).thenReturn(Optional.of(bookingEntity));
+        when(bookingRepository.findByIdForUpdate(12)).thenReturn(Optional.of(bookingEntity));
         when(bookingMapper.toModel(bookingEntity)).thenReturn(booking);
     }
 
@@ -148,6 +150,46 @@ class BookingServiceImplTest {
 
         assertThrows(IllegalStateException.class,
                 () -> bookingService.cancelPendingBooking(12, "Payment failed"));
+    }
+
+    @Test
+    void expirationCancelsOnlyPendingBookingsWithPaymentExpiredReason() {
+        LocalDateTime createdAt = LocalDateTime.now().minusMinutes(20);
+        LocalDateTime start = LocalDateTime.now().plusDays(2);
+        LocalDateTime cutoff = LocalDateTime.now().minusMinutes(15);
+        Booking pending = Booking.restore(12, 7, 21, start, start.plusHours(1),
+                BookingStatus.PENDING, createdAt, null);
+        when(bookingRepository.findExpiredPendingBookingsForUpdate(cutoff)).thenReturn(List.of(bookingEntity));
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(pending);
+        when(bookingMapper.toEntity(any(Booking.class))).thenReturn(bookingEntity);
+        when(bookingRepository.save(bookingEntity)).thenReturn(bookingEntity);
+
+        int expiredCount = bookingService.expirePendingBookings(cutoff);
+
+        assertEquals(1, expiredCount);
+        ArgumentCaptor<Booking> savedBooking = ArgumentCaptor.forClass(Booking.class);
+        verify(bookingMapper).toEntity(savedBooking.capture());
+        assertEquals(BookingStatus.CANCELLED, savedBooking.getValue().getStatus());
+        assertEquals("Payment expired", savedBooking.getValue().getCancellationReason());
+    }
+
+    @Test
+    void completionJobMarksEndedConfirmedBookingsCompleted() {
+        LocalDateTime start = LocalDateTime.now().minusHours(2);
+        LocalDateTime endedBefore = LocalDateTime.now();
+        Booking confirmed = Booking.restore(12, 7, 21, start, start.plusHours(1),
+                BookingStatus.CONFIRMED, start.minusDays(1), null);
+        when(bookingRepository.findEndedConfirmedBookingsForUpdate(endedBefore)).thenReturn(List.of(bookingEntity));
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(confirmed);
+        when(bookingMapper.toEntity(any(Booking.class))).thenReturn(bookingEntity);
+        when(bookingRepository.save(bookingEntity)).thenReturn(bookingEntity);
+
+        int completedCount = bookingService.completeEndedBookings(endedBefore);
+
+        assertEquals(1, completedCount);
+        ArgumentCaptor<Booking> savedBooking = ArgumentCaptor.forClass(Booking.class);
+        verify(bookingMapper).toEntity(savedBooking.capture());
+        assertEquals(BookingStatus.COMPLETED, savedBooking.getValue().getStatus());
     }
 
     @Test

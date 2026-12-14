@@ -3,11 +3,38 @@ package com.sportbook.data.booking.repository;
 import com.sportbook.data.booking.entity.BookingEntity;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface BookingRepository extends JpaRepository<BookingEntity, Integer> {
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select booking from BookingEntity booking where booking.bookingID = :bookingID")
+    Optional<BookingEntity> findByIdForUpdate(@Param("bookingID") int bookingID);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+            select booking from BookingEntity booking
+            where booking.status = 'PENDING'
+              and booking.createdAt <= :expiredBefore
+            order by booking.createdAt
+            """)
+    List<BookingEntity> findExpiredPendingBookingsForUpdate(
+            @Param("expiredBefore") LocalDateTime expiredBefore);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+            select booking from BookingEntity booking
+            where booking.status = 'CONFIRMED'
+              and booking.endDateTime <= :endedBefore
+            order by booking.endDateTime
+            """)
+    List<BookingEntity> findEndedConfirmedBookingsForUpdate(
+            @Param("endedBefore") LocalDateTime endedBefore);
 
     @Query("""
             SELECT booking
