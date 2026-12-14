@@ -26,7 +26,7 @@
         <mxCell id="quote_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;QuoteService&lt;/b&gt;&lt;hr&gt;«interface»&lt;br&gt;+calculateQuote(courtID, start, end) : Quote" vertex="1">
           <mxGeometry height="165" width="360" x="850" y="125" as="geometry" />
         </mxCell>
-        <mxCell id="payment_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentService «interface»&lt;/b&gt;&lt;br&gt;+simulatePayment(bookingID, pRuleID, amount,&lt;br&gt;currency, method) : Payment&lt;br&gt;+refundPayment(paymentID, userID, amount) : Payment" vertex="1">
+        <mxCell id="payment_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentService «interface»&lt;/b&gt;&lt;br&gt;+simulatePayment(..., simulateFailure) : Payment&lt;br&gt;+refundPayment(paymentID, userID, amount) : Payment" vertex="1">
           <mxGeometry height="195" width="440" x="1230" y="125" as="geometry" />
         </mxCell>
         <mxCell id="pricing_impl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PricingServiceImpl&lt;/b&gt;&lt;br&gt;-priceRuleRepository : PriceRuleRepository&lt;br&gt;-priceRuleMapper : PriceRuleMapper&lt;br&gt;-courtService : CourtService&lt;br&gt;+create / update / activate / deactivatePriceRule(...)&lt;br&gt;Checks ownership through CourtService; ADMIN can manage all courts" vertex="1">
@@ -35,7 +35,7 @@
         <mxCell id="quote_impl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;QuoteServiceImpl&lt;/b&gt;&lt;br&gt;-priceRuleRepository : PriceRuleRepository&lt;br&gt;-priceRuleMapper : PriceRuleMapper&lt;br&gt;+calculateQuote(courtID, start, end) : Quote&lt;br&gt;Rejects missing/ambiguous rules and cross-day quotes" vertex="1">
           <mxGeometry height="210" width="470" x="615" y="405" as="geometry" />
         </mxCell>
-        <mxCell id="payment_impl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentServiceImpl&lt;/b&gt;&lt;br&gt;-paymentRepository : PaymentRepository&lt;br&gt;-paymentMapper : PaymentMapper&lt;br&gt;-priceRuleRepository : PriceRuleRepository&lt;br&gt;-bookingService : BookingService&lt;br&gt;SUCCESS → confirmBooking(bookingID)&lt;br&gt;FAILED → cancelPendingBooking(bookingID, reason)&lt;br&gt;Transactional payment and booking status update" vertex="1">
+        <mxCell id="payment_impl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentServiceImpl&lt;/b&gt;&lt;br&gt;-paymentRepository : PaymentRepository&lt;br&gt;-paymentMapper : PaymentMapper&lt;br&gt;-priceRuleRepository : PriceRuleRepository&lt;br&gt;-bookingService : BookingService&lt;br&gt;simulateFailure=false → SUCCESS → confirmBooking()&lt;br&gt;simulateFailure=true → FAILED → cancelPendingBooking()" vertex="1">
           <mxGeometry height="245" width="535" x="1135" y="405" as="geometry" />
         </mxCell>
         <mxCell id="court_required" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;CourtService «interface»&lt;/b&gt;&lt;br&gt;Facility module&lt;br&gt;+getCourtDetails(courtID) : Optional&amp;lt;Court&amp;gt;" vertex="1">

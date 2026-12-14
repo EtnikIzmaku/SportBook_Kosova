@@ -29,7 +29,7 @@
         <mxCell id="q_res" value="&lt;b&gt;QuoteResponse&lt;/b&gt;&lt;br&gt;pRuleID : int; amount : BigDecimal&lt;br&gt;currency : String; durationHours : BigDecimal&lt;br&gt;+from(quote) : QuoteResponse" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="455" y="315" width="360" height="170" as="geometry" />
         </mxCell>
-        <mxCell id="pay_req" value="&lt;b&gt;PaymentRequest&lt;/b&gt;&lt;br&gt;bookingID : int; method : String&lt;br&gt;&lt;b&gt;RefundRequest&lt;/b&gt;&lt;br&gt;amount : BigDecimal" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+        <mxCell id="pay_req" value="&lt;b&gt;PaymentRequest&lt;/b&gt;&lt;br&gt;bookingID : int; method : String&lt;br&gt;simulateFailure : boolean (default false)&lt;br&gt;&lt;b&gt;RefundRequest&lt;/b&gt;&lt;br&gt;amount : BigDecimal" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="845" y="120" width="360" height="130" as="geometry" />
         </mxCell>
         <mxCell id="pay_res" value="&lt;b&gt;PaymentResponse&lt;/b&gt;&lt;br&gt;paymentID / bookingID / pRuleID : int&lt;br&gt;amount / refundAmount : BigDecimal&lt;br&gt;currency / method / status : String&lt;br&gt;createdAt / processedAt : LocalDateTime&lt;br&gt;transactionReference : String; +from(payment)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
@@ -56,7 +56,7 @@
         <mxCell id="quote_if" value="&lt;b&gt;QuoteService&lt;/b&gt;&lt;hr&gt;«interface»&lt;br&gt;+calculateQuote(courtID, start, end) : Quote" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="505" y="1110" width="390" height="140" as="geometry" />
         </mxCell>
-        <mxCell id="payment_if" value="&lt;b&gt;PaymentService «interface»&lt;/b&gt;&lt;br&gt;+simulatePayment(bookingID, pRuleID, amount,&lt;br&gt;currency, method) : Payment&lt;br&gt;+refundPayment(paymentID, userID, amount) : Payment" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+        <mxCell id="payment_if" value="&lt;b&gt;PaymentService «interface»&lt;/b&gt;&lt;br&gt;+simulatePayment(..., simulateFailure) : Payment&lt;br&gt;+refundPayment(paymentID, userID, amount) : Payment" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="945" y="1110" width="390" height="140" as="geometry" />
         </mxCell>
         <mxCell id="courtpricing_if" value="&lt;b&gt;CourtPricing&lt;/b&gt;&lt;hr&gt;«interface»&lt;br&gt;+getCurrentPrice(courtID : int) : BigDecimal" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">

@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <mxfile host="Electron">
   <diagram id="payment-module" name="Figura 4-2">
     <mxGraphModel dx="1787" dy="1116" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
@@ -22,7 +23,7 @@
         <mxCell id="dom" parent="1" style="swimlane;html=1;startSize=26;horizontal=1;rounded=0;fillColor=#ffffff;strokeColor=#555555;dashed=1;fontStyle=2;" value="Domain Layer – business.payment" vertex="1">
           <mxGeometry height="348" width="1125" x="50" y="282" as="geometry" />
         </mxCell>
-        <mxCell id="paymentSvc" parent="dom" style="swimlane;html=1;startSize=85;horizontal=1;rounded=0;" value="&lt;b&gt;PaymentService «interface»&lt;/b&gt;&lt;br&gt;simulatePayment(bookingID, pRuleID, amount,&lt;div&gt;&amp;nbsp;currency, method)&lt;br&gt;SUCCESS → confirmBooking(bookingID)&lt;br&gt;FAILED → cancelPendingBooking(bookingID, reason)&lt;br&gt;refundPayment(paymentID, userID, amount)&lt;/div&gt;" vertex="1">
+        <mxCell id="paymentSvc" parent="dom" style="swimlane;html=1;startSize=85;horizontal=1;rounded=0;" value="&lt;b&gt;PaymentService «interface»&lt;/b&gt;&lt;br&gt;simulatePayment(..., simulateFailure)&lt;br&gt;SUCCESS → confirmBooking(bookingID)&lt;br&gt;FAILED → cancelPendingBooking(bookingID, reason)&lt;br&gt;refundPayment(paymentID, userID, amount)" vertex="1">
           <mxGeometry height="135" width="310" x="720" y="43" as="geometry" />
         </mxCell>
         <mxCell id="priceSvc" parent="1" style="swimlane;html=1;startSize=100;horizontal=1;rounded=0;" value="&lt;b&gt;PricingService «interface»&lt;/b&gt;&lt;br&gt;createPriceRule(actor, rule)&lt;br&gt;updatePriceRule(actor, id, changes)&lt;br&gt;activatePriceRule / deactivatePriceRule&lt;br&gt;getPriceRule / getPriceRulesForCourt" vertex="1">
