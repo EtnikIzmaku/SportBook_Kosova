@@ -9,17 +9,24 @@ import com.sportbook.data.booking.entity.BookingEntity;
 import com.sportbook.data.booking.mapper.BookingMapper;
 import com.sportbook.data.booking.repository.BookingRepository;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.locks.ReentrantLock;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 @Service
 public class BookingServiceImpl implements BookingService {
+
+    private static final int BOOKING_LOCK_STRIPES = 64;
 
     private final BookingRepository bookingRepository;
     private final AvailabilityService availabilityService;
     private final BookingMapper bookingMapper;
     private final CourtService courtService;
+    private final ReentrantLock[] bookingCreationLocks;
 
     public BookingServiceImpl(
             BookingRepository bookingRepository,
@@ -30,6 +37,8 @@ public class BookingServiceImpl implements BookingService {
         this.availabilityService = availabilityService;
         this.bookingMapper = bookingMapper;
         this.courtService = courtService;
+        this.bookingCreationLocks = new ReentrantLock[BOOKING_LOCK_STRIPES];
+        Arrays.setAll(this.bookingCreationLocks, ignored -> new ReentrantLock(true));
     }
 
     @Override
@@ -79,16 +88,40 @@ public class BookingServiceImpl implements BookingService {
     @Transactional
     public Booking createBooking(int userID, int courtID,
                                 LocalDateTime start, LocalDateTime end) {
-        if (userID <= 0) {
-            throw new IllegalArgumentException("userID must be positive");
-        }
-        if (!availabilityService.isAvailable(courtID, start, end)) {
-            throw new IllegalStateException("The court is not available for the requested time");
+        if (userID <= 0 || courtID <= 0) {
+            throw new IllegalArgumentException("userID and courtID must be positive");
         }
 
-        Booking booking = Booking.create(userID, courtID, start, end);
-        BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));
-        return bookingMapper.toModel(saved);
+        ReentrantLock lock = bookingCreationLocks[Math.floorMod(courtID, BOOKING_LOCK_STRIPES)];
+        lock.lock();
+        boolean unlockAfterTransaction = false;
+        try {
+            unlockAfterTransaction = releaseLockAfterTransaction(lock);
+            if (!availabilityService.isAvailable(courtID, start, end)) {
+                throw new IllegalStateException("The court is not available for the requested time");
+            }
+
+            Booking booking = Booking.create(userID, courtID, start, end);
+            BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));
+            return bookingMapper.toModel(saved);
+        } finally {
+            if (!unlockAfterTransaction) {
+                lock.unlock();
+            }
+        }
+    }
+
+    private boolean releaseLockAfterTransaction(ReentrantLock lock) {
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            return false;
+        }
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCompletion(int status) {
+                lock.unlock();
+            }
+        });
+        return true;
     }
 
     @Override

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -21,6 +22,12 @@ import com.sportbook.data.booking.repository.BookingRepository;
 import java.util.Optional;
 import java.util.Set;
 import java.time.LocalDateTime;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.mockito.ArgumentCaptor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -171,5 +178,52 @@ class BookingServiceImplTest {
 
         assertThrows(IllegalStateException.class,
                 () -> bookingService.completeBooking(12, confirmed.getEndDateTime().minusNanos(1)));
+    }
+
+    @Test
+    void concurrentRequestsCannotCreateTwoBookingsForTheSameCourtSlot() throws Exception {
+        AtomicBoolean occupied = new AtomicBoolean(false);
+        AvailabilityService availabilityService = mock(AvailabilityService.class);
+        BookingEntity savedEntity = mock(BookingEntity.class);
+        when(availabilityService.isAvailable(anyInt(), any(LocalDateTime.class), any(LocalDateTime.class)))
+                .thenAnswer(invocation -> !occupied.get());
+        when(bookingMapper.toEntity(any(Booking.class))).thenReturn(savedEntity);
+        when(bookingRepository.save(savedEntity)).thenAnswer(invocation -> {
+            Thread.sleep(100);
+            occupied.set(true);
+            return savedEntity;
+        });
+        when(bookingMapper.toModel(savedEntity)).thenReturn(mock(Booking.class));
+        bookingService = new BookingServiceImpl(
+                bookingRepository, availabilityService, bookingMapper, courtService);
+
+        LocalDateTime start = LocalDateTime.now().plusDays(3);
+        LocalDateTime end = start.plusHours(1);
+        CountDownLatch startTogether = new CountDownLatch(1);
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        try {
+            Future<Boolean> first = executor.submit(() -> tryCreate(startTogether, start, end));
+            Future<Boolean> second = executor.submit(() -> tryCreate(startTogether, start, end));
+            startTogether.countDown();
+
+            int successfulBookings = (first.get(5, TimeUnit.SECONDS) ? 1 : 0)
+                    + (second.get(5, TimeUnit.SECONDS) ? 1 : 0);
+
+            assertEquals(1, successfulBookings);
+            verify(bookingRepository).save(savedEntity);
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
+    private boolean tryCreate(CountDownLatch startTogether, LocalDateTime start, LocalDateTime end)
+            throws InterruptedException {
+        startTogether.await();
+        try {
+            bookingService.createBooking(7, 21, start, end);
+            return true;
+        } catch (IllegalStateException unavailable) {
+            return false;
+        }
     }
 }
