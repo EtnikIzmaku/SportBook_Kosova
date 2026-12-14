@@ -70,7 +70,8 @@ public class PaymentController {
         Quote quote = quoteService.calculateQuote(booking.getCourtID(),
                 booking.getStartDateTime(), booking.getEndDateTime());
         Payment payment = paymentService.simulatePayment(booking.getBookingID(),
-                quote.getPriceRule().getPRuleID(), quote.getAmount(), quote.getCurrency(), request.method());
+                quote.getPriceRule().getPRuleID(), quote.getAmount(), quote.getCurrency(),
+                request.method(), request.simulateFailure());
         return PaymentResponse.from(payment);
     }
 

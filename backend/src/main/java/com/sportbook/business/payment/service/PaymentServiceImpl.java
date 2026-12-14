@@ -31,7 +31,8 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     @Transactional
-    public Payment simulatePayment(int bookingID, int pRuleID, BigDecimal amount, String currency, String method) {
+    public Payment simulatePayment(int bookingID, int pRuleID, BigDecimal amount, String currency,
+                                   String method, boolean simulateFailure) {
         if (bookingID <= 0 || pRuleID <= 0) throw new IllegalArgumentException("bookingID and pRuleID must be positive");
         if (amount == null || amount.signum() <= 0) throw new IllegalArgumentException("amount must be positive");
         if (currency == null || !currency.matches("[A-Z]{3}")) throw new IllegalArgumentException("currency must be a 3-letter uppercase code");
@@ -47,7 +48,7 @@ public class PaymentServiceImpl implements PaymentService {
         payment.setAmount(amount.setScale(2, java.math.RoundingMode.HALF_UP));
         payment.setCurrency(currency);
         payment.setMethod(method.trim());
-        payment.setStatus(PaymentStatus.SUCCESS);
+        payment.setStatus(simulateFailure ? PaymentStatus.FAILED : PaymentStatus.SUCCESS);
         payment.setCreatedAt(LocalDateTime.now());
         payment.setProcessedAt(LocalDateTime.now());
         payment.setRefundAmount(BigDecimal.ZERO.setScale(2));
