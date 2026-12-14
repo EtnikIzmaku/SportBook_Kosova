@@ -1,6 +1,7 @@
 package com.sportbook.business.booking.service;
 
 import com.sportbook.business.booking.model.Booking;
+import com.sportbook.business.booking.model.BookingStatus;
 import com.sportbook.business.facility.model.Court;
 import com.sportbook.business.facility.service.CourtService;
 import com.sportbook.common.security.User;
@@ -100,6 +101,23 @@ public class BookingServiceImpl implements BookingService {
                 .orElseThrow(() -> new BookingNotFoundException(bookingID));
         Booking booking = bookingMapper.toModel(entity);
         booking.confirm();
+        BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));
+        return bookingMapper.toModel(saved);
+    }
+
+    @Override
+    @Transactional
+    public Booking cancelPendingBooking(int bookingID, String reason) {
+        if (bookingID <= 0 || reason == null || reason.isBlank()) {
+            throw new IllegalArgumentException("A valid booking ID and cancellation reason are required");
+        }
+        BookingEntity entity = bookingRepository.findById(bookingID)
+                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        Booking booking = bookingMapper.toModel(entity);
+        if (booking.getStatus() != BookingStatus.PENDING) {
+            throw new IllegalStateException("Only a pending booking can be cancelled for payment failure or timeout");
+        }
+        booking.cancel(reason.trim());
         BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));
         return bookingMapper.toModel(saved);
     }

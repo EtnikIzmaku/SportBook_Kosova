@@ -11,6 +11,9 @@ public interface BookingService {
 
     Booking confirmBooking(int bookingID);
 
+
+    Booking cancelPendingBooking(int bookingID, String reason);
+
     Booking completeBooking(int bookingID, LocalDateTime completedAt);
 
     Booking cancelBooking(int userID, int bookingID);

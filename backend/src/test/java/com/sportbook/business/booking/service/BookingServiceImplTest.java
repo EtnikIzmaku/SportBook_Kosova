@@ -112,6 +112,38 @@ class BookingServiceImplTest {
     }
 
     @Test
+    void cancelsPendingBookingAfterPaymentFailureOrTimeout() {
+        LocalDateTime start = LocalDateTime.now().plusDays(2);
+        Booking pending = Booking.restore(12, 7, 21, start, start.plusHours(1),
+                BookingStatus.PENDING, LocalDateTime.now(), null);
+        Booking cancelled = Booking.restore(12, 7, 21, start, start.plusHours(1),
+                BookingStatus.CANCELLED, pending.getCreatedAt(), "Payment expired");
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(pending, cancelled);
+        when(bookingMapper.toEntity(any(Booking.class))).thenReturn(bookingEntity);
+        when(bookingRepository.save(bookingEntity)).thenReturn(bookingEntity);
+
+        Booking result = bookingService.cancelPendingBooking(12, " Payment expired ");
+
+        assertEquals(BookingStatus.CANCELLED, result.getStatus());
+        assertEquals("Payment expired", result.getCancellationReason());
+        ArgumentCaptor<Booking> savedBooking = ArgumentCaptor.forClass(Booking.class);
+        verify(bookingMapper).toEntity(savedBooking.capture());
+        assertEquals(BookingStatus.CANCELLED, savedBooking.getValue().getStatus());
+        assertEquals("Payment expired", savedBooking.getValue().getCancellationReason());
+    }
+
+    @Test
+    void cannotCancelConfirmedBookingAsPendingPayment() {
+        LocalDateTime start = LocalDateTime.now().plusDays(2);
+        Booking confirmed = Booking.restore(12, 7, 21, start, start.plusHours(1),
+                BookingStatus.CONFIRMED, LocalDateTime.now(), null);
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(confirmed);
+
+        assertThrows(IllegalStateException.class,
+                () -> bookingService.cancelPendingBooking(12, "Payment failed"));
+    }
+
+    @Test
     void completesConfirmedBookingOnlyAfterItsEndTime() {
         LocalDateTime start = LocalDateTime.now().plusDays(2);
         Booking confirmed = Booking.restore(12, 7, 21, start, start.plusHours(1),
