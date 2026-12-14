@@ -35,7 +35,7 @@
         <mxCell id="quote_impl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;QuoteServiceImpl&lt;/b&gt;&lt;br&gt;-priceRuleRepository : PriceRuleRepository&lt;br&gt;-priceRuleMapper : PriceRuleMapper&lt;br&gt;+calculateQuote(courtID, start, end) : Quote&lt;br&gt;Rejects missing/ambiguous rules and cross-day quotes" vertex="1">
           <mxGeometry height="210" width="470" x="615" y="405" as="geometry" />
         </mxCell>
-        <mxCell id="payment_impl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentServiceImpl&lt;/b&gt;&lt;br&gt;-paymentRepository : PaymentRepository&lt;br&gt;-paymentMapper : PaymentMapper&lt;br&gt;-priceRuleRepository : PriceRuleRepository&lt;br&gt;-bookingService : BookingService&lt;br&gt;+simulatePayment(...) : Payment — simulated success&lt;br&gt;+refundPayment(paymentID, userID, amount) : Payment" vertex="1">
+        <mxCell id="payment_impl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PaymentServiceImpl&lt;/b&gt;&lt;br&gt;-paymentRepository : PaymentRepository&lt;br&gt;-paymentMapper : PaymentMapper&lt;br&gt;-priceRuleRepository : PriceRuleRepository&lt;br&gt;-bookingService : BookingService&lt;br&gt;SUCCESS → confirmBooking(bookingID)&lt;br&gt;FAILED → cancelPendingBooking(bookingID, reason)&lt;br&gt;Transactional payment and booking status update" vertex="1">
           <mxGeometry height="245" width="535" x="1135" y="405" as="geometry" />
         </mxCell>
         <mxCell id="court_required" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;CourtService «interface»&lt;/b&gt;&lt;br&gt;Facility module&lt;br&gt;+getCourtDetails(courtID) : Optional&amp;lt;Court&amp;gt;" vertex="1">
@@ -44,7 +44,7 @@
         <mxCell id="facility_consumer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="CourtServiceImpl (Facility) consumes CourtPricing.getCurrentPrice()" vertex="1">
           <mxGeometry height="95" width="525" x="1790" y="455" as="geometry" />
         </mxCell>
-        <mxCell id="booking_consumer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="PaymentServiceImpl uses BookingService.getBookingsForUser(userID) to verify booking ownership for refunds" vertex="1">
+        <mxCell id="booking_consumer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="Payment calls BookingService.confirmBooking() after SUCCESS and cancelPendingBooking() after FAILED; pending bookings expire at the same 15-minute cutoff" vertex="1">
           <mxGeometry height="120" width="525" x="1790" y="575" as="geometry" />
         </mxCell>
         <mxCell id="price_model" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;PriceRule&lt;/b&gt;&lt;br&gt;-pRuleID / courtID : int; -name : String&lt;br&gt;-dayOfWeek : DayOfWeek; startTime / endTime : LocalTime&lt;br&gt;-pricePerHour : BigDecimal; currency : String&lt;br&gt;-validFrom / validTo : LocalDate; isActive : boolean&lt;br&gt;JavaBean model with getters/setters; rule behavior is in PricingServiceImpl" vertex="1">
