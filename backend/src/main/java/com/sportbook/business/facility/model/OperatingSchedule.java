@@ -34,6 +34,9 @@ public class OperatingSchedule {
         if (scheduleType == ScheduleType.CLOSURE && (closureReason == null || closureReason.isBlank())) {
             throw new IllegalArgumentException("A closure requires a reason");
         }
+        if (scheduleType == ScheduleType.CLOSURE && (startTime != null || endTime != null)) {
+            throw new IllegalArgumentException("A closure covers whole days and must not have start or end time");
+        }
         this.scheduleID = scheduleID;
         this.dayOfWeek = dayOfWeek;
         this.startTime = startTime;
