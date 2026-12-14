@@ -2,15 +2,19 @@ package com.sportbook.business.booking.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.sportbook.business.booking.model.TimeSlot;
+import com.sportbook.business.facility.model.Court;
 import com.sportbook.business.facility.model.OperatingSchedule;
 import com.sportbook.business.facility.model.ScheduleType;
+import com.sportbook.business.facility.service.CourtService;
 import com.sportbook.business.facility.service.ScheduleService;
 import com.sportbook.data.booking.entity.BookingEntity;
 import com.sportbook.data.booking.repository.BookingRepository;
@@ -18,6 +22,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -27,14 +32,20 @@ class AvailabilityServiceImplTest {
     private static final LocalDate DATE = LocalDate.of(2030, 5, 6);
 
     private BookingRepository bookingRepository;
+    private CourtService courtService;
     private ScheduleService scheduleService;
     private AvailabilityServiceImpl availabilityService;
 
     @BeforeEach
     void setUp() {
         bookingRepository = mock(BookingRepository.class);
+        courtService = mock(CourtService.class);
         scheduleService = mock(ScheduleService.class);
-        availabilityService = new AvailabilityServiceImpl(bookingRepository, scheduleService);
+        availabilityService = new AvailabilityServiceImpl(bookingRepository, courtService, scheduleService);
+
+        Court court = mock(Court.class);
+        when(court.isBookable()).thenReturn(true);
+        when(courtService.getCourtDetails(COURT_ID)).thenReturn(Optional.of(court));
 
         OperatingSchedule regularSchedule = mock(OperatingSchedule.class);
         when(regularSchedule.getScheduleType()).thenReturn(ScheduleType.REGULAR);
@@ -80,6 +91,25 @@ class AvailabilityServiceImplTest {
 
         assertTrue(availabilityService.isAvailable(COURT_ID, freeStart, freeEnd));
         assertFalse(availabilityService.isAvailable(COURT_ID, outsideStart, outsideEnd));
+    }
+
+    @Test
+    void returnsNoSlotsWhenCourtIsNotBookable() {
+        Court court = mock(Court.class);
+        when(court.isBookable()).thenReturn(false);
+        when(courtService.getCourtDetails(COURT_ID)).thenReturn(Optional.of(court));
+
+        assertTrue(availabilityService.getAvailableSlots(COURT_ID, DATE).isEmpty());
+        verifyNoInteractions(scheduleService, bookingRepository);
+    }
+
+    @Test
+    void reportsMissingCourt() {
+        when(courtService.getCourtDetails(COURT_ID)).thenReturn(Optional.empty());
+
+        assertThrows(RequestedCourtNotFoundException.class,
+                () -> availabilityService.getAvailableSlots(COURT_ID, DATE));
+        verifyNoInteractions(scheduleService, bookingRepository);
     }
 
     private void givenNoBookings() {

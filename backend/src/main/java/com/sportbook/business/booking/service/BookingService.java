@@ -1,6 +1,7 @@
 package com.sportbook.business.booking.service;
 
 import com.sportbook.business.booking.model.Booking;
+import com.sportbook.common.security.User;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -14,7 +15,7 @@ public interface BookingService {
 
     List<Booking> getBookingsForUser(int userID);
 
-    Booking getBookingForUser(int userID, int bookingID);
+    Booking getBooking(User requester, int bookingID);
 
     boolean isBookingCompleted(int bookingID);
 }

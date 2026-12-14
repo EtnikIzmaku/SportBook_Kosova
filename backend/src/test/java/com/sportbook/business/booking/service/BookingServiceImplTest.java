@@ -1,0 +1,77 @@
+package com.sportbook.business.booking.service;
+
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import com.sportbook.business.booking.model.Booking;
+import com.sportbook.business.facility.model.Court;
+import com.sportbook.business.facility.model.Facility;
+import com.sportbook.business.facility.service.CourtService;
+import com.sportbook.common.security.User;
+import com.sportbook.data.booking.entity.BookingEntity;
+import com.sportbook.data.booking.mapper.BookingMapper;
+import com.sportbook.data.booking.repository.BookingRepository;
+import java.util.Optional;
+import java.util.Set;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class BookingServiceImplTest {
+
+    private BookingRepository bookingRepository;
+    private BookingMapper bookingMapper;
+    private CourtService courtService;
+    private BookingServiceImpl bookingService;
+    private BookingEntity bookingEntity;
+    private Booking booking;
+
+    @BeforeEach
+    void setUp() {
+        bookingRepository = mock(BookingRepository.class);
+        bookingMapper = mock(BookingMapper.class);
+        courtService = mock(CourtService.class);
+        bookingService = new BookingServiceImpl(
+                bookingRepository, mock(AvailabilityService.class), bookingMapper, courtService);
+
+        bookingEntity = mock(BookingEntity.class);
+        booking = mock(Booking.class);
+        when(bookingRepository.findById(12)).thenReturn(Optional.of(bookingEntity));
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(booking);
+    }
+
+    @Test
+    void bookingCustomerCanViewTheirBookingWithoutCourtLookup() {
+        when(bookingEntity.getUserID()).thenReturn(7);
+
+        Booking result = bookingService.getBooking(new User(7, Set.of(User.PLAYER)), 12);
+
+        assertSame(booking, result);
+        verifyNoInteractions(courtService);
+    }
+
+    @Test
+    void facilityOwnerCanViewBookingForTheirCourt() {
+        when(bookingEntity.getUserID()).thenReturn(7);
+        when(bookingEntity.getCourtID()).thenReturn(21);
+        Court court = mock(Court.class);
+        Facility facility = mock(Facility.class);
+        when(courtService.getCourtDetails(21)).thenReturn(Optional.of(court));
+        when(court.getFacility()).thenReturn(facility);
+        when(facility.isOwnedBy(42)).thenReturn(true);
+
+        Booking result = bookingService.getBooking(new User(42, Set.of(User.OWNER)), 12);
+
+        assertSame(booking, result);
+    }
+
+    @Test
+    void otherUserCannotViewBooking() {
+        when(bookingEntity.getUserID()).thenReturn(7);
+
+        assertThrows(SecurityException.class,
+                () -> bookingService.getBooking(new User(42, Set.of(User.PLAYER)), 12));
+    }
+}

@@ -1,6 +1,9 @@
 package com.sportbook.business.booking.service;
 
 import com.sportbook.business.booking.model.Booking;
+import com.sportbook.business.facility.model.Court;
+import com.sportbook.business.facility.service.CourtService;
+import com.sportbook.common.security.User;
 import com.sportbook.data.booking.entity.BookingEntity;
 import com.sportbook.data.booking.mapper.BookingMapper;
 import com.sportbook.data.booking.repository.BookingRepository;
@@ -15,14 +18,17 @@ public class BookingServiceImpl implements BookingService {
     private final BookingRepository bookingRepository;
     private final AvailabilityService availabilityService;
     private final BookingMapper bookingMapper;
+    private final CourtService courtService;
 
     public BookingServiceImpl(
             BookingRepository bookingRepository,
             AvailabilityService availabilityService,
-            BookingMapper bookingMapper) {
+            BookingMapper bookingMapper,
+            CourtService courtService) {
         this.bookingRepository = bookingRepository;
         this.availabilityService = availabilityService;
         this.bookingMapper = bookingMapper;
+        this.courtService = courtService;
     }
 
     @Override
@@ -38,14 +44,21 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional(readOnly = true)
-    public Booking getBookingForUser(int userID, int bookingID) {
-        if (userID <= 0 || bookingID <= 0) {
-            throw new IllegalArgumentException("userID and bookingID must be positive");
+    public Booking getBooking(User requester, int bookingID) {
+        if (requester == null || requester.userID() <= 0 || bookingID <= 0) {
+            throw new IllegalArgumentException("A valid requester and booking ID are required");
         }
         BookingEntity entity = bookingRepository.findById(bookingID)
                 .orElseThrow(() -> new BookingNotFoundException(bookingID));
-        if (entity.getUserID() != userID) {
-            throw new SecurityException("Only the booking owner can view this booking");
+        boolean isBookingCustomer = entity.getUserID() == requester.userID();
+        boolean isFacilityOwner = !isBookingCustomer
+                && requester.hasRole(User.OWNER)
+                && courtService.getCourtDetails(entity.getCourtID())
+                        .map(Court::getFacility)
+                        .map(facility -> facility.isOwnedBy(requester.userID()))
+                        .orElse(false);
+        if (!isBookingCustomer && !isFacilityOwner) {
+            throw new SecurityException("Only the booking customer or facility owner can view this booking");
         }
         return bookingMapper.toModel(entity);
     }

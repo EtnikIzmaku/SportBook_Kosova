@@ -1,6 +1,7 @@
 package com.sportbook.presentation.booking.controller;
 
 import com.sportbook.business.booking.service.BookingNotFoundException;
+import com.sportbook.business.booking.service.RequestedCourtNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +13,12 @@ public class BookingControllerAdvice {
 
     @ExceptionHandler(BookingNotFoundException.class)
     public ResponseEntity<ProblemDetail> bookingNotFound(BookingNotFoundException exception) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problem);
+    }
+
+    @ExceptionHandler(RequestedCourtNotFoundException.class)
+    public ResponseEntity<ProblemDetail> courtNotFound(RequestedCourtNotFoundException exception) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problem);
     }

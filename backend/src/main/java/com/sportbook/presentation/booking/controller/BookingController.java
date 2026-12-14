@@ -51,8 +51,7 @@ public class BookingController {
 
     @GetMapping("/{bookingID}")
     public BookingResponse getBooking(@PathVariable int bookingID) {
-        return BookingResponse.from(bookingService.getBookingForUser(
-                currentUser.getCurrentUser().userID(), bookingID));
+        return BookingResponse.from(bookingService.getBooking(currentUser.getCurrentUser(), bookingID));
     }
 
     @PostMapping

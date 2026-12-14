@@ -1,8 +1,10 @@
 package com.sportbook.business.booking.service;
 
 import com.sportbook.business.booking.model.TimeSlot;
+import com.sportbook.business.facility.model.Court;
 import com.sportbook.business.facility.model.OperatingSchedule;
 import com.sportbook.business.facility.model.ScheduleType;
+import com.sportbook.business.facility.service.CourtService;
 import com.sportbook.business.facility.service.ScheduleService;
 import com.sportbook.data.booking.entity.BookingEntity;
 import com.sportbook.data.booking.repository.BookingRepository;
@@ -11,6 +13,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,10 +21,15 @@ import org.springframework.transaction.annotation.Transactional;
 public class AvailabilityServiceImpl implements AvailabilityService {
 
     private final BookingRepository bookingRepository;
+    private final CourtService courtService;
     private final ScheduleService scheduleService;
 
-    public AvailabilityServiceImpl(BookingRepository bookingRepository, ScheduleService scheduleService) {
+    public AvailabilityServiceImpl(
+            BookingRepository bookingRepository,
+            CourtService courtService,
+            ScheduleService scheduleService) {
         this.bookingRepository = bookingRepository;
+        this.courtService = courtService;
         this.scheduleService = scheduleService;
     }
 
@@ -30,6 +38,14 @@ public class AvailabilityServiceImpl implements AvailabilityService {
     public List<TimeSlot> getAvailableSlots(int courtID, LocalDate date) {
         if (courtID <= 0 || date == null) {
             throw new IllegalArgumentException("A valid court and date are required");
+        }
+
+        Optional<Court> court = courtService.getCourtDetails(courtID);
+        if (court.isEmpty()) {
+            throw new RequestedCourtNotFoundException(courtID);
+        }
+        if (!court.get().isBookable()) {
+            return List.of();
         }
 
         List<OperatingSchedule> schedules = scheduleService.getOperatingHours(courtID, date);
