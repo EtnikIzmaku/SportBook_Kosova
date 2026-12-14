@@ -52,7 +52,15 @@ public class PaymentServiceImpl implements PaymentService {
         payment.setProcessedAt(LocalDateTime.now());
         payment.setRefundAmount(BigDecimal.ZERO.setScale(2));
         payment.setTransactionReference("SIM-" + UUID.randomUUID());
-        return paymentMapper.toDomain(paymentRepository.save(paymentMapper.toEntity(payment)));
+        Payment savedPayment = paymentMapper.toDomain(
+                paymentRepository.save(paymentMapper.toEntity(payment)));
+        switch (savedPayment.getStatus()) {
+            case SUCCESS -> bookingService.confirmBooking(bookingID);
+            case FAILED -> bookingService.cancelPendingBooking(bookingID, "Payment failed");
+            default -> throw new IllegalStateException(
+                    "A simulated payment must finish with SUCCESS or FAILED");
+        }
+        return savedPayment;
     }
 
     @Override
