@@ -1,12 +1,16 @@
 package com.sportbook.business.booking.service;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.sportbook.business.booking.model.Booking;
+import com.sportbook.business.booking.model.BookingStatus;
 import com.sportbook.business.facility.model.Court;
 import com.sportbook.business.facility.model.Facility;
 import com.sportbook.business.facility.service.CourtService;
@@ -16,6 +20,8 @@ import com.sportbook.data.booking.mapper.BookingMapper;
 import com.sportbook.data.booking.repository.BookingRepository;
 import java.util.Optional;
 import java.util.Set;
+import java.time.LocalDateTime;
+import org.mockito.ArgumentCaptor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -73,5 +79,65 @@ class BookingServiceImplTest {
 
         assertThrows(SecurityException.class,
                 () -> bookingService.getBooking(new User(42, Set.of(User.PLAYER)), 12));
+    }
+
+    @Test
+    void confirmsPendingBookingAfterSuccessfulPaymentCallback() {
+        Booking pending = Booking.restore(12, 7, 21,
+                LocalDateTime.now().plusDays(2), LocalDateTime.now().plusDays(2).plusHours(1),
+                BookingStatus.PENDING, LocalDateTime.now(), null);
+        Booking confirmed = Booking.restore(12, 7, 21,
+                pending.getStartDateTime(), pending.getEndDateTime(),
+                BookingStatus.CONFIRMED, pending.getCreatedAt(), null);
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(pending, confirmed);
+        when(bookingMapper.toEntity(any(Booking.class))).thenReturn(bookingEntity);
+        when(bookingRepository.save(bookingEntity)).thenReturn(bookingEntity);
+
+        Booking result = bookingService.confirmBooking(12);
+
+        assertEquals(BookingStatus.CONFIRMED, result.getStatus());
+        ArgumentCaptor<Booking> savedBooking = ArgumentCaptor.forClass(Booking.class);
+        verify(bookingMapper).toEntity(savedBooking.capture());
+        assertEquals(BookingStatus.CONFIRMED, savedBooking.getValue().getStatus());
+    }
+
+    @Test
+    void cannotConfirmBookingMoreThanOnce() {
+        Booking confirmed = Booking.restore(12, 7, 21,
+                LocalDateTime.now().plusDays(2), LocalDateTime.now().plusDays(2).plusHours(1),
+                BookingStatus.CONFIRMED, LocalDateTime.now(), null);
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(confirmed);
+
+        assertThrows(IllegalStateException.class, () -> bookingService.confirmBooking(12));
+    }
+
+    @Test
+    void completesConfirmedBookingOnlyAfterItsEndTime() {
+        LocalDateTime start = LocalDateTime.now().plusDays(2);
+        Booking confirmed = Booking.restore(12, 7, 21, start, start.plusHours(1),
+                BookingStatus.CONFIRMED, LocalDateTime.now(), null);
+        Booking completed = Booking.restore(12, 7, 21, start, start.plusHours(1),
+                BookingStatus.COMPLETED, confirmed.getCreatedAt(), null);
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(confirmed, completed);
+        when(bookingMapper.toEntity(any(Booking.class))).thenReturn(bookingEntity);
+        when(bookingRepository.save(bookingEntity)).thenReturn(bookingEntity);
+
+        Booking result = bookingService.completeBooking(12, confirmed.getEndDateTime());
+
+        assertEquals(BookingStatus.COMPLETED, result.getStatus());
+        ArgumentCaptor<Booking> savedBooking = ArgumentCaptor.forClass(Booking.class);
+        verify(bookingMapper).toEntity(savedBooking.capture());
+        assertEquals(BookingStatus.COMPLETED, savedBooking.getValue().getStatus());
+    }
+
+    @Test
+    void rejectsCompletionBeforeBookingEnd() {
+        LocalDateTime start = LocalDateTime.now().plusDays(2);
+        Booking confirmed = Booking.restore(12, 7, 21, start, start.plusHours(1),
+                BookingStatus.CONFIRMED, LocalDateTime.now(), null);
+        when(bookingMapper.toModel(bookingEntity)).thenReturn(confirmed);
+
+        assertThrows(IllegalStateException.class,
+                () -> bookingService.completeBooking(12, confirmed.getEndDateTime().minusNanos(1)));
     }
 }

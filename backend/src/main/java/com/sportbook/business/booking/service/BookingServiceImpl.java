@@ -92,6 +92,34 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional
+    public Booking confirmBooking(int bookingID) {
+        if (bookingID <= 0) {
+            throw new IllegalArgumentException("bookingID must be positive");
+        }
+        BookingEntity entity = bookingRepository.findById(bookingID)
+                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        Booking booking = bookingMapper.toModel(entity);
+        booking.confirm();
+        BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));
+        return bookingMapper.toModel(saved);
+    }
+
+    @Override
+    @Transactional
+    public Booking completeBooking(int bookingID, LocalDateTime completedAt) {
+        if (bookingID <= 0 || completedAt == null) {
+            throw new IllegalArgumentException("A valid booking ID and completion time are required");
+        }
+        BookingEntity entity = bookingRepository.findById(bookingID)
+                .orElseThrow(() -> new BookingNotFoundException(bookingID));
+        Booking booking = bookingMapper.toModel(entity);
+        booking.complete(completedAt);
+        BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));
+        return bookingMapper.toModel(saved);
+    }
+
+    @Override
+    @Transactional
     public Booking cancelBooking(int userID, int bookingID) {
         return cancelBooking(userID, bookingID, null);
     }

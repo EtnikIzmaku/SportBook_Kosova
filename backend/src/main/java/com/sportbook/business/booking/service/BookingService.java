@@ -9,6 +9,10 @@ public interface BookingService {
 
     Booking createBooking(int userID, int courtID, LocalDateTime start, LocalDateTime end);
 
+    Booking confirmBooking(int bookingID);
+
+    Booking completeBooking(int bookingID, LocalDateTime completedAt);
+
     Booking cancelBooking(int userID, int bookingID);
 
     Booking cancelBooking(int userID, int bookingID, String reason);
