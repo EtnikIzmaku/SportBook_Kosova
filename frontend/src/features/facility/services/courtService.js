@@ -5,6 +5,14 @@ export function searchCourts({ sportID, city, latitude, longitude }) {
   return apiRequest(`/api/courts/search?${params}`)
 }
 
+export function getCourt(courtID) {
+  return apiRequest(`/api/courts/${courtID}`)
+}
+
+export function getSchedules(courtID) {
+  return apiRequest(`/api/courts/${courtID}/schedules`)
+}
+
 export function getUserLocation(fallback) {
   return new Promise((resolve) => {
     if (!navigator.geolocation) return resolve(fallback)

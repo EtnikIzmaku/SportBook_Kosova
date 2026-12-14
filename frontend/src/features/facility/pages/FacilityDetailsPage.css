@@ -1,0 +1,94 @@
+.details {
+  padding: 48px max(24px, calc((100% - 1200px) / 2)) 80px;
+}
+
+.details-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.details-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.details h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  color: var(--blue);
+}
+
+.details h2 {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 4px solid var(--gold);
+  font-size: 36px;
+  color: var(--blue);
+}
+
+.details .details-facility {
+  margin: 8px 0 0;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.details-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin: 40px 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.details-facts div {
+  padding: 16px 24px 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.details-facts dt {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.details-facts dd {
+  margin: 4px 0 0;
+  font: 800 26px/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.details-note {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.schedule {
+  width: min(100%, 480px);
+  margin-top: 24px;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.schedule th,
+.schedule td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: start;
+}
+
+.schedule th {
+  font-weight: 500;
+}
+
+.schedule td {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.closures {
+  margin: 24px 0 0;
+  padding: 16px 24px;
+  border-left: 4px solid var(--gold);
+  background: var(--white);
+  list-style: none;
+}
