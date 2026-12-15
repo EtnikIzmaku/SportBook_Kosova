@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- route factories export route definitions, not HMR components */
 import { useParams } from 'react-router'
 import FacilityDetailsPage from '../features/facility/pages/FacilityDetailsPage.jsx'
+import MyFacilitiesPage from '../features/facility/pages/MyFacilitiesPage.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 
@@ -12,7 +13,7 @@ export function facilityRoutes(authState) {
       path: '/partner/facilities',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
-          <RoutePlaceholder title="Menaxhimi i fushave" role="OWNER" />
+          <MyFacilitiesPage />
         </ProtectedRoute>
       ),
     },

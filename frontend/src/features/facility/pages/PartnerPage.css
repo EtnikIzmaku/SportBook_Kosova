@@ -1,0 +1,86 @@
+.partner {
+  padding: 48px max(24px, calc((100% - 1200px) / 2)) 80px;
+}
+
+.partner h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  color: var(--blue);
+}
+
+.partner .partner-text {
+  margin: 8px 0 32px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.partner-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  background: var(--white);
+  font-size: 16px;
+}
+
+.partner-table th,
+.partner-table td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--rule);
+  text-align: start;
+}
+
+.partner-table thead th {
+  border-top: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.partner-table tbody th {
+  font: 800 22px/1.1 var(--font-display);
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: var(--gold);
+  color: var(--blue-deep);
+}
+
+.status-approved {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.status-rejected,
+.status-inactive {
+  background: var(--rule);
+  color: var(--blue-deep);
+}
+
+@media (max-width: 760px) {
+  .partner-table thead {
+    display: none;
+  }
+
+  .partner-table tr {
+    display: grid;
+    padding: 12px 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .partner-table th,
+  .partner-table td {
+    padding: 2px 0;
+    border: 0;
+  }
+}
