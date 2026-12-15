@@ -1,15 +1,25 @@
-const baseUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/+$/, '')
 
-export async function apiRequest(path, { method = 'GET', body } = {}) {
+export async function apiRequest(path, { method = 'GET', body, headers = {}, signal } = {}) {
+  if (typeof path !== 'string' || !path.startsWith('/api/')) {
+    throw new TypeError('API paths must start with /api/')
+  }
+
   const token = localStorage.getItem('token')
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData
+  const requestHeaders = new Headers(headers)
+  requestHeaders.set('Accept', 'application/json')
 
-  const response = await fetch(baseUrl + path, {
+  if (body !== undefined && !isFormData && !requestHeaders.has('Content-Type')) {
+    requestHeaders.set('Content-Type', 'application/json')
+  }
+  if (token) requestHeaders.set('Authorization', `Bearer ${token}`)
+
+  const response = await fetch(`${baseUrl}${path}`, {
     method,
-    headers: {
-      ...(body && { 'Content-Type': 'application/json' }),
-      ...(token && { Authorization: `Bearer ${token}` }),
-    },
-    body: body && JSON.stringify(body),
+    headers: requestHeaders,
+    body: body === undefined ? undefined : (isFormData || typeof body === 'string' ? body : JSON.stringify(body)),
+    signal,
   })
 
   if (response.status === 401) {
@@ -17,10 +27,21 @@ export async function apiRequest(path, { method = 'GET', body } = {}) {
     window.dispatchEvent(new Event('logout'))
   }
 
-  const data = await response.json().catch(() => null)
+  const responseText = response.status === 204 ? '' : await response.text()
+  let data = null
+  if (responseText) {
+    try {
+      data = JSON.parse(responseText)
+    } catch {
+      data = responseText
+    }
+  }
 
   if (!response.ok) {
-    throw new Error(data?.detail ?? `Kërkesa dështoi (${response.status})`)
+    const message = typeof data === 'string'
+      ? data
+      : data?.detail ?? data?.message ?? data?.title
+    throw new Error(message || `Kërkesa dështoi (${response.status})`)
   }
 
   return data
