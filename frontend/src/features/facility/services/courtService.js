@@ -23,3 +23,19 @@ export function getUserLocation(fallback) {
     )
   })
 }
+
+export function getSports() {
+  return apiRequest('/api/sports')
+}
+
+export function getFacilityCourts(facilityID) {
+  return apiRequest(`/api/facilities/${facilityID}/courts`)
+}
+
+export function addCourt(facilityID, court) {
+  return apiRequest(`/api/facilities/${facilityID}/courts`, { method: 'POST', body: court })
+}
+
+export function changeCourtStatus(courtID, status) {
+  return apiRequest(`/api/courts/${courtID}/status`, { method: 'PUT', body: { status } })
+}

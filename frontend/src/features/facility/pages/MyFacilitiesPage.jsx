@@ -54,7 +54,10 @@ export default function MyFacilitiesPage() {
                   <td>{f.address}</td>
                   <td>{f.avgRating != null ? `★ ${f.avgRating}` : 'Pa vlerësime'}</td>
                   <td><span className={`status status-${f.status.toLowerCase()}`}>{statusLabels[f.status]}</span></td>
-                  <td><Link to={`/partner/facilities/${f.facilityID}/edit`}>Ndrysho</Link></td>
+                  <td className="row-links">
+                    <Link to={`/partner/facilities/${f.facilityID}/courts`}>Fushat</Link>
+                    <Link to={`/partner/facilities/${f.facilityID}/edit`}>Ndrysho</Link>
+                  </td>
                 </tr>
               ))}
             </tbody>

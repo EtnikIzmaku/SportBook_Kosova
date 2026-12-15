@@ -3,6 +3,7 @@ import { useParams } from 'react-router'
 import FacilityDetailsPage from '../features/facility/pages/FacilityDetailsPage.jsx'
 import MyFacilitiesPage from '../features/facility/pages/MyFacilitiesPage.jsx'
 import FacilityFormPage from '../features/facility/pages/FacilityFormPage.jsx'
+import FacilityCourtsPage from '../features/facility/pages/FacilityCourtsPage.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 
@@ -31,6 +32,14 @@ export function facilityRoutes(authState) {
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <FacilityFormPage />
+        </ProtectedRoute>
+      ),
+    },
+    {
+      path: '/partner/facilities/:facilityID/courts',
+      element: (
+        <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
+          <FacilityCourtsPage />
         </ProtectedRoute>
       ),
     },

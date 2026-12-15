@@ -149,3 +149,48 @@
 .partner-form .button {
   justify-self: start;
 }
+
+.partner h2 {
+  margin: 56px 0 24px;
+  font-size: 36px;
+  color: var(--blue);
+}
+
+.partner .court-empty + .court-empty,
+.partner .court-empty + .partner-table {
+  margin-top: 16px;
+}
+
+.partner-form .check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.partner-form .check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+}
+
+.status-select {
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--blue-deep);
+  font: 500 14px var(--font-body);
+}
+
+.status-select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.row-links {
+  white-space: nowrap;
+}
+
+.row-links a + a {
+  margin-left: 16px;
+}
