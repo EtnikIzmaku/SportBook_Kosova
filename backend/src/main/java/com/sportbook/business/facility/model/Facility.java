@@ -68,7 +68,7 @@ public class Facility {
     }
 
     public void updateAverageRating(BigDecimal avgRating) {
-        if (avgRating == null || avgRating.compareTo(MIN_RATING) < 0 || avgRating.compareTo(MAX_RATING) > 0) {
+        if (avgRating != null && (avgRating.compareTo(MIN_RATING) < 0 || avgRating.compareTo(MAX_RATING) > 0)) {
             throw new IllegalArgumentException("Average rating must be between 1 and 5");
         }
         this.avgRating = avgRating;
