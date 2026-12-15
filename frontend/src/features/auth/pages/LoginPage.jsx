@@ -1,9 +1,29 @@
 import AuthLayout from '../components/AuthLayout.jsx'
+import { useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { useAuth } from '../context/AuthContext.jsx'
 
-export default function LoginPage({ onSubmit, error, loading }) {
+function homeForRole(roles = []) {
+  if (roles.includes('ADMIN')) return '/admin/reviews'
+  if (roles.includes('OWNER')) return '/partner/facilities'
+  return '/bookings'
+}
+
+export default function LoginPage() {
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
   const submit = (e) => {
     e.preventDefault()
-    onSubmit?.(Object.fromEntries(new FormData(e.target)))
+    setError('')
+    setLoading(true)
+    login(Object.fromEntries(new FormData(e.target)))
+      .then((user) => navigate(location.state?.from?.pathname || homeForRole(user.roles), { replace: true }))
+      .catch((requestError) => setError(requestError.message))
+      .finally(() => setLoading(false))
   }
 
   return (
@@ -23,7 +43,7 @@ export default function LoginPage({ onSubmit, error, loading }) {
         </button>
       </form>
       <p className="auth-switch">
-        Nuk ke llogari? <a href="/register">Regjistrohu</a>
+        Nuk ke llogari? <Link to="/register">Regjistrohu</Link>
       </p>
     </AuthLayout>
   )

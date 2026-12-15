@@ -1,15 +1,15 @@
 import { useRoutes } from 'react-router'
 import LoginPage from '../features/auth/pages/LoginPage.jsx'
 import RegisterPage from '../features/auth/pages/RegisterPage.jsx'
+import { useAuth } from '../features/auth/context/AuthContext.jsx'
 import { bookingRoutes } from './bookingRoutes.jsx'
 import { facilityRoutes } from './facilityRoutes.jsx'
 import { paymentRoutes } from './paymentRoutes.jsx'
 import { reviewRoutes } from './reviewRoutes.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 
-const EMPTY_AUTH_STATE = { user: null, isLoading: false }
-
-export default function AppRouter({ authState = EMPTY_AUTH_STATE }) {
+export default function AppRouter() {
+  const authState = useAuth()
   const element = useRoutes([
     ...facilityRoutes(authState),
     ...bookingRoutes(authState),

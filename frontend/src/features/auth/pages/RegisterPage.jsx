@@ -1,9 +1,22 @@
 import AuthLayout from '../components/AuthLayout.jsx'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { useAuth } from '../context/AuthContext.jsx'
 
-export default function RegisterPage({ onSubmit, error, loading }) {
+export default function RegisterPage() {
+  const { register } = useAuth()
+  const navigate = useNavigate()
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
   const submit = (e) => {
     e.preventDefault()
-    onSubmit?.(Object.fromEntries(new FormData(e.target)))
+    setError('')
+    setLoading(true)
+    register(Object.fromEntries(new FormData(e.target)))
+      .then(() => navigate('/bookings', { replace: true }))
+      .catch((requestError) => setError(requestError.message))
+      .finally(() => setLoading(false))
   }
 
   return (
@@ -31,7 +44,7 @@ export default function RegisterPage({ onSubmit, error, loading }) {
         </button>
       </form>
       <p className="auth-switch">
-        Ke llogari? <a href="/login">Hyr</a>
+        Ke llogari? <Link to="/login">Hyr</Link>
       </p>
     </AuthLayout>
   )
