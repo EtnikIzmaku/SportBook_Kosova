@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- provider and its hook belong to the same context module */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { apiRequest } from '../../../shared/api/apiClient.js'
+import * as authService from '../services/authService.js'
 
 const AuthContext = createContext(null)
 const USER_STORAGE_KEY = 'authUser'
@@ -68,23 +68,18 @@ export function AuthProvider({ children }) {
   }, [])
 
   const login = useCallback(async ({ email, password }) => {
-    const response = await apiRequest('/api/auth/login', {
-      method: 'POST',
-      body: { email: email.trim(), password },
-    })
-    return saveSession(response, { email: email.trim() })
+    const normalizedEmail = email.trim()
+    const response = await authService.login({ email: normalizedEmail, password })
+    return saveSession(response, { email: normalizedEmail })
   }, [saveSession])
 
   const register = useCallback(async ({ fullName, email, phone, password }) => {
     const normalizedEmail = email.trim()
-    const response = await apiRequest('/api/auth/register', {
-      method: 'POST',
-      body: {
-        fullName: fullName.trim(),
-        email: normalizedEmail,
-        phone: phone.trim() || null,
-        password,
-      },
+    const response = await authService.register({
+      fullName: fullName.trim(),
+      email: normalizedEmail,
+      phone: phone.trim() || null,
+      password,
     })
     return saveSession(response, { fullName: fullName.trim(), email: normalizedEmail })
   }, [saveSession])
