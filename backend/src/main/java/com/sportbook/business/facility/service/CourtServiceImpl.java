@@ -119,6 +119,18 @@ public class CourtServiceImpl implements CourtService {
                 .toList();
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Court> getFacilityCourts(User owner, int facilityID) {
+        Facility facility = facilityRepository.findById(facilityID)
+                .map(facilityMapper::toModel)
+                .orElseThrow(() -> new IllegalArgumentException("Facility not found: " + facilityID));
+        checkOwner(owner, facility);
+        return courtRepository.findByFacilityID(facilityID).stream()
+                .map(courtMapper::toModel)
+                .toList();
+    }
+
     private Court findCourt(int courtID) {
         return courtRepository.findById(courtID)
                 .map(courtMapper::toModel)

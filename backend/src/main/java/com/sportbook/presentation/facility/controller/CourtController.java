@@ -46,6 +46,13 @@ public class CourtController {
         return CourtResponse.from(court);
     }
 
+    @GetMapping("/facilities/{facilityID}/courts")
+    public List<CourtResponse> getFacilityCourts(@PathVariable int facilityID) {
+        return courtService.getFacilityCourts(currentUser.getCurrentUser(), facilityID).stream()
+                .map(CourtResponse::from)
+                .toList();
+    }
+
     @PutMapping("/courts/{courtID}/status")
     public StatusChangeResponse changeCourtStatus(@PathVariable int courtID,
                                                   @Valid @RequestBody StatusRequest request) {

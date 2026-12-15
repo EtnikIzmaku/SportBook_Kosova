@@ -16,6 +16,8 @@ public interface CourtService {
 
     boolean changeCourtStatus(User owner, int courtID, CourtStatus status);
 
+    List<Court> getFacilityCourts(User owner, int facilityID);
+
     List<CourtSearchResult> searchCourts(int sportID, String city, GeoLocation from);
 
     Optional<Court> getCourtDetails(int courtID);

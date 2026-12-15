@@ -21,5 +21,14 @@ public interface CourtRepository extends Repository<CourtEntity, Integer> {
             """)
     List<CourtEntity> findBookable(int sportID, String city);
 
+    @Query("""
+            select c from CourtEntity c
+            join fetch c.facility f
+            join fetch c.sport s
+            where f.facilityID = :facilityID
+            order by c.courtID
+            """)
+    List<CourtEntity> findByFacilityID(int facilityID);
+
     CourtEntity save(CourtEntity entity);
 }
