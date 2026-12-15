@@ -1,13 +1,11 @@
 /* eslint-disable react-refresh/only-export-components -- route factories export route definitions, not HMR components */
 import { useParams } from 'react-router'
 import FacilityDetailsPage from '../features/facility/pages/FacilityDetailsPage.jsx'
-import HomePage from '../features/facility/pages/HomePage.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 
 export function facilityRoutes(authState) {
   return [
-    { path: '/', element: <HomePage /> },
     { path: '/facilities', element: <RoutePlaceholder title="Fushat sportive" /> },
     { path: '/courts/:courtID', element: <FacilityDetailsRoute /> },
     {

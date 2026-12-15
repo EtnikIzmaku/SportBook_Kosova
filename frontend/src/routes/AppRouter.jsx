@@ -2,6 +2,7 @@ import { useRoutes } from 'react-router'
 import LoginPage from '../features/auth/pages/LoginPage.jsx'
 import RegisterPage from '../features/auth/pages/RegisterPage.jsx'
 import { useAuth } from '../features/auth/context/AuthContext.jsx'
+import HomePage from '../features/facility/pages/HomePage.jsx'
 import { bookingRoutes } from './bookingRoutes.jsx'
 import { facilityRoutes } from './facilityRoutes.jsx'
 import { paymentRoutes } from './paymentRoutes.jsx'
@@ -15,6 +16,7 @@ export default function AppRouter() {
     ...bookingRoutes(authState),
     ...paymentRoutes(authState),
     ...reviewRoutes(authState),
+    { path: '/', element: <HomePage /> },
     { path: '/login', element: <LoginPage /> },
     { path: '/register', element: <RegisterPage /> },
     { path: '/unauthorized', element: <RoutePlaceholder title="Nuk ke qasje në këtë faqe" /> },
