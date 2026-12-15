@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import HomeHeader from '../components/HomeHeader.jsx'
 import { getMyFacilities } from '../services/facilityService.js'
 import './HomePage.css'
@@ -25,7 +26,10 @@ export default function MyFacilitiesPage() {
     <div className="home">
       <HomeHeader />
       <main className="partner">
-        <h1>Objektet e mia</h1>
+        <div className="partner-head">
+          <h1>Objektet e mia</h1>
+          <Link className="button" to="/partner/facilities/new">Shto objekt</Link>
+        </div>
         <p className="partner-text">Objektet që ke regjistruar dhe statusi i miratimit të tyre.</p>
         {error && <p className="court-empty" role="alert">Objektet nuk u hapën: {error}</p>}
         {!facilities && !error && <p className="partner-text">Duke ngarkuar objektet</p>}
@@ -39,6 +43,7 @@ export default function MyFacilitiesPage() {
                 <th scope="col">Adresa</th>
                 <th scope="col">Nota</th>
                 <th scope="col">Statusi</th>
+                <td />
               </tr>
             </thead>
             <tbody>
@@ -49,6 +54,7 @@ export default function MyFacilitiesPage() {
                   <td>{f.address}</td>
                   <td>{f.avgRating != null ? `★ ${f.avgRating}` : 'Pa vlerësime'}</td>
                   <td><span className={`status status-${f.status.toLowerCase()}`}>{statusLabels[f.status]}</span></td>
+                  <td><Link to={`/partner/facilities/${f.facilityID}/edit`}>Ndrysho</Link></td>
                 </tr>
               ))}
             </tbody>
