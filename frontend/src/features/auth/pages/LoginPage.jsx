@@ -1,4 +1,5 @@
 import AuthLayout from '../components/AuthLayout.jsx'
+import PasswordInput from '../components/PasswordInput.jsx'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -35,7 +36,7 @@ export default function LoginPage() {
         </label>
         <label>
           Fjalëkalimi
-          <input name="password" type="password" autoComplete="current-password" required />
+          <PasswordInput autoComplete="current-password" required />
         </label>
         {error && <p className="auth-error" role="alert">{error}</p>}
         <button className="button" type="submit" disabled={loading}>

@@ -1,4 +1,5 @@
 import AuthLayout from '../components/AuthLayout.jsx'
+import PasswordInput from '../components/PasswordInput.jsx'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -36,7 +37,7 @@ export default function RegisterPage() {
         </label>
         <label>
           <span>Fjalëkalimi <small>të paktën 8 karaktere</small></span>
-          <input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={72} required />
+          <PasswordInput autoComplete="new-password" minLength={8} maxLength={72} required />
         </label>
         {error && <p className="auth-error" role="alert">{error}</p>}
         <button className="button" type="submit" disabled={loading}>
