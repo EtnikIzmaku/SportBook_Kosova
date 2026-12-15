@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Table(name = "bookings", indexes = {
         @Index(name = "idx_bookings_status_created_at", columnList = "status, created_at"),
         @Index(name = "idx_bookings_court_status_start_end",
-                columnList = "court_id, status, start_date_time, end_date_time")
+                columnList = "courtID, status, start_date_time, end_date_time")
 })
 public class BookingEntity {
 

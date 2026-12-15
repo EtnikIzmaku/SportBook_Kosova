@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -23,22 +24,31 @@ public class BookingServiceImpl implements BookingService {
     private static final int BOOKING_LOCK_STRIPES = 64;
 
     private final BookingRepository bookingRepository;
-    private final AvailabilityService availabilityService;
+    private final BookingValidationService bookingValidationService;
     private final BookingMapper bookingMapper;
     private final CourtService courtService;
     private final ReentrantLock[] bookingCreationLocks;
 
+    @Autowired
     public BookingServiceImpl(
             BookingRepository bookingRepository,
-            AvailabilityService availabilityService,
+            BookingValidationService bookingValidationService,
             BookingMapper bookingMapper,
             CourtService courtService) {
         this.bookingRepository = bookingRepository;
-        this.availabilityService = availabilityService;
+        this.bookingValidationService = bookingValidationService;
         this.bookingMapper = bookingMapper;
         this.courtService = courtService;
         this.bookingCreationLocks = new ReentrantLock[BOOKING_LOCK_STRIPES];
         Arrays.setAll(this.bookingCreationLocks, ignored -> new ReentrantLock(true));
+    }
+
+    BookingServiceImpl(
+            BookingRepository bookingRepository,
+            AvailabilityService availabilityService,
+            BookingMapper bookingMapper,
+            CourtService courtService) {
+        this(bookingRepository, new BookingValidationService(availabilityService), bookingMapper, courtService);
     }
 
     @Override
@@ -88,8 +98,8 @@ public class BookingServiceImpl implements BookingService {
     @Transactional
     public Booking createBooking(int userID, int courtID,
                                 LocalDateTime start, LocalDateTime end) {
-        if (userID <= 0 || courtID <= 0) {
-            throw new IllegalArgumentException("userID and courtID must be positive");
+        if (userID <= 0) {
+            throw new IllegalArgumentException("userID must be positive");
         }
 
         ReentrantLock lock = bookingCreationLocks[Math.floorMod(courtID, BOOKING_LOCK_STRIPES)];
@@ -97,9 +107,7 @@ public class BookingServiceImpl implements BookingService {
         boolean unlockAfterTransaction = false;
         try {
             unlockAfterTransaction = releaseLockAfterTransaction(lock);
-            if (!availabilityService.isAvailable(courtID, start, end)) {
-                throw new IllegalStateException("The court is not available for the requested time");
-            }
+            bookingValidationService.validateCreateRequest(courtID, start, end);
 
             Booking booking = Booking.create(userID, courtID, start, end);
             BookingEntity saved = bookingRepository.save(bookingMapper.toEntity(booking));

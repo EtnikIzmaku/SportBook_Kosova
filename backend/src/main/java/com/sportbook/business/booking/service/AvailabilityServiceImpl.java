@@ -39,12 +39,16 @@ public class AvailabilityServiceImpl implements AvailabilityService {
         if (courtID <= 0 || date == null) {
             throw new IllegalArgumentException("A valid court and date are required");
         }
+        LocalDateTime now = LocalDateTime.now();
 
         Optional<Court> court = courtService.getCourtDetails(courtID);
         if (court.isEmpty()) {
             throw new RequestedCourtNotFoundException(courtID);
         }
         if (!court.get().isBookable()) {
+            return List.of();
+        }
+        if (date.isBefore(now.toLocalDate())) {
             return List.of();
         }
 
@@ -54,6 +58,10 @@ public class AvailabilityServiceImpl implements AvailabilityService {
                 .map(schedule -> new Window(
                         date.atTime(schedule.getStartTime()),
                         date.atTime(schedule.getEndTime())))
+                .map(window -> date.equals(now.toLocalDate()) && window.start().isBefore(now)
+                        ? new Window(now, window.end())
+                        : window)
+                .filter(window -> window.start().isBefore(window.end()))
                 .toList();
 
         List<Window> blocked = new ArrayList<>();
