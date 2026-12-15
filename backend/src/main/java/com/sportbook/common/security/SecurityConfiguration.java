@@ -75,7 +75,8 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/bookings/availability", "/api/courts/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/bookings/availability", "/api/courts/**", "/api/sports")
+                        .permitAll()
                         .requestMatchers("/api/admin/**").hasRole(User.ADMIN)
                         .requestMatchers(HttpMethod.GET, "/api/facilities/mine").hasRole(User.OWNER)
                         .requestMatchers(HttpMethod.GET, "/api/facilities").hasRole(User.ADMIN)
