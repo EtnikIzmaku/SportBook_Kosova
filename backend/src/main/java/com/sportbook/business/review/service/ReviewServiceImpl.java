@@ -142,8 +142,7 @@ public class ReviewServiceImpl implements ReviewService {
     }
 
     private void syncAverage(int facilityID) {
-        BigDecimal average = reviews.averageRating(facilityID);
-        if (average != null) facilityService.updateAverageRating(facilityID, average);
+        facilityService.updateAverageRating(facilityID, reviews.averageRating(facilityID));
     }
 
     private void requireRole(User user, String role) {
