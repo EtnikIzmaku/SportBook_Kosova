@@ -1,12 +1,10 @@
 package com.sportbook.presentation.review.controller;
 
 import com.sportbook.business.review.service.ReviewService;
-import com.sportbook.business.review.service.ReviewReportService;
 import com.sportbook.common.security.CurrentUser;
-import com.sportbook.presentation.review.dto.CreateReviewReportRequest;
 import com.sportbook.presentation.review.dto.CreateReviewRequest;
+import com.sportbook.presentation.review.dto.ModerationRequest;
 import com.sportbook.presentation.review.dto.OwnerReplyRequest;
-import com.sportbook.presentation.review.dto.ReviewReportResponse;
 import com.sportbook.presentation.review.dto.ReviewResponse;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -17,60 +15,39 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/reviews")
+@RequestMapping("/api")
 public class ReviewController {
     private final ReviewService reviewService;
-    private final ReviewReportService reviewReportService;
     private final CurrentUser currentUser;
 
-    public ReviewController(ReviewService reviewService, ReviewReportService reviewReportService, CurrentUser currentUser) {
+    public ReviewController(ReviewService reviewService, CurrentUser currentUser) {
         this.reviewService = reviewService;
-        this.reviewReportService = reviewReportService;
         this.currentUser = currentUser;
     }
 
-    @PostMapping
+    @PostMapping("/reviews")
     @ResponseStatus(HttpStatus.CREATED)
-    public ReviewResponse create(@Valid @RequestBody CreateReviewRequest request) {
+    public ReviewResponse submitReview(@Valid @RequestBody CreateReviewRequest request) {
         return ReviewResponse.from(reviewService.submitReview(currentUser.getCurrentUser(), request.bookingID(),
                 request.rating(), request.comment()));
     }
 
-    @GetMapping("/facilities/{facilityID}")
-    public List<ReviewResponse> getForFacility(@PathVariable int facilityID) {
-        return reviewService.getFacilityReviews(facilityID).stream().map(ReviewResponse::from).toList();
+    @PutMapping("/reviews/{reviewID}/moderation")
+    public void moderateReview(@PathVariable int reviewID, @Valid @RequestBody ModerationRequest request) {
+        reviewService.moderateReview(currentUser.getCurrentUser(), reviewID, request.approved());
     }
 
-    @PostMapping("/reports")
-    @ResponseStatus(HttpStatus.CREATED)
-    public ReviewReportResponse report(@Valid @RequestBody CreateReviewReportRequest request) {
-        return ReviewReportResponse.from(reviewReportService.reportReview(currentUser.getCurrentUser(), request.reviewID(),
-                request.reason(), request.details()));
-    }
-
-    @PutMapping("/{reviewID}/reply")
-    public void reply(@PathVariable int reviewID, @Valid @RequestBody OwnerReplyRequest request) {
+    @PutMapping("/reviews/{reviewID}/reply")
+    public void replyToReview(@PathVariable int reviewID, @Valid @RequestBody OwnerReplyRequest request) {
         reviewService.replyToReview(currentUser.getCurrentUser(), reviewID, request.response());
     }
 
-    @PutMapping("/{reviewID}/approve")
-    public void approve(@PathVariable int reviewID) {
-        reviewService.moderateReview(currentUser.getCurrentUser(), reviewID, true);
-    }
-
-    @PutMapping("/{reviewID}/remove")
-    public void remove(@PathVariable int reviewID) {
-        reviewService.moderateReview(currentUser.getCurrentUser(), reviewID, false);
-    }
-
-    @PutMapping("/reports/{reportID}/resolve")
-    public void resolveReport(@PathVariable int reportID,
-            @RequestParam(defaultValue = "false") boolean removeReview) {
-        reviewReportService.resolveReviewReport(currentUser.getCurrentUser(), reportID, removeReview);
+    @GetMapping("/facilities/{facilityID}/reviews")
+    public List<ReviewResponse> getFacilityReviews(@PathVariable int facilityID) {
+        return reviewService.getFacilityReviews(facilityID).stream().map(ReviewResponse::from).toList();
     }
 }
