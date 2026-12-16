@@ -1,14 +1,13 @@
 package com.sportbook.business.review.service;
 
+import com.sportbook.business.booking.model.Booking;
+import com.sportbook.business.booking.service.BookingService;
+import com.sportbook.business.facility.model.Court;
+import com.sportbook.business.facility.service.CourtService;
 import com.sportbook.business.facility.service.FacilityService;
 import com.sportbook.business.review.model.Review;
 import com.sportbook.business.review.model.ReviewReport;
 import com.sportbook.common.security.User;
-import com.sportbook.data.booking.entity.BookingEntity;
-import com.sportbook.data.booking.repository.BookingRepository;
-import com.sportbook.data.facility.entity.CourtEntity;
-import com.sportbook.data.facility.repository.CourtRepository;
-import com.sportbook.data.facility.repository.FacilityRepository;
 import com.sportbook.data.review.entity.ReviewEntity;
 import com.sportbook.data.review.entity.ReviewReportEntity;
 import com.sportbook.data.review.mapper.ReviewMapper;
@@ -25,21 +24,19 @@ import org.springframework.transaction.annotation.Transactional;
 public class ReviewServiceImpl implements ReviewService {
     private final ReviewRepository reviews;
     private final ReviewReportRepository reports;
-    private final BookingRepository bookings;
-    private final CourtRepository courts;
-    private final FacilityRepository facilities;
+    private final BookingService bookingService;
+    private final CourtService courtService;
     private final ReviewMapper reviewMapper;
     private final ReviewReportMapper reportMapper;
     private final FacilityService facilityService;
 
     public ReviewServiceImpl(ReviewRepository reviews, ReviewReportRepository reports,
-            BookingRepository bookings, CourtRepository courts, FacilityRepository facilities,
+            BookingService bookingService, CourtService courtService,
             ReviewMapper reviewMapper, ReviewReportMapper reportMapper, FacilityService facilityService) {
         this.reviews = reviews;
         this.reports = reports;
-        this.bookings = bookings;
-        this.courts = courts;
-        this.facilities = facilities;
+        this.bookingService = bookingService;
+        this.courtService = courtService;
         this.reviewMapper = reviewMapper;
         this.reportMapper = reportMapper;
         this.facilityService = facilityService;
@@ -48,12 +45,11 @@ public class ReviewServiceImpl implements ReviewService {
     @Override @Transactional
     public Review create(User player, int bookingID, int rating, String comment) {
         requireRole(player, User.PLAYER);
-        BookingEntity booking = bookings.findById(bookingID)
-                .orElseThrow(() -> new IllegalArgumentException("Booking not found: " + bookingID));
+        Booking booking = bookingService.getBooking(player, bookingID);
         if (booking.getUserID() != player.userID()) throw new AccessDeniedException("This booking belongs to another user");
-        if (!"COMPLETED".equals(booking.getStatus())) throw new IllegalStateException("Only completed bookings can be reviewed");
+        if (!bookingService.isBookingCompleted(bookingID)) throw new IllegalStateException("Only completed bookings can be reviewed");
         if (reviews.existsByBookingID(bookingID)) throw new IllegalStateException("This booking already has a review");
-        CourtEntity court = courts.findById(booking.getCourtID())
+        Court court = courtService.getCourtDetails(booking.getCourtID())
                 .orElseThrow(() -> new IllegalArgumentException("Court not found: " + booking.getCourtID()));
         Review saved = reviewMapper.toModel(reviews.save(reviewMapper.toEntity(
                 Review.create(bookingID, court.getFacility().getFacilityID(), rating, comment))));
@@ -96,9 +92,12 @@ public class ReviewServiceImpl implements ReviewService {
     public Review reply(User owner, int reviewID, String response) {
         requireRole(owner, User.OWNER);
         Review review = findReview(reviewID);
-        int facilityOwner = facilities.findById(review.getFacilityID())
-                .orElseThrow(() -> new IllegalArgumentException("Facility not found: " + review.getFacilityID())).getOwnerID();
-        if (facilityOwner != owner.userID()) throw new AccessDeniedException("Only the facility owner can reply");
+        Booking booking = bookingService.getBooking(owner, review.getBookingID());
+        boolean isFacilityOwner = courtService.getCourtDetails(booking.getCourtID())
+                .map(Court::getFacility)
+                .map(facility -> facility.isOwnedBy(owner.userID()))
+                .orElse(false);
+        if (!isFacilityOwner) throw new AccessDeniedException("Only the facility owner can reply");
         review.reply(response);
         return save(review);
     }
