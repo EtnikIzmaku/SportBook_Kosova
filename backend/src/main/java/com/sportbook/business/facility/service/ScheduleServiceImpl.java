@@ -53,6 +53,9 @@ public class ScheduleServiceImpl implements ScheduleService {
         if (courtRepository.findById(courtID).isEmpty()) {
             throw new IllegalArgumentException("Court not found: " + courtID);
         }
+        if (date == null) {
+            return findSchedules(courtID);
+        }
         List<OperatingSchedule> applicable = findSchedules(courtID).stream()
                 .filter(schedule -> schedule.appliesTo(date))
                 .toList();

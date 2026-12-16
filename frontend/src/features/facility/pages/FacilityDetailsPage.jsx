@@ -39,7 +39,7 @@ export default function FacilityDetailsPage({ courtID }) {
             <dl className="details-facts">
               <div><dt>Sporti</dt><dd>{court.sportName}</dd></div>
               <div><dt>Kapaciteti</dt><dd>{court.capacity} lojtarë</dd></div>
-              <div><dt>Sipërfaqja</dt><dd>{court.surfaceType}</dd></div>
+              <div><dt>Sipërfaqja</dt><dd>{court.surfaceType || 'E pacaktuar'}</dd></div>
               <div><dt>Ambienti</dt><dd>{court.isIndoor ? 'I mbyllur' : 'Në të hapur'}</dd></div>
               <div><dt>Statusi</dt><dd>{statusLabels[court.status]}</dd></div>
             </dl>

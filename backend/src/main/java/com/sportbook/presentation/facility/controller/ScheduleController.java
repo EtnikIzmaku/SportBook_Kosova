@@ -43,7 +43,8 @@ public class ScheduleController {
     }
 
     @GetMapping
-    public List<ScheduleResponse> getOperatingHours(@PathVariable int courtID, @RequestParam LocalDate date) {
+    public List<ScheduleResponse> getOperatingHours(@PathVariable int courtID,
+                                                    @RequestParam(required = false) LocalDate date) {
         return scheduleService.getOperatingHours(courtID, date).stream()
                 .map(ScheduleResponse::from)
                 .toList();

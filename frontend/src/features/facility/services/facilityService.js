@@ -9,3 +9,11 @@ export function saveFacility(facilityID, facility) {
     ? apiRequest(`/api/facilities/${facilityID}`, { method: 'PUT', body: facility })
     : apiRequest('/api/facilities', { method: 'POST', body: facility })
 }
+
+export function getPendingFacilities() {
+  return apiRequest('/api/facilities?status=PENDING')
+}
+
+export function reviewFacility(facilityID, approved) {
+  return apiRequest(`/api/facilities/${facilityID}/review`, { method: 'PUT', body: { approved } })
+}

@@ -194,3 +194,32 @@
 .row-links a + a {
   margin-left: 16px;
 }
+
+.row-actions {
+  white-space: nowrap;
+}
+
+.row-actions .button {
+  padding: 8px 16px;
+}
+
+.button-plain {
+  margin-left: 12px;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: 500 16px var(--font-body);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.button-plain:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.partner .button:hover {
+  background: var(--blue);
+  color: var(--white);
+}
