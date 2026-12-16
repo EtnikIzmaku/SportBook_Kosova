@@ -11,6 +11,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,5 +49,11 @@ public class ScheduleController {
         return scheduleService.getOperatingHours(courtID, date).stream()
                 .map(ScheduleResponse::from)
                 .toList();
+    }
+
+    @DeleteMapping("/{scheduleID}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void removeSchedule(@PathVariable int courtID, @PathVariable int scheduleID) {
+        scheduleService.removeSchedule(currentUser.getCurrentUser(), courtID, scheduleID);
     }
 }

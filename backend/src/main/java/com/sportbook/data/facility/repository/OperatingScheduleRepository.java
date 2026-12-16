@@ -11,4 +11,6 @@ public interface OperatingScheduleRepository extends Repository<OperatingSchedul
     List<OperatingScheduleEntity> findByCourtID(int courtID);
 
     OperatingScheduleEntity save(OperatingScheduleEntity entity);
+
+    void deleteById(int scheduleID);
 }

@@ -65,6 +65,19 @@ public class ScheduleServiceImpl implements ScheduleService {
         return closures.isEmpty() ? applicable : closures;
     }
 
+    @Override
+    @Transactional
+    public void removeSchedule(User owner, int courtID, int scheduleID) {
+        Court court = courtRepository.findById(courtID)
+                .map(courtMapper::toModel)
+                .orElseThrow(() -> new IllegalArgumentException("Court not found: " + courtID));
+        checkOwner(owner, court);
+        if (findSchedules(courtID).stream().noneMatch(schedule -> schedule.getScheduleID() == scheduleID)) {
+            throw new IllegalArgumentException("Schedule not found: " + scheduleID);
+        }
+        scheduleRepository.deleteById(scheduleID);
+    }
+
     private List<OperatingSchedule> findSchedules(int courtID) {
         return scheduleRepository.findByCourtID(courtID).stream()
                 .map(scheduleMapper::toModel)

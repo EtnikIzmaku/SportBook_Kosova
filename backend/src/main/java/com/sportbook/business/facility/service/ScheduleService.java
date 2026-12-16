@@ -15,4 +15,6 @@ public interface ScheduleService {
                                      LocalDate validTo, String closureReason);
 
     List<OperatingSchedule> getOperatingHours(int courtID, LocalDate date);
+
+    void removeSchedule(User owner, int courtID, int scheduleID);
 }
