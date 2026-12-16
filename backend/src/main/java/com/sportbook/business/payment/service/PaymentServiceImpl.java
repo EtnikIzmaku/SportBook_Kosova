@@ -37,13 +37,14 @@ public class PaymentServiceImpl implements PaymentService {
         if (amount == null || amount.signum() <= 0) throw new IllegalArgumentException("amount must be positive");
         if (currency == null || !currency.matches("[A-Z]{3}")) throw new IllegalArgumentException("currency must be a 3-letter uppercase code");
         if (method == null || method.isBlank()) throw new IllegalArgumentException("Payment method is required");
+        if (paymentRepository.existsByBookingIDAndStatus(bookingID, PaymentStatus.SUCCESS.name()))
+            throw new IllegalStateException("This booking already has a successful payment");
         var priceRule = priceRuleRepository.findById(pRuleID)
                 .orElseThrow(() -> new IllegalArgumentException("Price rule not found: " + pRuleID));
         if (!priceRule.getCurrency().equals(currency))
             throw new IllegalArgumentException("Payment currency must match the quoted price rule");
         Payment payment = new Payment();
         payment.setBookingID(bookingID);
-        // pRuleID is the immutable pricing snapshot key used for this payment.
         payment.setPRuleID(pRuleID);
         payment.setAmount(amount.setScale(2, java.math.RoundingMode.HALF_UP));
         payment.setCurrency(currency);

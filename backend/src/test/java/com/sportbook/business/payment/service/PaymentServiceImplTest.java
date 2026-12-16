@@ -1,8 +1,10 @@
 package com.sportbook.business.payment.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
@@ -59,6 +61,18 @@ class PaymentServiceImplTest {
 
         assertEquals(PaymentStatus.FAILED, payment.getStatus());
         verify(bookingService).cancelPendingBooking(12, "Payment failed");
+        verifyNoMoreInteractions(bookingService);
+    }
+
+    @Test
+    void secondSimulationIsRejectedWhenBookingAlreadyHasSuccessfulPayment() {
+        when(paymentRepository.existsByBookingIDAndStatus(12, PaymentStatus.SUCCESS.name()))
+                .thenReturn(true);
+
+        assertThrows(IllegalStateException.class, () -> paymentService.simulatePayment(
+                12, 5, new BigDecimal("20.00"), "EUR", "CARD", false));
+
+        verify(paymentRepository, never()).save(any(PaymentEntity.class));
         verifyNoMoreInteractions(bookingService);
     }
 }

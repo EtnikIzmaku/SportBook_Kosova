@@ -46,7 +46,6 @@ public class PricingServiceImpl implements PricingService {
         PriceRule current = priceRuleMapper.toDomain(entity);
         requireCourtOwner(actor, current.getCourtID());
         changes.setPRuleID(ruleID);
-        // A rule cannot be moved to a different court by updating it.
         changes.setCourtID(current.getCourtID());
         validateRule(changes);
         if (changes.isActive()) requireNoOverlap(changes, ruleID);
