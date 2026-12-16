@@ -1,8 +1,17 @@
 import ProtectedRoute from './ProtectedRoute.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
+import SubmitReviewPage from '../features/review/pages/SubmitReviewPage.jsx'
 
 export function reviewRoutes(authState) {
   return [
+    {
+      path: '/reviews/bookings/:bookingID/new',
+      element: (
+        <ProtectedRoute authState={authState} allowedRoles={['PLAYER']}>
+          <SubmitReviewPage />
+        </ProtectedRoute>
+      ),
+    },
     { path: '/reviews', element: <RoutePlaceholder title="Vlerësimet" /> },
     {
       path: '/partner/reviews',

@@ -1,0 +1,40 @@
+.submit-review-page {
+  width: min(640px, calc(100% - 32px));
+  margin: 32px auto;
+}
+
+.submit-review-page h1 {
+  margin: 20px 0 8px;
+}
+
+.submit-review-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #d9e0e6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.submit-review-form select,
+.submit-review-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #b9c4ce;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.submit-review-form textarea {
+  resize: vertical;
+}
+
+.submit-review-form small {
+  color: #596674;
+  text-align: right;
+}
+
+.submit-review-error {
+  color: #a12622;
+}
