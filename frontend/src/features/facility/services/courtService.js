@@ -39,3 +39,11 @@ export function addCourt(facilityID, court) {
 export function changeCourtStatus(courtID, status) {
   return apiRequest(`/api/courts/${courtID}/status`, { method: 'PUT', body: { status } })
 }
+
+export function addSchedule(courtID, schedule) {
+  return apiRequest(`/api/courts/${courtID}/schedules`, { method: 'POST', body: schedule })
+}
+
+export function removeSchedule(courtID, scheduleID) {
+  return apiRequest(`/api/courts/${courtID}/schedules/${scheduleID}`, { method: 'DELETE' })
+}

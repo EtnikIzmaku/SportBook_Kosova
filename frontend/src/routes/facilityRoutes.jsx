@@ -5,6 +5,7 @@ import MyFacilitiesPage from '../features/facility/pages/MyFacilitiesPage.jsx'
 import FacilityFormPage from '../features/facility/pages/FacilityFormPage.jsx'
 import FacilityCourtsPage from '../features/facility/pages/FacilityCourtsPage.jsx'
 import FacilityApprovalPage from '../features/facility/pages/FacilityApprovalPage.jsx'
+import CourtSchedulePage from '../features/facility/pages/CourtSchedulePage.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 
@@ -49,6 +50,14 @@ export function facilityRoutes(authState) {
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['ADMIN']}>
           <FacilityApprovalPage />
+        </ProtectedRoute>
+      ),
+    },
+    {
+      path: '/partner/courts/:courtID/schedule',
+      element: (
+        <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
+          <CourtSchedulePage />
         </ProtectedRoute>
       ),
     },

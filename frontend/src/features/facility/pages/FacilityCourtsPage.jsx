@@ -87,6 +87,7 @@ export default function FacilityCourtsPage() {
                 <th scope="col">Sipërfaqja</th>
                 <th scope="col">Ambienti</th>
                 <th scope="col">Statusi</th>
+                <td />
               </tr>
             </thead>
             <tbody>
@@ -97,6 +98,7 @@ export default function FacilityCourtsPage() {
                   <td>{c.capacity} lojtarë</td>
                   <td>{c.surfaceType || 'E pacaktuar'}</td>
                   <td>{c.isIndoor ? 'I mbyllur' : 'Në të hapur'}</td>
+                  <td><Link to={`/partner/courts/${c.courtID}/schedule`}>Orari</Link></td>
                   <td>
                     <select
                       className="status-select"
