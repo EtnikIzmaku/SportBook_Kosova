@@ -1,0 +1,27 @@
+.facility-reviews { margin-top: 32px; }
+.facility-reviews h2 { margin-bottom: 16px; }
+.facility-reviews-summary,
+.facility-review-heading { display: flex; align-items: center; gap: 10px; }
+.facility-reviews-summary { margin-bottom: 18px; }
+.facility-reviews-stars { color: #e5a100; letter-spacing: 2px; white-space: nowrap; }
+.facility-reviews-list { display: grid; gap: 14px; }
+.facility-review {
+  padding: 16px;
+  border: 1px solid #d9e0e6;
+  border-radius: 12px;
+  background: #fff;
+}
+.facility-review-heading { justify-content: space-between; }
+.facility-review-heading time,
+.facility-reviews-message,
+.facility-reviews-empty { color: #596674; }
+.facility-review-comment { margin: 12px 0 0; white-space: pre-wrap; }
+.facility-review-response {
+  margin-top: 14px;
+  padding: 12px;
+  border-left: 3px solid #39815b;
+  background: #f2f8f4;
+}
+.facility-review-response h3,
+.facility-review-response p { margin: 0; }
+.facility-review-response p { margin-top: 6px; white-space: pre-wrap; }

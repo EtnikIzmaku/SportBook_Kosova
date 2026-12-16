@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import HomeHeader from '../components/HomeHeader.jsx'
 import ScheduleList from '../components/ScheduleList.jsx'
 import PriceQuote from '../../payment/components/PriceQuote.jsx'
+import FacilityReviews from '../../review/components/FacilityReviews.jsx'
 import { getCourt, getSchedules } from '../services/courtService.js'
 import './HomePage.css'
 import './FacilityDetailsPage.css'
@@ -47,6 +48,7 @@ export default function FacilityDetailsPage({ courtID }) {
             <PriceQuote courtID={courtID} />
             <h2>Orari i punës</h2>
             <ScheduleList schedules={schedules} />
+            <FacilityReviews facilityID={court.facilityID} />
           </>
         )}
       </main>
