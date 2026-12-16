@@ -14,6 +14,13 @@ export function replyToReview(reviewID, response) {
   })
 }
 
+export function reportReview(reviewID, { reason, details }) {
+  return apiRequest(`/api/reviews/${reviewID}/reports`, {
+    method: 'POST',
+    body: { reason, details },
+  })
+}
+
 export function getFacilityReviews(facilityID) {
   return apiRequest(`/api/facilities/${facilityID}/reviews`)
 }

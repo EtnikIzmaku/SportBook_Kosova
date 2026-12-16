@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useAuth } from '../../auth/context/AuthContext.jsx'
 import { getFacilityReviews } from '../services/reviewService.js'
+import ReviewReportForm from './ReviewReportForm.jsx'
 import './FacilityReviews.css'
 
 function StarRating({ rating, label }) {
@@ -18,6 +20,7 @@ function formatDate(value) {
 }
 
 export default function FacilityReviews({ facilityID }) {
+  const { user } = useAuth()
   const [reviews, setReviews] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -73,6 +76,7 @@ export default function FacilityReviews({ facilityID }) {
                     <p>{review.ownerResponse}</p>
                   </div>
                 )}
+                {user && <ReviewReportForm reviewID={review.reviewID} />}
               </article>
             ))}
           </div>

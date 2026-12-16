@@ -25,3 +25,28 @@
 .facility-review-response h3,
 .facility-review-response p { margin: 0; }
 .facility-review-response p { margin-top: 6px; white-space: pre-wrap; }
+.facility-review-report { margin-top: 16px; }
+.facility-review-report-toggle,
+.facility-review-report-cancel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.facility-review-report-form { display: grid; gap: 8px; margin-top: 12px; }
+.facility-review-report-form input,
+.facility-review-report-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b9c4ce;
+  border-radius: 6px;
+  font: inherit;
+}
+.facility-review-report-form textarea { resize: vertical; }
+.facility-review-report-form small { color: #596674; text-align: right; }
+.facility-review-report-actions { display: flex; align-items: center; gap: 16px; }
+.facility-review-report-error { color: #a12622; }
+.facility-review-report-notice { color: #28734a; }
