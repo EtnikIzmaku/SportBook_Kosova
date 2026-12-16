@@ -7,6 +7,13 @@ export function submitReview({ bookingID, rating, comment }) {
   })
 }
 
+export function replyToReview(reviewID, response) {
+  return apiRequest(`/api/reviews/${reviewID}/reply`, {
+    method: 'PUT',
+    body: { response },
+  })
+}
+
 export function getFacilityReviews(facilityID) {
   return apiRequest(`/api/facilities/${facilityID}/reviews`)
 }

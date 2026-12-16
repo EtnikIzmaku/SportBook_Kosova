@@ -1,0 +1,89 @@
+.owner-reviews-page {
+  width: min(900px, calc(100% - 32px));
+  margin: 32px auto 64px;
+}
+
+.owner-reviews-page h1 {
+  color: var(--blue);
+}
+
+.owner-reviews-intro {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+.owner-reviews-facility-select,
+.owner-review-reply-form {
+  display: grid;
+  gap: 10px;
+}
+
+.owner-reviews-facility-select {
+  max-width: 480px;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.owner-reviews-facility-select select,
+.owner-review-reply-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--blue-deep);
+  font: 400 16px var(--font-body);
+}
+
+.owner-reviews-facility-select select:focus-visible,
+.owner-review-reply-form textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.owner-reviews-list {
+  display: grid;
+  gap: 18px;
+}
+
+.owner-review-card {
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.owner-review-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.owner-review-stars {
+  color: #e5a100;
+  letter-spacing: 2px;
+}
+
+.owner-review-comment {
+  margin: 14px 0 20px;
+  white-space: pre-wrap;
+}
+
+.owner-review-reply-form small {
+  color: var(--muted);
+  text-align: right;
+}
+
+.owner-review-reply-form .button {
+  justify-self: start;
+}
+
+.owner-review-error {
+  color: #a12622;
+}
+
+.owner-review-notice {
+  color: #28734a;
+}

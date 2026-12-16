@@ -1,6 +1,7 @@
 import ProtectedRoute from './ProtectedRoute.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 import SubmitReviewPage from '../features/review/pages/SubmitReviewPage.jsx'
+import OwnerReviewsPage from '../features/review/pages/OwnerReviewsPage.jsx'
 
 export function reviewRoutes(authState) {
   return [
@@ -17,7 +18,7 @@ export function reviewRoutes(authState) {
       path: '/partner/reviews',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
-          <RoutePlaceholder title="Vlerësimet e objektit" role="OWNER" />
+          <OwnerReviewsPage />
         </ProtectedRoute>
       ),
     },
