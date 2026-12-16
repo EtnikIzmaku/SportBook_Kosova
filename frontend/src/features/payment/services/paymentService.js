@@ -11,3 +11,10 @@ export function getQuote(courtID, start, end, options = {}) {
 export function getCurrentPrice(courtID, options = {}) {
   return apiRequest(`/api/payment/courts/${encodeURIComponent(courtID)}/current-price`, options)
 }
+
+export function simulatePayment(bookingID, method = 'CARD', simulateFailure = false) {
+  return apiRequest('/api/payments', {
+    method: 'POST',
+    body: { bookingID: Number(bookingID), method, simulateFailure },
+  })
+}
