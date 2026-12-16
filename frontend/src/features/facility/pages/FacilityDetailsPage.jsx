@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import HomeHeader from '../components/HomeHeader.jsx'
 import ScheduleList from '../components/ScheduleList.jsx'
+import PriceQuote from '../../payment/components/PriceQuote.jsx'
 import { getCourt, getSchedules } from '../services/courtService.js'
 import './HomePage.css'
 import './FacilityDetailsPage.css'
@@ -43,6 +44,7 @@ export default function FacilityDetailsPage({ courtID }) {
               <div><dt>Ambienti</dt><dd>{court.isIndoor ? 'I mbyllur' : 'Në të hapur'}</dd></div>
               <div><dt>Statusi</dt><dd>{statusLabels[court.status]}</dd></div>
             </dl>
+            <PriceQuote courtID={courtID} />
             <h2>Orari i punës</h2>
             <ScheduleList schedules={schedules} />
           </>
