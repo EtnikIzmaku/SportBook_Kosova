@@ -6,7 +6,9 @@ import com.sportbook.presentation.review.dto.CreateReviewReportRequest;
 import com.sportbook.presentation.review.dto.ResolveReviewReportRequest;
 import com.sportbook.presentation.review.dto.ReviewReportResponse;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -32,6 +34,13 @@ public class ReviewReportController {
             @Valid @RequestBody CreateReviewReportRequest request) {
         return ReviewReportResponse.from(reviewReportService.reportReview(currentUser.getCurrentUser(), reviewID,
                 request.reason(), request.details()));
+    }
+
+    @GetMapping("/review-reports/pending")
+    public List<ReviewReportResponse> getPendingReports() {
+        return reviewReportService.getPendingReports(currentUser.getCurrentUser()).stream()
+                .map(ReviewReportResponse::from)
+                .toList();
     }
 
     @PutMapping("/review-reports/{reportID}/resolution")

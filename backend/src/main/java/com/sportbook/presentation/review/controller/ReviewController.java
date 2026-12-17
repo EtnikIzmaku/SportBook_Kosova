@@ -46,6 +46,13 @@ public class ReviewController {
         reviewService.replyToReview(currentUser.getCurrentUser(), reviewID, request.response());
     }
 
+    @GetMapping("/reviews/pending")
+    public List<ReviewResponse> getPendingReviews() {
+        return reviewService.getPendingReviews(currentUser.getCurrentUser()).stream()
+                .map(ReviewResponse::from)
+                .toList();
+    }
+
     @GetMapping("/facilities/{facilityID}/reviews")
     public List<ReviewResponse> getFacilityReviews(@PathVariable int facilityID) {
         return reviewService.getFacilityReviews(facilityID).stream().map(ReviewResponse::from).toList();

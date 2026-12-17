@@ -7,7 +7,6 @@ import com.sportbook.business.facility.service.CourtService;
 import com.sportbook.business.facility.service.FacilityService;
 import com.sportbook.business.review.model.Review;
 import com.sportbook.common.security.User;
-import com.sportbook.data.review.entity.ReviewEntity;
 import com.sportbook.data.review.mapper.ReviewMapper;
 import com.sportbook.data.review.repository.ReviewRepository;
 import java.util.List;
@@ -49,6 +48,14 @@ public class ReviewServiceImpl implements ReviewService {
     @Override @Transactional(readOnly = true)
     public List<Review> getFacilityReviews(int facilityID) {
         return reviews.findByFacilityIDAndStatus(facilityID, "APPROVED").stream().map(reviewMapper::toModel).toList();
+    }
+
+    @Override @Transactional(readOnly = true)
+    public List<Review> getPendingReviews(User admin) {
+        requireRole(admin, User.ADMIN);
+        return reviews.findByStatusOrderByCreatedAtAsc("PENDING").stream()
+                .map(reviewMapper::toModel)
+                .toList();
     }
 
     @Override @Transactional

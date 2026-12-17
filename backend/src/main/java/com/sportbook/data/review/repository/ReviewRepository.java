@@ -16,6 +16,8 @@ public interface ReviewRepository extends Repository<ReviewEntity, Integer> {
 
     List<ReviewEntity> findByFacilityIDAndStatus(int facilityID, String status);
 
+    List<ReviewEntity> findByStatusOrderByCreatedAtAsc(String status);
+
     @Query(value = """
             SELECT CAST(AVG(r.rating) AS DECIMAL(3, 2))
             FROM reviews r

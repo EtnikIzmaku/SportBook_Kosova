@@ -9,4 +9,5 @@ public interface ReviewService {
     void moderateReview(User admin, int reviewID, boolean approved);
     void replyToReview(User owner, int reviewID, String response);
     List<Review> getFacilityReviews(int facilityID);
+    List<Review> getPendingReviews(User admin);
 }

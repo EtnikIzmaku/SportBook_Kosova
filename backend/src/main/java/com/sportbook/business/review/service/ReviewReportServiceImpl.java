@@ -10,6 +10,7 @@ import com.sportbook.data.review.mapper.ReviewMapper;
 import com.sportbook.data.review.mapper.ReviewReportMapper;
 import com.sportbook.data.review.repository.ReviewReportRepository;
 import com.sportbook.data.review.repository.ReviewRepository;
+import java.util.List;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,6 +57,14 @@ public class ReviewReportServiceImpl implements ReviewReportService {
         report.resolve();
         reports.save(reportMapper.toEntity(report, entity.getReview()));
         if (removeReview) facilityService.updateAverageRating(facilityID, reviews.averageRating(facilityID));
+    }
+
+    @Override @Transactional(readOnly = true)
+    public List<ReviewReport> getPendingReports(User admin) {
+        requireAdmin(admin);
+        return reports.findByStatusWithReviewOrderByCreatedAtAsc("PENDING").stream()
+                .map(reportMapper::toModel)
+                .toList();
     }
 
     private void requireAdmin(User admin) {
