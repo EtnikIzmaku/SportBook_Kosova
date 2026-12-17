@@ -3,6 +3,7 @@ import HomeHeader from '../components/HomeHeader.jsx'
 import ScheduleList from '../components/ScheduleList.jsx'
 import PriceQuote from '../../payment/components/PriceQuote.jsx'
 import FacilityReviews from '../../review/components/FacilityReviews.jsx'
+import AvailabilityCalendar from '../../booking/components/AvailabilityCalendar.jsx'
 import { getCourt, getSchedules } from '../services/courtService.js'
 import './HomePage.css'
 import './FacilityDetailsPage.css'
@@ -16,6 +17,7 @@ const statusLabels = {
 export default function FacilityDetailsPage({ courtID }) {
   const [court, setCourt] = useState(null)
   const [schedules, setSchedules] = useState([])
+  const [selectedSlot, setSelectedSlot] = useState(null)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -46,6 +48,13 @@ export default function FacilityDetailsPage({ courtID }) {
               <div><dt>Statusi</dt><dd>{statusLabels[court.status]}</dd></div>
             </dl>
             <PriceQuote courtID={courtID} />
+            <AvailabilityCalendar courtID={courtID} onSelectSlot={setSelectedSlot} />
+            {selectedSlot && (
+              <p className="details-note" role="status">
+                Intervali i zgjedhur për rezervim: {selectedSlot.startDateTime.slice(11, 16)}–
+                {selectedSlot.endDateTime.slice(11, 16)}.
+              </p>
+            )}
             <h2>Orari i punës</h2>
             <ScheduleList schedules={schedules} />
             <FacilityReviews facilityID={court.facilityID} />
