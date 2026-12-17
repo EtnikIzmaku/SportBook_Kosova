@@ -25,6 +25,8 @@ public interface BookingService {
 
     List<Booking> getBookingsForUser(int userID);
 
+    List<Booking> getBookingsForOwner(User owner);
+
     Booking getBooking(User requester, int bookingID);
 
     boolean isBookingCompleted(int bookingID);

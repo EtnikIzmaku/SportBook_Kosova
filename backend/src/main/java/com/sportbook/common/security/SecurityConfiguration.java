@@ -80,6 +80,7 @@ public class SecurityConfiguration {
                         .permitAll()
                         .requestMatchers("/api/admin/**").hasRole(User.ADMIN)
                         .requestMatchers(HttpMethod.GET, "/api/facilities/mine").hasRole(User.OWNER)
+                        .requestMatchers(HttpMethod.GET, "/api/bookings/owner").hasRole(User.OWNER)
                         .requestMatchers(HttpMethod.GET, "/api/facilities").hasRole(User.ADMIN)
                         .requestMatchers(HttpMethod.POST, "/api/facilities").hasRole(User.OWNER)
                         .requestMatchers(HttpMethod.PUT, "/api/facilities/*/review").hasRole(User.ADMIN)

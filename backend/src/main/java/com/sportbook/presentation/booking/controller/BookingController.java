@@ -49,6 +49,13 @@ public class BookingController {
                 .toList();
     }
 
+    @GetMapping("/owner")
+    public List<BookingResponse> getBookingsForOwner() {
+        return bookingService.getBookingsForOwner(currentUser.getCurrentUser()).stream()
+                .map(BookingResponse::from)
+                .toList();
+    }
+
     @GetMapping("/{bookingID}")
     public BookingResponse getBooking(@PathVariable int bookingID) {
         return BookingResponse.from(bookingService.getBooking(currentUser.getCurrentUser(), bookingID));

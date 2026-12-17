@@ -20,6 +20,10 @@ export function getMyBookings(options = {}) {
   return apiRequest('/api/bookings/me', options)
 }
 
+export function getOwnerBookings(options = {}) {
+  return apiRequest('/api/bookings/owner', options)
+}
+
 export function getBooking(bookingID, options = {}) {
   return apiRequest(`/api/bookings/${encodeURIComponent(bookingID)}`, options)
 }

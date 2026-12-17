@@ -39,11 +39,14 @@
 }
 
 .booking-card-heading h2,
+.booking-card-heading h3,
 .booking-cancel-form h2 {
   margin: 0;
   color: var(--blue);
   font: 800 26px/1.1 var(--font-display);
 }
+
+.booking-card-heading h3 { font-size: 24px; }
 
 .booking-card p {
   margin: 12px 0;
@@ -139,6 +142,31 @@
 .bookings-error { color: #9b2c2c; }
 .bookings-notice { color: #20633b; font-weight: 700; }
 .bookings-empty { color: var(--muted); }
+
+.owner-bookings-date {
+  display: grid;
+  width: min(100%, 320px);
+  gap: 8px;
+  margin: 0 0 28px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.owner-bookings-date input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--blue-deep);
+  font: inherit;
+}
+
+.owner-court-bookings { margin-top: 32px; }
+.owner-court-bookings > h2 {
+  margin: 0 0 16px;
+  color: var(--blue);
+  font: 800 30px/1.1 var(--font-display);
+}
 
 @media (max-width: 560px) {
   .bookings-page,

@@ -57,4 +57,16 @@ public interface BookingRepository extends JpaRepository<BookingEntity, Integer>
             ORDER BY booking.createdAt DESC
             """)
     List<BookingEntity> findBookingsForUser(@Param("userID") int userID);
+
+    @Query("""
+            SELECT booking
+            FROM BookingEntity booking
+            WHERE booking.courtID IN (
+                SELECT court.courtID
+                FROM CourtEntity court
+                WHERE court.facility.ownerID = :ownerID
+            )
+            ORDER BY booking.startDateTime DESC
+            """)
+    List<BookingEntity> findBookingsForOwner(@Param("ownerID") int ownerID);
 }

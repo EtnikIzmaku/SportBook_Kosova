@@ -64,6 +64,17 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<Booking> getBookingsForOwner(User owner) {
+        if (owner == null || owner.userID() <= 0 || !owner.hasRole(User.OWNER)) {
+            throw new SecurityException("Only a facility owner can view facility bookings");
+        }
+        return bookingRepository.findBookingsForOwner(owner.userID()).stream()
+                .map(bookingMapper::toModel)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public Booking getBooking(User requester, int bookingID) {
         if (requester == null || requester.userID() <= 0 || bookingID <= 0) {
             throw new IllegalArgumentException("A valid requester and booking ID are required");
