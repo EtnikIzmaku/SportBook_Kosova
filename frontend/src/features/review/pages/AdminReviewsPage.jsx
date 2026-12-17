@@ -1,49 +1,65 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import HomeHeader from '../../facility/components/HomeHeader.jsx'
-import { moderateReview, resolveReviewReport } from '../services/reviewService.js'
+import {
+  getPendingReports,
+  getPendingReviews,
+  moderateReview,
+  resolveReviewReport,
+} from '../services/reviewService.js'
 import './AdminReviewsPage.css'
 
 export default function AdminReviewsPage() {
-  const [reviewID, setReviewID] = useState('')
-  const [approved, setApproved] = useState('true')
-  const [reportID, setReportID] = useState('')
-  const [removeReview, setRemoveReview] = useState('false')
-  const [savingReview, setSavingReview] = useState(false)
-  const [savingReport, setSavingReport] = useState(false)
+  const [reviews, setReviews] = useState([])
+  const [reports, setReports] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [savingID, setSavingID] = useState('')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
-  const submitModeration = async (event) => {
-    event.preventDefault()
+  const loadPending = useCallback(async () => {
+    const [pendingReviews, pendingReports] = await Promise.all([
+      getPendingReviews(),
+      getPendingReports(),
+    ])
+    setReviews(pendingReviews)
+    setReports(pendingReports)
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    loadPending()
+      .catch((requestError) => { if (active) setError(requestError.message) })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [loadPending])
+
+  const moderate = async (reviewID, approved) => {
+    setSavingID(`review-${reviewID}`)
     setError('')
     setNotice('')
-    setSavingReview(true)
-
     try {
-      await moderateReview(Number(reviewID), approved === 'true')
-      setNotice(`Vlerësimi #${reviewID} u ${approved === 'true' ? 'miratua' : 'refuzua'}.`)
-      setReviewID('')
+      await moderateReview(reviewID, approved)
+      setNotice(approved ? `Vlerësimi #${reviewID} u miratua.` : `Vlerësimi #${reviewID} u refuzua.`)
+      await loadPending()
     } catch (requestError) {
       setError(requestError.message)
     } finally {
-      setSavingReview(false)
+      setSavingID('')
     }
   }
 
-  const submitResolution = async (event) => {
-    event.preventDefault()
+  const resolve = async (reportID, removeReview) => {
+    setSavingID(`report-${reportID}`)
     setError('')
     setNotice('')
-    setSavingReport(true)
-
     try {
-      await resolveReviewReport(Number(reportID), removeReview === 'true')
+      await resolveReviewReport(reportID, removeReview)
       setNotice(`Raportimi #${reportID} u zgjidh.`)
-      setReportID('')
+      await loadPending()
     } catch (requestError) {
       setError(requestError.message)
     } finally {
-      setSavingReport(false)
+      setSavingID('')
     }
   }
 
@@ -52,68 +68,68 @@ export default function AdminReviewsPage() {
       <HomeHeader />
       <main className="admin-reviews-page">
         <h1>Menaxhimi i vlerësimeve</h1>
-        <p className="admin-reviews-intro">
-          Përdor ID-në e vlerësimit ose raportimit për të kryer veprimin përkatës.
-        </p>
-        <p className="admin-reviews-limitation" role="note">
-          Lista automatike e vlerësimeve dhe raportimeve në pritje nuk është e disponueshme nga backend-i.
-          ID-të duhet të merren nga burimi administrativ ekzistues.
-        </p>
-
-        {error && <p className="admin-reviews-error" role="alert">Veprimi dështoi: {error}</p>}
+        <p className="admin-reviews-intro">Shqyrto vlerësimet dhe raportimet që janë në pritje.</p>
+        {error && <p className="admin-reviews-error" role="alert">{error}</p>}
         {notice && <p className="admin-reviews-notice" role="status">{notice}</p>}
+        {loading && <p>Duke ngarkuar listat…</p>}
 
-        <section className="admin-review-action">
-          <h2>Moderimi i vlerësimit</h2>
-          <form className="admin-review-form" onSubmit={submitModeration}>
-            <label htmlFor="moderation-review-id">ID e vlerësimit</label>
-            <input
-              id="moderation-review-id"
-              type="number"
-              min="1"
-              step="1"
-              value={reviewID}
-              onChange={(event) => setReviewID(event.target.value)}
-              required
-            />
-            <label htmlFor="moderation-decision">Vendimi</label>
-            <select id="moderation-decision" value={approved} onChange={(event) => setApproved(event.target.value)}>
-              <option value="true">Aprovo</option>
-              <option value="false">Refuzo / hiq</option>
-            </select>
-            <button className="button" type="submit" disabled={savingReview}>
-              {savingReview ? 'Duke ruajtur…' : 'Ruaj vendimin'}
-            </button>
-          </form>
-        </section>
+        {!loading && (
+          <>
+            <section className="admin-review-queue">
+              <h2>Vlerësimet në pritje</h2>
+              {reviews.length === 0 && <p>Nuk ka vlerësime në pritje.</p>}
+              {reviews.map((review) => (
+                <article className="admin-review-item" key={review.reviewID}>
+                  <div className="admin-review-item-heading">
+                    <strong>Vlerësimi #{review.reviewID}</strong>
+                    <span>Objekti #{review.facilityID} · Rezervimi #{review.bookingID}</span>
+                  </div>
+                  <p className="admin-review-stars" aria-label={`Nota ${review.rating} nga 5`}>
+                    {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
+                  </p>
+                  <p>{review.comment || 'Pa koment.'}</p>
+                  <time dateTime={review.createdAt}>{new Date(review.createdAt).toLocaleString('sq-AL')}</time>
+                  <div className="admin-review-actions">
+                    <button className="button" type="button" onClick={() => moderate(review.reviewID, true)}
+                      disabled={savingID === `review-${review.reviewID}`}>
+                      Aprovo
+                    </button>
+                    <button className="button button-secondary" type="button" onClick={() => moderate(review.reviewID, false)}
+                      disabled={savingID === `review-${review.reviewID}`}>
+                      Refuzo
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </section>
 
-        <section className="admin-review-action">
-          <h2>Zgjidhja e raportimit</h2>
-          <form className="admin-review-form" onSubmit={submitResolution}>
-            <label htmlFor="resolution-report-id">ID e raportimit</label>
-            <input
-              id="resolution-report-id"
-              type="number"
-              min="1"
-              step="1"
-              value={reportID}
-              onChange={(event) => setReportID(event.target.value)}
-              required
-            />
-            <label htmlFor="resolution-decision">Veprimi ndaj vlerësimit</label>
-            <select
-              id="resolution-decision"
-              value={removeReview}
-              onChange={(event) => setRemoveReview(event.target.value)}
-            >
-              <option value="false">Zgjidhe raportimin pa hequr vlerësimin</option>
-              <option value="true">Zgjidhe raportimin dhe hiqe vlerësimin</option>
-            </select>
-            <button className="button" type="submit" disabled={savingReport}>
-              {savingReport ? 'Duke zgjidhur…' : 'Zgjidhe raportimin'}
-            </button>
-          </form>
-        </section>
+            <section className="admin-review-queue">
+              <h2>Raportimet në pritje</h2>
+              {reports.length === 0 && <p>Nuk ka raportime në pritje.</p>}
+              {reports.map((report) => (
+                <article className="admin-review-item" key={report.reportID}>
+                  <div className="admin-review-item-heading">
+                    <strong>Raportimi #{report.reportID}</strong>
+                    <span>Vlerësimi #{report.reviewID} · Përdoruesi #{report.userID}</span>
+                  </div>
+                  <p><strong>{report.reason}</strong></p>
+                  {report.details && <p>{report.details}</p>}
+                  <time dateTime={report.createdAt}>{new Date(report.createdAt).toLocaleString('sq-AL')}</time>
+                  <div className="admin-review-actions">
+                    <button className="button" type="button" onClick={() => resolve(report.reportID, true)}
+                      disabled={savingID === `report-${report.reportID}`}>
+                      Zgjidhe dhe hiqe vlerësimin
+                    </button>
+                    <button className="button button-secondary" type="button" onClick={() => resolve(report.reportID, false)}
+                      disabled={savingID === `report-${report.reportID}`}>
+                      Zgjidhe pa e hequr
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </section>
+          </>
+        )}
       </main>
     </div>
   )

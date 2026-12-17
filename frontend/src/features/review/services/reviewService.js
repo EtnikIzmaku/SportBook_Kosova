@@ -35,6 +35,14 @@ export function resolveReviewReport(reportID, removeReview) {
   })
 }
 
+export function getPendingReviews() {
+  return apiRequest('/api/reviews/pending')
+}
+
+export function getPendingReports() {
+  return apiRequest('/api/review-reports/pending')
+}
+
 export function getFacilityReviews(facilityID) {
   return apiRequest(`/api/facilities/${facilityID}/reviews`)
 }
