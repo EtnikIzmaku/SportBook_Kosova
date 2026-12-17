@@ -21,6 +21,20 @@ export function reportReview(reviewID, { reason, details }) {
   })
 }
 
+export function moderateReview(reviewID, approved) {
+  return apiRequest(`/api/reviews/${reviewID}/moderation`, {
+    method: 'PUT',
+    body: { approved },
+  })
+}
+
+export function resolveReviewReport(reportID, removeReview) {
+  return apiRequest(`/api/review-reports/${reportID}/resolution`, {
+    method: 'PUT',
+    body: { removeReview },
+  })
+}
+
 export function getFacilityReviews(facilityID) {
   return apiRequest(`/api/facilities/${facilityID}/reviews`)
 }

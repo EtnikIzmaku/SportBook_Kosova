@@ -2,6 +2,7 @@ import ProtectedRoute from './ProtectedRoute.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 import SubmitReviewPage from '../features/review/pages/SubmitReviewPage.jsx'
 import OwnerReviewsPage from '../features/review/pages/OwnerReviewsPage.jsx'
+import AdminReviewsPage from '../features/review/pages/AdminReviewsPage.jsx'
 
 export function reviewRoutes(authState) {
   return [
@@ -26,7 +27,7 @@ export function reviewRoutes(authState) {
       path: '/admin/reviews',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['ADMIN']}>
-          <RoutePlaceholder title="Moderimi i vlerësimeve" role="ADMIN" />
+          <AdminReviewsPage />
         </ProtectedRoute>
       ),
     },
