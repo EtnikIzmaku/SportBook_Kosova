@@ -13,3 +13,14 @@ export function register(account) {
     body: account,
   })
 }
+
+export function getUsers(options = {}) {
+  return apiRequest('/api/admin/users', options)
+}
+
+export function updateUserRoles(userID, roles) {
+  return apiRequest(`/api/admin/users/${encodeURIComponent(userID)}/roles`, {
+    method: 'PUT',
+    body: { roles },
+  })
+}

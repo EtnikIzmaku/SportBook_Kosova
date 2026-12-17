@@ -7,6 +7,7 @@ import com.sportbook.common.security.UserAccountNotFoundException;
 import com.sportbook.common.security.UserAccountSummary;
 import com.sportbook.data.security.entity.UserAccountEntity;
 import com.sportbook.data.security.repository.UserAccountRepository;
+import java.util.List;
 import java.util.Set;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,17 @@ public class UserRoleManagementService {
 
     public UserRoleManagementService(UserAccountRepository userAccountRepository) {
         this.userAccountRepository = userAccountRepository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<UserAccountSummary> getAllUsers(User administrator) {
+        if (administrator == null || !administrator.hasRole(User.ADMIN)) {
+            throw new AccessDeniedException("Only an administrator can view user accounts");
+        }
+        return userAccountRepository.findAllByOrderByUserIDAsc().stream()
+                .map(account -> new UserAccountSummary(
+                        account.getUserID(), account.getFullName(), account.getEmail(), account.getRoles()))
+                .toList();
     }
 
     @Transactional
