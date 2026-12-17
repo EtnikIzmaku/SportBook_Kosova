@@ -1,5 +1,6 @@
 import ProtectedRoute from './ProtectedRoute.jsx'
-import RoutePlaceholder from './RoutePlaceholder.jsx'
+import MyBookingsPage from '../features/booking/pages/MyBookingsPage.jsx'
+import BookingDetailsPage from '../features/booking/pages/BookingDetailsPage.jsx'
 
 export function bookingRoutes(authState) {
   return [
@@ -7,7 +8,7 @@ export function bookingRoutes(authState) {
       path: '/bookings',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['PLAYER']}>
-          <RoutePlaceholder title="Rezervimet e mia" role="PLAYER" />
+          <MyBookingsPage />
         </ProtectedRoute>
       ),
     },
@@ -15,7 +16,7 @@ export function bookingRoutes(authState) {
       path: '/bookings/:bookingID',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['PLAYER']}>
-          <RoutePlaceholder title="Detajet e rezervimit" role="PLAYER" />
+          <BookingDetailsPage />
         </ProtectedRoute>
       ),
     },

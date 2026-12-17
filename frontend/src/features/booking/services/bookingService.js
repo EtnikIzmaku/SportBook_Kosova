@@ -15,3 +15,18 @@ export function createBooking({ courtID, startDateTime, endDateTime }) {
     body: { courtID: Number(courtID), startDateTime, endDateTime },
   })
 }
+
+export function getMyBookings(options = {}) {
+  return apiRequest('/api/bookings/me', options)
+}
+
+export function getBooking(bookingID, options = {}) {
+  return apiRequest(`/api/bookings/${encodeURIComponent(bookingID)}`, options)
+}
+
+export function cancelBooking(bookingID, reason) {
+  return apiRequest(`/api/bookings/${encodeURIComponent(bookingID)}/cancel`, {
+    method: 'POST',
+    body: { reason },
+  })
+}
