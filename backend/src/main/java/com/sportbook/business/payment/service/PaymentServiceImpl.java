@@ -9,6 +9,7 @@ import com.sportbook.data.payment.repository.PaymentRepository;
 import com.sportbook.data.payment.repository.PriceRuleRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -87,5 +88,18 @@ public class PaymentServiceImpl implements PaymentService {
                 ? PaymentStatus.REFUNDED : PaymentStatus.PARTIALLY_REFUNDED);
         payment.setProcessedAt(LocalDateTime.now());
         return paymentMapper.toDomain(paymentRepository.save(paymentMapper.toEntity(payment)));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Payment> getPaymentsForUser(int userID) {
+        if (userID <= 0) throw new IllegalArgumentException("userID must be positive");
+        List<Integer> bookingIDs = bookingService.getBookingsForUser(userID).stream()
+                .map(booking -> booking.getBookingID())
+                .toList();
+        if (bookingIDs.isEmpty()) return List.of();
+        return paymentRepository.findByBookingIDInOrderByCreatedAtDesc(bookingIDs).stream()
+                .map(paymentMapper::toDomain)
+                .toList();
     }
 }

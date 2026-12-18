@@ -14,8 +14,10 @@ import com.sportbook.presentation.payment.dto.RefundRequest;
 import jakarta.validation.Valid;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -73,6 +75,13 @@ public class PaymentController {
                 quote.getPriceRule().getPRuleID(), quote.getAmount(), quote.getCurrency(),
                 request.method(), request.simulateFailure());
         return PaymentResponse.from(payment);
+    }
+
+    @GetMapping("/me")
+    public List<PaymentResponse> getMyPayments() {
+        return paymentService.getPaymentsForUser(currentUser.getCurrentUser().userID()).stream()
+                .map(PaymentResponse::from)
+                .toList();
     }
 
     @PostMapping("/{paymentID}/refunds")

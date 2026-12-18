@@ -18,3 +18,14 @@ export function simulatePayment(bookingID, method = 'CARD', simulateFailure = fa
     body: { bookingID: Number(bookingID), method, simulateFailure },
   })
 }
+
+export function getMyPayments(options = {}) {
+  return apiRequest('/api/payments/me', options)
+}
+
+export function refundPayment(paymentID, amount) {
+  return apiRequest(`/api/payments/${encodeURIComponent(paymentID)}/refunds`, {
+    method: 'POST',
+    body: { amount: Number(amount) },
+  })
+}

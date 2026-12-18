@@ -1,6 +1,7 @@
 import ProtectedRoute from './ProtectedRoute.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 import PaymentPage from '../features/payment/pages/PaymentPage.jsx'
+import PaymentHistoryPage from '../features/payment/pages/PaymentHistoryPage.jsx'
 
 export function paymentRoutes(authState) {
   return [
@@ -16,7 +17,7 @@ export function paymentRoutes(authState) {
       path: '/payments',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['PLAYER']}>
-          <RoutePlaceholder title="Pagesat" role="PLAYER" />
+          <PaymentHistoryPage />
         </ProtectedRoute>
       ),
     },
