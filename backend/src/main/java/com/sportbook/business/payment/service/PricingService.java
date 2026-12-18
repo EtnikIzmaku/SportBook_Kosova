@@ -16,5 +16,5 @@ public interface PricingService {
 
     PriceRule getPriceRule(int ruleID);
 
-    List<PriceRule> getPriceRulesForCourt(int courtID);
+    List<PriceRule> getPriceRulesForCourt(User actor, int courtID);
 }

@@ -13,6 +13,8 @@ public interface PriceRuleRepository extends JpaRepository<PriceRuleEntity, Inte
 
     List<PriceRuleEntity> findByCourtIDAndIsActiveTrueOrderByPricePerHourAsc(int courtID);
 
+    List<PriceRuleEntity> findByCourtIDOrderByPricePerHourAsc(int courtID);
+
     @Query("""
             SELECT rule
             FROM PriceRuleEntity rule

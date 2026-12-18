@@ -65,7 +65,8 @@ public class PricingController {
 
     @GetMapping("/price-rules")
     public List<PriceRuleResponse> getForCourt(@RequestParam int courtID) {
-        return pricingService.getPriceRulesForCourt(courtID).stream().map(PriceRuleResponse::from).toList();
+        return pricingService.getPriceRulesForCourt(currentUser.getCurrentUser(), courtID)
+                .stream().map(PriceRuleResponse::from).toList();
     }
 
     @GetMapping("/courts/{courtID}/current-price")

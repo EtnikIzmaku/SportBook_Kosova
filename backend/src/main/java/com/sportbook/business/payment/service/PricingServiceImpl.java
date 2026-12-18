@@ -82,9 +82,10 @@ public class PricingServiceImpl implements PricingService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<PriceRule> getPriceRulesForCourt(int courtID) {
+    public List<PriceRule> getPriceRulesForCourt(User actor, int courtID) {
         if (courtID <= 0) throw new IllegalArgumentException("courtID must be positive");
-        return priceRuleRepository.findByCourtIDAndIsActiveTrueOrderByPricePerHourAsc(courtID)
+        requireCourtOwner(actor, courtID);
+        return priceRuleRepository.findByCourtIDOrderByPricePerHourAsc(courtID)
                 .stream().map(priceRuleMapper::toDomain).toList();
     }
 
