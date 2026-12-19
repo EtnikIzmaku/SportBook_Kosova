@@ -22,7 +22,10 @@ export default function LoginPage() {
     setError('')
     setLoading(true)
     login(Object.fromEntries(new FormData(e.target)))
-      .then((user) => navigate(location.state?.from?.pathname || homeForRole(user.roles), { replace: true }))
+      .then((user) => {
+        const from = location.state?.from
+        navigate(from?.pathname || homeForRole(user.roles), { replace: true, state: from?.state })
+      })
       .catch((requestError) => setError(requestError.message))
       .finally(() => setLoading(false))
   }
@@ -44,7 +47,7 @@ export default function LoginPage() {
         </button>
       </form>
       <p className="auth-switch">
-        Nuk ke llogari? <Link to="/register">Regjistrohu</Link>
+        Nuk ke llogari? <Link to="/register" state={location.state}>Regjistrohu</Link>
       </p>
     </AuthLayout>
   )

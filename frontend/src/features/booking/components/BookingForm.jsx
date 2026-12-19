@@ -71,7 +71,7 @@ export default function BookingForm({ courtID, courtName, slot }) {
       {!isPlayer && (
         <p className="booking-form-login">
           Për të rezervuar duhet të kyçesh me llogari Sportisti.{' '}
-          <Link to="/login" state={{ from: { pathname: location.pathname } }}>
+          <Link to="/login" state={{ from: { pathname: location.pathname, state: { selectedSlot: slot } } }}>
             Hyr në llogari
           </Link>
         </p>

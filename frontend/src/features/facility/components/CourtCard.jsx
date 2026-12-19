@@ -1,6 +1,8 @@
+import { Link } from 'react-router'
+
 export default function CourtCard({ court }) {
   return (
-    <a className="court-card" href={`/courts/${court.courtID}`}>
+    <Link className="court-card" to={`/courts/${court.courtID}`}>
       <h3>{court.facilityName}</h3>
       <p className="court-name">{court.courtName}</p>
       <p className="court-address">{court.address}</p>
@@ -13,6 +15,6 @@ export default function CourtCard({ court }) {
           <p>{court.avgRating != null ? `★ ${court.avgRating}` : 'Pa vlerësime'}</p>
         </div>
       </div>
-    </a>
+    </Link>
   )
 }

@@ -61,6 +61,16 @@ export default function MyBookingsPage() {
                 <Link className="booking-link" to={`/bookings/${booking.bookingID}`}>
                   Shiko detajet
                 </Link>
+                {booking.status === 'PENDING' && (
+                  <Link className="booking-action-link" to={`/payments/${booking.bookingID}`}>
+                    Vazhdo te pagesa
+                  </Link>
+                )}
+                {booking.status === 'COMPLETED' && (
+                  <Link className="booking-action-link" to={`/reviews/bookings/${booking.bookingID}/new`}>
+                    Vlerëso rezervimin
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

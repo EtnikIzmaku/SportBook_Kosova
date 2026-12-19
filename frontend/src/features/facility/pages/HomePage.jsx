@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
 import HeroSlider from '../components/HeroSlider.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import CourtList from '../components/CourtList.jsx'
@@ -6,9 +7,14 @@ import { getUserLocation, searchCourts } from '../services/courtService.js'
 import './HomePage.css'
 
 export default function HomePage() {
+  const { hash } = useLocation()
   const [courts, setCourts] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    if (hash === '#search') document.getElementById('search')?.scrollIntoView()
+  }, [hash])
 
   const search = async ({ city, sportID, latitude, longitude }) => {
     setLoading(true)

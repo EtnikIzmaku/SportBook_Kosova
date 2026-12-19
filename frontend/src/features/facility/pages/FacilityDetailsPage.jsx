@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import ScheduleList from '../components/ScheduleList.jsx'
 import FacilityReviews from '../../review/components/FacilityReviews.jsx'
 import AvailabilityCalendar from '../../booking/components/AvailabilityCalendar.jsx'
@@ -14,9 +15,14 @@ const statusLabels = {
 }
 
 export default function FacilityDetailsPage({ courtID }) {
+  return <CourtDetailsContent key={courtID} courtID={courtID} />
+}
+
+function CourtDetailsContent({ courtID }) {
+  const location = useLocation()
   const [court, setCourt] = useState(null)
   const [schedules, setSchedules] = useState([])
-  const [selectedSlot, setSelectedSlot] = useState(null)
+  const [selectedSlot, setSelectedSlot] = useState(location.state?.selectedSlot ?? null)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -31,7 +37,7 @@ export default function FacilityDetailsPage({ courtID }) {
   return (
     <div className="home">
       <main className="details">
-        <a className="details-back" href="/#search">Kthehu te kërkimi</a>
+        <Link className="details-back" to="/#search">Kthehu te kërkimi</Link>
         {error && <p className="court-empty" role="alert">Fusha nuk u hap: {error}</p>}
         {!court && !error && <p className="details-note">Duke ngarkuar fushën</p>}
         {court && (
@@ -45,7 +51,7 @@ export default function FacilityDetailsPage({ courtID }) {
               <div><dt>Ambienti</dt><dd>{court.isIndoor ? 'I mbyllur' : 'Në të hapur'}</dd></div>
               <div><dt>Statusi</dt><dd>{statusLabels[court.status]}</dd></div>
             </dl>
-            <AvailabilityCalendar courtID={courtID} onSelectSlot={setSelectedSlot} />
+            <AvailabilityCalendar courtID={courtID} initialSlot={selectedSlot} onSelectSlot={setSelectedSlot} />
             {selectedSlot && (
               <p className="details-note" role="status">
                 Dritarja e lirë e zgjedhur: {selectedSlot.startDateTime.slice(11, 16)}–

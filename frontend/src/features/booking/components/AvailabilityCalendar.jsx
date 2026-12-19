@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getAvailableSlots } from '../services/bookingService.js'
 import './AvailabilityCalendar.css'
 
@@ -14,29 +14,41 @@ function formatTime(dateTime) {
   return dateTime?.slice(11, 16) ?? ''
 }
 
-export default function AvailabilityCalendar({ courtID, onSelectSlot }) {
+export default function AvailabilityCalendar({ courtID, initialSlot = null, onSelectSlot }) {
   const today = localDateValue()
-  const [date, setDate] = useState(today)
+  const [date, setDate] = useState(initialSlot?.startDateTime?.slice(0, 10) || today)
   const requestKey = `${courtID}:${date}`
   const [availability, setAvailability] = useState({ requestKey: null, slots: [], error: '' })
-  const [selectedSlot, setSelectedSlot] = useState(null)
+  const [selectedSlot, setSelectedSlot] = useState(initialSlot)
+  const restoredSlot = useRef(initialSlot)
 
   useEffect(() => {
     const controller = new AbortController()
     getAvailableSlots(courtID, date, { signal: controller.signal })
-      .then((availableSlots) => setAvailability({
-        requestKey,
-        slots: Array.isArray(availableSlots) ? availableSlots : [],
-        error: '',
-      }))
+      .then((availableSlots) => {
+        const slots = Array.isArray(availableSlots) ? availableSlots : []
+        setAvailability({ requestKey, slots, error: '' })
+        const previous = restoredSlot.current
+        restoredSlot.current = null
+        if (previous && !slots.some((slot) => slot.startDateTime === previous.startDateTime
+          && slot.endDateTime === previous.endDateTime)) {
+          setSelectedSlot(null)
+          onSelectSlot?.(null)
+        }
+      })
       .catch((requestError) => {
         if (requestError.name !== 'AbortError') {
           setAvailability({ requestKey, slots: [], error: requestError.message })
+          if (restoredSlot.current) {
+            restoredSlot.current = null
+            setSelectedSlot(null)
+            onSelectSlot?.(null)
+          }
         }
       })
 
     return () => controller.abort()
-  }, [courtID, date, requestKey])
+  }, [courtID, date, requestKey, onSelectSlot])
 
   const loading = availability.requestKey !== requestKey
   const slots = loading ? [] : availability.slots

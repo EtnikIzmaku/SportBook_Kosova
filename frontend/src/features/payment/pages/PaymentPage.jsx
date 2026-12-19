@@ -1,6 +1,7 @@
-import { useState } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router'
-import { simulatePayment } from '../services/paymentService.js'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { getBooking } from '../../booking/services/bookingService.js'
+import { getQuote, simulatePayment } from '../services/paymentService.js'
 import './PaymentPage.css'
 
 const paymentStatusLabels = {
@@ -19,14 +20,46 @@ function formatPrice(amount, currency = 'EUR') {
 
 export default function PaymentPage() {
   const { bookingID } = useParams()
+  return <PaymentContent key={bookingID} bookingID={bookingID} />
+}
+
+function PaymentContent({ bookingID }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const booking = location.state?.booking
-  const quote = location.state?.quote
+  const [details, setDetails] = useState({ booking: null, quote: null, error: '' })
   const [simulateFailure, setSimulateFailure] = useState(false)
   const [payment, setPayment] = useState(null)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const validID = /^\d+$/.test(bookingID ?? '') && Number(bookingID) > 0
+  const { booking, quote, error: detailsError } = details
+
+  useEffect(() => {
+    if (!validID) return undefined
+    const controller = new AbortController()
+    const options = { signal: controller.signal }
+    getBooking(bookingID, options)
+      .then(async (result) => {
+        if (controller.signal.aborted) return
+        const previous = String(location.state?.booking?.bookingID) === bookingID ? location.state : null
+        const currentBooking = { ...result, courtName: previous?.booking?.courtName }
+        if (previous?.quote || result.status !== 'PENDING') {
+          setDetails({ booking: currentBooking, quote: previous?.quote ?? null, error: '' })
+          return
+        }
+        let currentQuote = null
+        try {
+          currentQuote = await getQuote(result.courtID, result.startDateTime, result.endDateTime, options)
+        } catch {
+          // The payment endpoint calculates the final amount on the server.
+        }
+        if (!controller.signal.aborted) setDetails({ booking: currentBooking, quote: currentQuote, error: '' })
+      })
+      .catch((requestError) => {
+        if (requestError.name !== 'AbortError') setDetails({ booking: null, quote: null, error: requestError.message })
+      })
+    return () => controller.abort()
+  }, [bookingID, validID, location.state])
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -50,7 +83,13 @@ export default function PaymentPage() {
         <p className="payment-eyebrow">SportBook Kosova</p>
         <h1>{payment ? 'Rezultati i pagesës' : 'Përfundo pagesën'}</h1>
 
-        {!payment && (
+        {!validID && <p className="payment-error" role="alert">Numri i rezervimit nuk është i vlefshëm.</p>}
+        {detailsError && <p className="payment-error" role="alert">Rezervimi nuk u ngarkua: {detailsError}</p>}
+        {validID && !booking && !detailsError && <p role="status">Duke ngarkuar rezervimin…</p>}
+        {booking && booking.status !== 'PENDING' && !payment && (
+          <p role="status">Ky rezervim nuk është në pritje të pagesës. Statusi aktual është {booking.status}.</p>
+        )}
+        {booking?.status === 'PENDING' && !payment && (
           <>
             <div className="payment-summary">
               <h2>Përmbledhja e rezervimit</h2>
@@ -90,10 +129,15 @@ export default function PaymentPage() {
             </p>
             <p>Rezervimi: <strong>#{payment.bookingID}</strong></p>
             <p>Shuma: <strong>{formatPrice(payment.amount, payment.currency)}</strong></p>
-            <button className="payment-button" type="button" onClick={() => navigate('/bookings')}>
+            <button className="payment-button" type="button" onClick={() => navigate('/bookings', {
+              state: { notice: payment.status === 'SUCCESS' ? 'Pagesa u krye dhe rezervimi u konfirmua.' : 'Pagesa dështoi dhe rezervimi u anulua.' },
+            })}>
               Shko te rezervimet e mia
             </button>
           </div>
+        )}
+        {(!validID || detailsError || (booking && booking.status !== 'PENDING' && !payment)) && (
+          <Link className="payment-back-link" to="/bookings">Kthehu te rezervimet e mia</Link>
         )}
       </section>
     </main>
