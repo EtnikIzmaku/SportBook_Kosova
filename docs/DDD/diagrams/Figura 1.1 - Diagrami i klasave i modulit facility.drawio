@@ -1,0 +1,232 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram name="Figura 1.1" id="Figura-1-1">
+    <mxGraphModel dx="1930" dy="1253" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2400" pageHeight="2400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pDom" value="domain" style="shape=folder;tabWidth=80;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="40" y="942.4000000000001" width="1690" height="471" as="geometry" />
+        </mxCell>
+        <mxCell id="pRep" value="repository" style="shape=folder;tabWidth=100;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="40" y="789.2" width="1350" height="103.20000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="pSvc" value="service" style="shape=folder;tabWidth=80;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="40" y="240" width="1690" height="499.20000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="pSec" value="common.security" style="shape=folder;tabWidth=140;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1080" y="40" width="650" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="pCtl" value="api.controller" style="shape=folder;tabWidth=132;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=6;spacingTop=-1;fontSize=12;fontStyle=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="1010" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FacilityController" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;FacilityController&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-facilityService : FacilityService&lt;br&gt;-currentUser : CurrentUser&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="70" y="80" width="300" height="64.80000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="ScheduleController" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ScheduleController&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-scheduleService : ScheduleService&lt;br&gt;-currentUser : CurrentUser&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="80" width="300" height="64.80000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="CourtController" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;CourtController&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-courtService : CourtService&lt;br&gt;-currentUser : CurrentUser&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="730" y="80" width="300" height="64.80000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="CurrentUser" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;CurrentUser&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+getCurrentUser() : User&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1100" y="80" width="290" height="64.80000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="User" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;User&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-userID : int&lt;br&gt;-roles : Set&amp;lt;String&amp;gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+hasRole(role : String) : boolean&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1420" y="80" width="290" height="86.4" as="geometry" />
+        </mxCell>
+        <mxCell id="FacilityService" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;FacilityService&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+registerFacility(owner : User, …) : Facility&lt;br&gt;+updateFacility(owner : User, …) : Facility&lt;br&gt;+reviewFacility(admin : User, …) : void&lt;br&gt;+changeFacilityStatus(user : User, …) : void&lt;br&gt;+updateAverageRating(facilityID : int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;avgRating : BigDecimal) : void&lt;br&gt;+getFacilitiesByStatus(admin : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;status : FacilityStatus) : List&amp;lt;Facility&amp;gt;&lt;br&gt;+getFacilitiesByOwner(owner : User) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;Facility&amp;gt;&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="70" y="280" width="300" height="187.2" as="geometry" />
+        </mxCell>
+        <mxCell id="ScheduleService" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;ScheduleService&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+defineSchedule(owner : User, …) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;OperatingSchedule&lt;br&gt;+getOperatingHours(courtID : int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;date : LocalDate) : List&amp;lt;OperatingSchedule&amp;gt;&lt;br&gt;+removeSchedule(owner : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;courtID : int, scheduleID : int) : void&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="280" width="300" height="132.8" as="geometry" />
+        </mxCell>
+        <mxCell id="CourtService" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;CourtService&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+addCourt(owner : User, …) : Court&lt;br&gt;+changeCourtStatus(owner : User, courtID : int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;status : CourtStatus) : boolean&lt;br&gt;+searchCourts(sportID : int, city : String,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;from : GeoLocation) : List&amp;lt;CourtSearchResult&amp;gt;&lt;br&gt;+getCourtDetails(courtID : int) : Optional&amp;lt;Court&amp;gt;&lt;br&gt;+getSports() : List&amp;lt;Sport&amp;gt;&lt;br&gt;+getFacilityCourts(owner : User,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;facilityID : int) : List&amp;lt;Court&amp;gt;&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="730" y="280" width="300" height="173.59999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="DistanceStrategy" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;DistanceStrategy&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+distance(from : GeoLocation,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;to : GeoLocation) : double&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1225" y="280" width="300" height="78.4" as="geometry" />
+        </mxCell>
+        <mxCell id="FacilityServiceImpl" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;FacilityServiceImpl&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-facilityRepository : FacilityRepository&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="70" y="537.2" width="300" height="51.2" as="geometry" />
+        </mxCell>
+        <mxCell id="ScheduleServiceImpl" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;ScheduleServiceImpl&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-scheduleRepository : OperatingScheduleRepository&lt;br&gt;-courtRepository : CourtRepository&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="537.2" width="300" height="64.80000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="CourtServiceImpl" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;CourtServiceImpl&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-courtRepository : CourtRepository&lt;br&gt;-facilityRepository : FacilityRepository&lt;br&gt;-sportRepository : SportRepository&lt;br&gt;-distanceStrategy : DistanceStrategy&lt;br&gt;-bookingAvailability : BookingAvailability&lt;br&gt;-courtPricing : CourtPricing&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="730" y="537.2" width="300" height="119.19999999999999" as="geometry" />
+        </mxCell>
+        <mxCell id="HaversineDistanceStrategy" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;HaversineDistanceStrategy&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;&lt;u&gt;-EARTH_RADIUS_KM : double = 6371&lt;/u&gt;&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="522.2" width="300" height="51.2" as="geometry" />
+        </mxCell>
+        <mxCell id="EuclideanDistanceStrategy" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;EuclideanDistanceStrategy&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;&lt;u&gt;-KM_PER_DEGREE : double = 111.32&lt;/u&gt;&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1390" y="522.2" width="300" height="51.2" as="geometry" />
+        </mxCell>
+        <mxCell id="BookingAvailability" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;BookingAvailability&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+hasActiveBookings(courtID : int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;from : LocalDateTime, to : LocalDateTime) :&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;boolean&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="622.2" width="300" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="CourtPricing" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;CourtPricing&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+getCurrentPrice(courtID : int) : BigDecimal&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1390" y="622.2" width="300" height="64.80000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="FacilityRepository" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;FacilityRepository&lt;/b&gt;&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="70" y="829.2" width="300" height="43.2" as="geometry" />
+        </mxCell>
+        <mxCell id="OperatingScheduleRepository" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;OperatingScheduleRepository&lt;/b&gt;&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="829.2" width="300" height="43.2" as="geometry" />
+        </mxCell>
+        <mxCell id="CourtRepository" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;CourtRepository&lt;/b&gt;&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="730" y="829.2" width="300" height="43.2" as="geometry" />
+        </mxCell>
+        <mxCell id="SportRepository" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;SportRepository&lt;/b&gt;&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="829.2" width="300" height="43.2" as="geometry" />
+        </mxCell>
+        <mxCell id="Facility" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;Facility&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-facilityID : int&lt;br&gt;-ownerID : int&lt;br&gt;-name : String&lt;br&gt;-description : String&lt;br&gt;-address : String&lt;br&gt;-city : String&lt;br&gt;-location : GeoLocation&lt;br&gt;-status : FacilityStatus&lt;br&gt;-avgRating : BigDecimal&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+updateDetails(name : String, …) : void&lt;br&gt;+approve() : void&lt;br&gt;+reject() : void&lt;br&gt;+deactivate() : void&lt;br&gt;+reactivate() : void&lt;br&gt;+updateAverageRating(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;avgRating : BigDecimal) : void&lt;br&gt;+isOwnedBy(userID : int) : boolean&lt;br&gt;+isPublic() : boolean&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="70" y="982.4000000000001" width="300" height="290.4" as="geometry" />
+        </mxCell>
+        <mxCell id="Court" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;Court&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-courtID : int&lt;br&gt;-name : String&lt;br&gt;-capacity : int&lt;br&gt;-surfaceType : String&lt;br&gt;-isIndoor : boolean&lt;br&gt;-status : CourtStatus&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+changeStatus(newStatus : CourtStatus) : void&lt;br&gt;+isBookable() : boolean&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="982.4000000000001" width="300" height="154.39999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="Sport" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;Sport&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-sportID : int&lt;br&gt;-name : String&lt;br&gt;-description : String&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="730" y="982.4000000000001" width="300" height="78.4" as="geometry" />
+        </mxCell>
+        <mxCell id="GeoLocation" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;GeoLocation&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-latitude : double&lt;br&gt;-longitude : double&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="982.4000000000001" width="300" height="64.80000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="FacilityStatus" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«enumeration»&lt;br&gt;&lt;b&gt;FacilityStatus&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;PENDING&lt;br&gt;APPROVED&lt;br&gt;REJECTED&lt;br&gt;INACTIVE&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1390" y="982.4000000000001" width="300" height="105.6" as="geometry" />
+        </mxCell>
+        <mxCell id="OperatingSchedule" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;OperatingSchedule&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-scheduleID : int&lt;br&gt;-dayOfWeek : DayOfWeek&lt;br&gt;-startTime : LocalTime&lt;br&gt;-endTime : LocalTime&lt;br&gt;-scheduleType : ScheduleType&lt;br&gt;-validFrom : LocalDate&lt;br&gt;-validTo : LocalDate&lt;br&gt;-closureReason : String&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;+appliesTo(date : LocalDate) : boolean&lt;br&gt;+overlaps(other : OperatingSchedule) : boolean&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="1206.8000000000002" width="300" height="181.60000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="CourtSearchResult" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;&lt;b&gt;CourtSearchResult&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;-distanceKm : double&lt;br&gt;-currentPrice : BigDecimal&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="730" y="1206.8000000000002" width="300" height="64.80000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="CourtStatus" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«enumeration»&lt;br&gt;&lt;b&gt;CourtStatus&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;AVAILABLE&lt;br&gt;MAINTENANCE&lt;br&gt;CLOSED&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1390" y="1118" width="300" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="ScheduleType" value="&lt;div style=&quot;text-align:center;margin-top:3px;&quot;&gt;«enumeration»&lt;br&gt;&lt;b&gt;ScheduleType&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;margin:3px 0px;&quot;&gt;&lt;div style=&quot;margin-left:5px;&quot;&gt;REGULAR&lt;br&gt;CLOSURE&lt;/div&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1390" y="1240" width="300" height="78.4" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="FacilityController" target="FacilityService" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="ScheduleController" target="ScheduleService" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtController" target="CourtService" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="pCtl" target="pSec" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="CurrentUser" target="User" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=14;labelBackgroundColor=#FFFFFF;" parent="1" source="FacilityServiceImpl" target="FacilityService" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=14;labelBackgroundColor=#FFFFFF;" parent="1" source="ScheduleServiceImpl" target="ScheduleService" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=14;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtServiceImpl" target="CourtService" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="HaversineDistanceStrategy" target="DistanceStrategy" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="EuclideanDistanceStrategy" target="DistanceStrategy" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.06;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtServiceImpl" target="DistanceStrategy" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.62;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtServiceImpl" target="BookingAvailability" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.97;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtServiceImpl" target="CourtPricing" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1021" y="728.2" />
+              <mxPoint x="1540" y="728.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;labelBackgroundColor=#FFFFFF;" parent="1" source="FacilityServiceImpl" target="FacilityRepository" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="ScheduleServiceImpl" target="OperatingScheduleRepository" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="ScheduleServiceImpl" target="CourtRepository" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtServiceImpl" target="CourtRepository" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtServiceImpl" target="FacilityRepository" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtServiceImpl" target="SportRepository" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0.948;entryY=0.042;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;entryPerimeter=0;" parent="1" source="pSvc" target="pDom" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="«use»" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0.042;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;entryPerimeter=0;" parent="1" source="pRep" target="pDom" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;endArrow=diamondThin;endFill=0;endSize=16;startArrow=none;exitX=0;exitY=0.2;exitDx=0;exitDy=0;entryX=1;entryY=0.115;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="Court" target="Facility" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22s" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;labelBackgroundColor=none;" parent="e22" vertex="1" connectable="0">
+          <mxGeometry x="-0.85" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22t" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;labelBackgroundColor=none;" parent="e22" vertex="1" connectable="0">
+          <mxGeometry x="0.85" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="Court" target="Sport" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23s" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;labelBackgroundColor=none;" parent="e23" vertex="1" connectable="0">
+          <mxGeometry x="-0.85" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23t" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;labelBackgroundColor=none;" parent="e23" vertex="1" connectable="0">
+          <mxGeometry x="0.85" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;endArrow=open;endFill=0;endSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="OperatingSchedule" target="Court" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24s" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;labelBackgroundColor=none;" parent="e24" vertex="1" connectable="0">
+          <mxGeometry x="-0.85" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24t" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;labelBackgroundColor=none;" parent="e24" vertex="1" connectable="0">
+          <mxGeometry x="0.85" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="" style="html=1;fontSize=11;fontFamily=Arial;strokeColor=#000000;fontColor=#000000;rounded=0;endArrow=open;endFill=0;endSize=10;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.9;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" parent="1" source="CourtSearchResult" target="Court" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25s" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;labelBackgroundColor=none;" parent="e25" vertex="1" connectable="0">
+          <mxGeometry x="-0.85" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25t" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;labelBackgroundColor=none;" parent="e25" vertex="1" connectable="0">
+          <mxGeometry x="0.85" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
