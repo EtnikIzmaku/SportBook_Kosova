@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import HomeHeader from '../components/HomeHeader.jsx'
 import { getPendingFacilities, reviewFacility } from '../services/facilityService.js'
 import './HomePage.css'
 import './PartnerPage.css'
@@ -30,7 +29,6 @@ export default function FacilityApprovalPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="partner">
         <h1>Miratimi i objekteve</h1>
         <p className="partner-text">Objektet e reja shfaqen në kërkim vetëm pasi t'i miratosh.</p>
@@ -66,9 +64,6 @@ export default function FacilityApprovalPage() {
           </table>
         )}
       </main>
-      <footer className="home-footer">
-        <p>© 2026 SportBook Kosova</p>
-      </footer>
     </div>
   )
 }

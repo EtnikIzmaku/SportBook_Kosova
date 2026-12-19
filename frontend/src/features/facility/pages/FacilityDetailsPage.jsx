@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import HomeHeader from '../components/HomeHeader.jsx'
 import ScheduleList from '../components/ScheduleList.jsx'
 import FacilityReviews from '../../review/components/FacilityReviews.jsx'
 import AvailabilityCalendar from '../../booking/components/AvailabilityCalendar.jsx'
@@ -31,7 +30,6 @@ export default function FacilityDetailsPage({ courtID }) {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="details">
         <a className="details-back" href="/#search">Kthehu te kërkimi</a>
         {error && <p className="court-empty" role="alert">Fusha nuk u hap: {error}</p>}
@@ -68,9 +66,6 @@ export default function FacilityDetailsPage({ courtID }) {
           </>
         )}
       </main>
-      <footer className="home-footer">
-        <p>© 2026 SportBook Kosova</p>
-      </footer>
     </div>
   )
 }

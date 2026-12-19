@@ -1,0 +1,76 @@
+.sb-layout {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.sb-layout-header {
+  background: #244aa5;
+  color: #fff;
+}
+
+.sb-layout-bar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.sb-layout-brand {
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.sb-layout-brand span { color: #f1c66f; }
+.sb-layout-nav, .sb-layout-account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.sb-layout-nav { flex: 1; }
+.sb-layout-nav a, .sb-layout-account a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.sb-layout-nav a:hover, .sb-layout-account a:hover,
+.sb-layout-nav a[aria-current="page"], .sb-layout-account a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sb-layout-account button {
+  border: 1px solid #fff;
+  border-radius: 6px;
+  padding: 6px 14px;
+  color: #fff;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.sb-layout a:focus-visible, .sb-layout button:focus-visible {
+  outline: 2px solid #f1c66f;
+  outline-offset: 3px;
+}
+.sb-layout-content { flex: 1; min-width: 0; }
+.sb-layout-content > .home { min-height: 0; }
+.sb-layout-footer {
+  background: #142a62;
+  color: #fff;
+  padding: 18px 24px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .sb-layout-bar { padding: 12px 16px; gap: 12px; }
+  .sb-layout-nav { order: 3; flex-basis: 100%; }
+  .sb-layout-account { margin-left: auto; }
+}

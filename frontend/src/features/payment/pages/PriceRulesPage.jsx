@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import HomeHeader from '../../facility/components/HomeHeader.jsx'
 import { getMyFacilities } from '../../facility/services/facilityService.js'
 import { getFacilityCourts } from '../../facility/services/courtService.js'
 import PriceRuleForm from '../components/PriceRuleForm.jsx'
@@ -132,7 +131,6 @@ export default function PriceRulesPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="partner price-rules-page">
         <Link className="back-link" to="/partner/facilities">Kthehu te objektet e mia</Link>
         <h1>Rregullat e çmimeve</h1>
@@ -241,7 +239,6 @@ export default function PriceRulesPage() {
           </>
         )}
       </main>
-      <footer className="home-footer"><p>© 2026 SportBook Kosova</p></footer>
     </div>
   )
 }

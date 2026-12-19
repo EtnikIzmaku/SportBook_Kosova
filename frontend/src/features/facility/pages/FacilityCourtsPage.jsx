@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import HomeHeader from '../components/HomeHeader.jsx'
 import { getMyFacilities } from '../services/facilityService.js'
 import { addCourt, changeCourtStatus, getFacilityCourts, getSports } from '../services/courtService.js'
 import './HomePage.css'
@@ -68,7 +67,6 @@ export default function FacilityCourtsPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="partner">
         <Link className="back-link" to="/partner/facilities">Kthehu te objektet e mia</Link>
         <h1>{facility?.name ?? 'Fushat e objektit'}</h1>
@@ -145,9 +143,6 @@ export default function FacilityCourtsPage() {
           </button>
         </form>
       </main>
-      <footer className="home-footer">
-        <p>© 2026 SportBook Kosova</p>
-      </footer>
     </div>
   )
 }

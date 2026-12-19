@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import HomeHeader from '../../facility/components/HomeHeader.jsx'
 import { submitReview } from '../services/reviewService.js'
 import './SubmitReviewPage.css'
 
@@ -31,7 +30,6 @@ export default function SubmitReviewPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="submit-review-page">
         <Link className="details-back" to="/bookings">Kthehu te rezervimet</Link>
         <h1>Vlerëso rezervimin</h1>

@@ -1,4 +1,3 @@
-import Logo from '../../facility/components/Logo.jsx'
 import '../../facility/pages/HomePage.css'
 import './AuthLayout.css'
 
@@ -8,9 +7,6 @@ export default function AuthLayout({ title, text, children }) {
   return (
     <div className="home auth">
       <img className="auth-photo" src={stadium} alt="" />
-      <header className="auth-bar">
-        <Logo />
-      </header>
       <main className="auth-main">
         <section className="auth-panel">
           <h1>{title}</h1>

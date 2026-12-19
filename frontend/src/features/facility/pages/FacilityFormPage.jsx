@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import HomeHeader from '../components/HomeHeader.jsx'
 import { cities } from '../cities.js'
 import { getMyFacilities, saveFacility } from '../services/facilityService.js'
 import './HomePage.css'
@@ -37,7 +36,6 @@ export default function FacilityFormPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="partner">
         <Link className="back-link" to="/partner/facilities">Kthehu te objektet e mia</Link>
         <h1>{facilityID ? 'Ndrysho objektin' : 'Shto objekt'}</h1>
@@ -75,9 +73,6 @@ export default function FacilityFormPage() {
         )}
         {!facility && error && <p className="court-empty" role="alert">{error}</p>}
       </main>
-      <footer className="home-footer">
-        <p>© 2026 SportBook Kosova</p>
-      </footer>
     </div>
   )
 }

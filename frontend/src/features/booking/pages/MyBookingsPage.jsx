@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import HomeHeader from '../../facility/components/HomeHeader.jsx'
 import { getMyBookings } from '../services/bookingService.js'
 import './BookingsPages.css'
 
@@ -38,7 +37,6 @@ export default function MyBookingsPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="bookings-page">
         <h1>Rezervimet e mia</h1>
         {location.state?.notice && <p className="bookings-notice" role="status">{location.state.notice}</p>}

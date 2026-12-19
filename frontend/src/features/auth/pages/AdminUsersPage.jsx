@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import HomeHeader from '../../facility/components/HomeHeader.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { getUsers, updateUserRoles } from '../services/authService.js'
 import './AdminUsersPage.css'
@@ -76,7 +75,6 @@ export default function AdminUsersPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="admin-users-page">
         <Link className="admin-users-back" to="/admin/reviews">Kthehu te administrimi</Link>
         <h1>Rolet e përdoruesve</h1>

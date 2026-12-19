@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import HomeHeader from '../../facility/components/HomeHeader.jsx'
 import {
   getPendingReports,
   getPendingReviews,
@@ -65,7 +64,6 @@ export default function AdminReviewsPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="admin-reviews-page">
         <h1>Menaxhimi i vlerësimeve</h1>
         <p className="admin-reviews-intro">Shqyrto vlerësimet dhe raportimet që janë në pritje.</p>

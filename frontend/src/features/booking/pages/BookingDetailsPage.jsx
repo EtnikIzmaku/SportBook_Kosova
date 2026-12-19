@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import HomeHeader from '../../facility/components/HomeHeader.jsx'
 import { cancelBooking, getBooking } from '../services/bookingService.js'
 import './BookingsPages.css'
 
@@ -71,7 +70,6 @@ export default function BookingDetailsPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="booking-details-page">
         <Link className="details-back" to="/bookings">Kthehu te rezervimet</Link>
         <h1>Detajet e rezervimit</h1>

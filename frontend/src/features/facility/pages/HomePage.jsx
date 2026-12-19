@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import HomeHeader from '../components/HomeHeader.jsx'
 import HeroSlider from '../components/HeroSlider.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import CourtList from '../components/CourtList.jsx'
@@ -27,7 +26,6 @@ export default function HomePage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main>
         <HeroSlider />
         <section id="search" className="home-search">
@@ -38,9 +36,6 @@ export default function HomePage() {
           {courts && <CourtList courts={courts} />}
         </section>
       </main>
-      <footer className="home-footer">
-        <p>© 2026 SportBook Kosova</p>
-      </footer>
     </div>
   )
 }

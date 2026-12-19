@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import HomeHeader from '../components/HomeHeader.jsx'
 import { getMyFacilities } from '../services/facilityService.js'
 import './HomePage.css'
 import './PartnerPage.css'
@@ -24,7 +23,6 @@ export default function MyFacilitiesPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="partner">
         <div className="partner-head">
           <h1>Objektet e mia</h1>
@@ -64,9 +62,6 @@ export default function MyFacilitiesPage() {
           </table>
         )}
       </main>
-      <footer className="home-footer">
-        <p>© 2026 SportBook Kosova</p>
-      </footer>
     </div>
   )
 }

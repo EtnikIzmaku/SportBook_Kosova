@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import HomeHeader from '../../facility/components/HomeHeader.jsx'
 import { getOwnerBookings } from '../services/bookingService.js'
 import './BookingsPages.css'
 
@@ -49,7 +48,6 @@ export default function OwnerBookingsPage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="bookings-page">
         <Link className="booking-link" to="/partner/facilities">Kthehu te objektet e mia</Link>
         <h1>Rezervimet e objekteve të mia</h1>

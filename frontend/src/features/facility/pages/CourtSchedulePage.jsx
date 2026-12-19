@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import HomeHeader from '../components/HomeHeader.jsx'
 import ScheduleList from '../components/ScheduleList.jsx'
 import { days } from '../days.js'
 import { addSchedule, getCourt, getSchedules, removeSchedule } from '../services/courtService.js'
@@ -78,7 +77,6 @@ export default function CourtSchedulePage() {
 
   return (
     <div className="home">
-      <HomeHeader />
       <main className="partner">
         {court && (
           <Link className="back-link" to={`/partner/facilities/${court.facilityID}/courts`}>
@@ -136,9 +134,6 @@ export default function CourtSchedulePage() {
           </button>
         </form>
       </main>
-      <footer className="home-footer">
-        <p>© 2026 SportBook Kosova</p>
-      </footer>
     </div>
   )
 }

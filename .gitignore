@@ -4,6 +4,7 @@
 
 # Java / Maven
 backend/target/
+backend/.maven-cache/
 *.class
 
 # Node / Vite
