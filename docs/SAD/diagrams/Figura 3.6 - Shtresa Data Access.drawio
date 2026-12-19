@@ -1,0 +1,223 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram name="DataAccess" id="d">
+    <mxGraphModel dx="1287" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="f1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="10" y="40" width="1080" height="1256" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="Data Access Layer&amp;nbsp;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontStyle=1;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="10" y="10" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="k3" value="&lt;b&gt;UserAccountEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="110" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k4" value="«interface»&lt;br&gt;&lt;b&gt;UserAccountRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="70" width="430" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o5" value="+ findByEmailIgnoreCase(email)&lt;br&gt;+ existsByEmailIgnoreCase(email)&lt;br&gt;+ countAccountsWithRole(role)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k4" vertex="1">
+          <mxGeometry y="44" width="430" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="«uses»" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k4" target="k3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k7" value="&lt;b&gt;FacilityEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="234" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k8" value="«interface»&lt;br&gt;&lt;b&gt;FacilityRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="194" width="430" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o9" value="+ findById(facilityID)&lt;br&gt;+ findByOwnerID(ownerID)&lt;br&gt;+ save(entity)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k8" vertex="1">
+          <mxGeometry y="44" width="430" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k8" target="k7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k11" value="&lt;b&gt;FacilityMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="211" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="o12" value="+ toModel(entity)&lt;br&gt;+ toEntity(facility)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k11" vertex="1">
+          <mxGeometry y="28" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="«uses»" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k11" target="k7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k14" value="&lt;b&gt;CourtEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="358" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k15" value="«interface»&lt;br&gt;&lt;b&gt;CourtRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="318" width="430" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o16" value="+ findBookable(sportID, city)&lt;br&gt;+ findByFacilityID(facilityID)&lt;br&gt;+ save(entity)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k15" vertex="1">
+          <mxGeometry y="44" width="430" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k15" target="k14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k18" value="&lt;b&gt;CourtMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="335" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="o19" value="+ toModel(entity)&lt;br&gt;+ toEntity(court)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k18" vertex="1">
+          <mxGeometry y="28" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k18" target="k14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k21" value="&lt;b&gt;SportEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="473" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k22" value="«interface»&lt;br&gt;&lt;b&gt;SportRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="442" width="430" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="o23" value="+ findById(sportID)&lt;br&gt;+ findAll()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k22" vertex="1">
+          <mxGeometry y="44" width="430" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k22" target="k21" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k25" value="&lt;b&gt;SportMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="459" width="220" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="o26" value="+ toModel(entity)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k25" vertex="1">
+          <mxGeometry y="28" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k25" target="k21" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k28" value="&lt;b&gt;OperatingScheduleEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="588" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k29" value="«interface»&lt;br&gt;&lt;b&gt;OperatingScheduleRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="548" width="430" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o30" value="+ findByCourtID(courtID)&lt;br&gt;+ save(entity)&lt;br&gt;+ deleteById(scheduleID)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k29" vertex="1">
+          <mxGeometry y="44" width="430" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k29" target="k28" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k32" value="&lt;b&gt;OperatingScheduleMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="565" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="o33" value="+ toModel(entity)&lt;br&gt;+ toEntity(schedule)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k32" vertex="1">
+          <mxGeometry y="28" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k32" target="k28" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k35" value="&lt;b&gt;BookingEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="721" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k36" value="«interface»&lt;br&gt;&lt;b&gt;BookingRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="672" width="430" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="o37" value="+ findActiveOverlappingBookings(courtID, requestedStart,&lt;br&gt;      requestedEnd)&lt;br&gt;+ findBookingsForUser(userID)&lt;br&gt;+ findBookingsForOwner(ownerID)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k36" vertex="1">
+          <mxGeometry y="44" width="430" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="e38" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k36" target="k35" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k39" value="&lt;b&gt;BookingMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="698" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="o40" value="+ toModel(entity)&lt;br&gt;+ toEntity(booking)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k39" vertex="1">
+          <mxGeometry y="28" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e41" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k39" target="k35" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k42" value="&lt;b&gt;PriceRuleEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="854" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k43" value="«interface»&lt;br&gt;&lt;b&gt;PriceRuleRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="814" width="430" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o44" value="+ findByCourtIDOrderByPricePerHourAsc(courtID)&lt;br&gt;+ findApplicableRules(courtID, dayOfWeek, date,&lt;br&gt;      requestedStart, requestedEnd)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k43" vertex="1">
+          <mxGeometry y="44" width="430" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k43" target="k42" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k46" value="&lt;b&gt;PriceRuleMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="831" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="o47" value="+ toDomain(entity)&lt;br&gt;+ toEntity(priceRule)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k46" vertex="1">
+          <mxGeometry y="28" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e48" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k46" target="k42" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k49" value="&lt;b&gt;PaymentEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="969" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k50" value="«interface»&lt;br&gt;&lt;b&gt;PaymentRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="938" width="430" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="o51" value="+ existsByBookingIDAndStatus(bookingID, status)&lt;br&gt;+ findByBookingIDOrderByCreatedAtDesc(bookingID)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k50" vertex="1">
+          <mxGeometry y="44" width="430" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e52" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k50" target="k49" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k53" value="&lt;b&gt;PaymentMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="946" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="o54" value="+ toDomain(entity)&lt;br&gt;+ toEntity(payment)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k53" vertex="1">
+          <mxGeometry y="28" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e55" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k53" target="k49" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k56" value="&lt;b&gt;ReviewEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="1084" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k57" value="«interface»&lt;br&gt;&lt;b&gt;ReviewRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="1044" width="430" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o58" value="+ existsByBookingID(bookingID)&lt;br&gt;+ averageRating(facilityID)&lt;br&gt;+ save(entity)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k57" vertex="1">
+          <mxGeometry y="44" width="430" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e59" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k57" target="k56" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k60" value="&lt;b&gt;ReviewMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1061" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="o61" value="+ toModel(entity)&lt;br&gt;+ toEntity(review)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k60" vertex="1">
+          <mxGeometry y="28" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e62" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k60" target="k56" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k63" value="&lt;b&gt;ReviewReportEntity&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=13;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="330" y="1208" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="k64" value="«interface»&lt;br&gt;&lt;b&gt;ReviewReportRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=44;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="630" y="1168" width="430" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o65" value="+ findById(reportID)&lt;br&gt;+ findByStatusWithReviewOrderByCreatedAtAsc(status)&lt;br&gt;+ save(entity)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k64" vertex="1">
+          <mxGeometry y="44" width="430" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e66" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k64" target="k63" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k67" value="&lt;b&gt;ReviewReportMapper&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;startSize=28;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;collapsible=0;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1185" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="o68" value="+ toModel(entity)&lt;br&gt;+ toEntity(report)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=12;fontFamily=Arial;" parent="k67" vertex="1">
+          <mxGeometry y="28" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e69" value="" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" parent="1" source="k67" target="k63" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d70" value="MySQL" style="shape=cylinder3;whiteSpace=wrap;html=1;size=0;fillColor=#FFFFFF;fontSize=12;fontStyle=1;fontFamily=Arial;" parent="1" vertex="1">
+          <mxGeometry x="350" y="1346" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e71" value="JPA" style="html=1;dashed=1;endArrow=open;endSize=10;rounded=0;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f1" target="d70" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
