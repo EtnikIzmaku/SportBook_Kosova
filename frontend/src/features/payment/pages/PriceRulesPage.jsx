@@ -11,7 +11,7 @@ import {
   updatePriceRule,
 } from '../services/priceRuleService.js'
 import '../../facility/pages/HomePage.css'
-import '../../facility/pages/PartnerPage.css'
+import '../../facility/pages/OwnerPage.css'
 import './PriceRulesPage.css'
 
 const dayLabels = {
@@ -131,14 +131,14 @@ export default function PriceRulesPage() {
 
   return (
     <div className="home">
-      <main className="partner price-rules-page">
-        <Link className="back-link" to="/partner/facilities">Kthehu te objektet e mia</Link>
+      <main className="owner price-rules-page">
+        <Link className="back-link" to="/owner/dashboard">Kthehu te dashboard-i</Link>
         <h1>Rregullat e çmimeve</h1>
-        <p className="partner-text">Krijo dhe menaxho çmimet për fushat e tua.</p>
+        <p className="owner-text">Krijo dhe menaxho çmimet për fushat e tua.</p>
 
         {error && <p className="court-empty" role="alert">{error}</p>}
         {notice && <p className="court-empty" role="status">{notice}</p>}
-        {loadingCourts && <p className="partner-text">Duke ngarkuar fushat…</p>}
+        {loadingCourts && <p className="owner-text">Duke ngarkuar fushat…</p>}
         {!loadingCourts && courts?.length === 0 && (
           <p className="court-empty">Nuk ke ende fusha për të cilat mund të krijosh rregulla çmimesh.</p>
         )}
@@ -188,13 +188,13 @@ export default function PriceRulesPage() {
               </section>
             )}
 
-            {loadingRules && <p className="partner-text">Duke ngarkuar rregullat…</p>}
+            {loadingRules && <p className="owner-text">Duke ngarkuar rregullat…</p>}
             {!loadingRules && rules.length === 0 && !error && (
               <p className="court-empty">Kjo fushë nuk ka ende rregulla çmimesh.</p>
             )}
             {!loadingRules && rules.length > 0 && (
               <div className="price-rules-table-wrap">
-                <table className="partner-table price-rules-table">
+                <table className="owner-table price-rules-table">
                   <thead>
                     <tr>
                       <th scope="col">Rregulli</th>

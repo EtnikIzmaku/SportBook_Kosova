@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { getMyFacilities } from '../services/facilityService.js'
 import { addCourt, changeCourtStatus, getFacilityCourts, getSports } from '../services/courtService.js'
 import './HomePage.css'
-import './PartnerPage.css'
+import './OwnerPage.css'
 
 const statusLabels = {
   AVAILABLE: 'E lirë për rezervim',
@@ -67,16 +67,16 @@ export default function FacilityCourtsPage() {
 
   return (
     <div className="home">
-      <main className="partner">
-        <Link className="back-link" to="/partner/facilities">Kthehu te objektet e mia</Link>
+      <main className="owner">
+        <Link className="back-link" to="/owner/facilities">Kthehu te objektet e mia</Link>
         <h1>{facility?.name ?? 'Fushat e objektit'}</h1>
-        <p className="partner-text">Fushat e këtij objekti dhe statusi i tyre për rezervim.</p>
+        <p className="owner-text">Fushat e këtij objekti dhe statusi i tyre për rezervim.</p>
         {error && <p className="court-empty" role="alert">{error}</p>}
         {notice && <p className="court-empty" role="status">{notice}</p>}
-        {!courts && !error && <p className="partner-text">Duke ngarkuar fushat</p>}
+        {!courts && !error && <p className="owner-text">Duke ngarkuar fushat</p>}
         {courts?.length === 0 && <p className="court-empty">Ky objekt nuk ka ende fusha. Shto të parën më poshtë.</p>}
         {courts?.length > 0 && (
-          <table className="partner-table">
+          <table className="owner-table">
             <thead>
               <tr>
                 <th scope="col">Fusha</th>
@@ -96,7 +96,7 @@ export default function FacilityCourtsPage() {
                   <td>{c.capacity} lojtarë</td>
                   <td>{c.surfaceType || 'E pacaktuar'}</td>
                   <td>{c.isIndoor ? 'I mbyllur' : 'Në të hapur'}</td>
-                  <td><Link to={`/partner/courts/${c.courtID}/schedule`}>Orari</Link></td>
+                  <td><Link to={`/owner/courts/${c.courtID}/schedule`}>Orari</Link></td>
                   <td>
                     <select
                       className="status-select"
@@ -115,7 +115,7 @@ export default function FacilityCourtsPage() {
           </table>
         )}
         <h2>Shto fushë</h2>
-        <form className="partner-form" onSubmit={submit}>
+        <form className="owner-form" onSubmit={submit}>
           <label>
             Emri i fushës
             <input name="name" maxLength={255} required />

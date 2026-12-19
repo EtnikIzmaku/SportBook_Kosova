@@ -5,7 +5,7 @@ import { days } from '../days.js'
 import { addSchedule, getCourt, getSchedules, removeSchedule } from '../services/courtService.js'
 import './HomePage.css'
 import './FacilityDetailsPage.css'
-import './PartnerPage.css'
+import './OwnerPage.css'
 
 const messages = {
   'The schedule overlaps an existing schedule of this court': 'Ky orar mbivendoset me një orar ekzistues të fushës.',
@@ -77,19 +77,19 @@ export default function CourtSchedulePage() {
 
   return (
     <div className="home">
-      <main className="partner">
+      <main className="owner">
         {court && (
-          <Link className="back-link" to={`/partner/facilities/${court.facilityID}/courts`}>
+          <Link className="back-link" to={`/owner/facilities/${court.facilityID}/courts`}>
             Kthehu te fushat e objektit
           </Link>
         )}
         <h1>{court ? `Orari: ${court.name}` : 'Orari i fushës'}</h1>
-        <p className="partner-text">Sportistët mund të rezervojnë vetëm brenda orarit të punës.</p>
+        <p className="owner-text">Sportistët mund të rezervojnë vetëm brenda orarit të punës.</p>
         {error && <p className="court-empty" role="alert">{error}</p>}
         {notice && <p className="court-empty" role="status">{notice}</p>}
         {schedules && <ScheduleList schedules={schedules} onRemove={remove} />}
         <h2>Shto orar pune</h2>
-        <form className="partner-form" onSubmit={submitHours}>
+        <form className="owner-form" onSubmit={submitHours}>
           <label>
             Dita
             <select name="day">
@@ -114,7 +114,7 @@ export default function CourtSchedulePage() {
           </button>
         </form>
         <h2>Shto mbyllje</h2>
-        <form className="partner-form" onSubmit={submitClosure}>
+        <form className="owner-form" onSubmit={submitClosure}>
           <div className="form-row">
             <label>
               Nga data

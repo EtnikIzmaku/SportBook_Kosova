@@ -7,7 +7,7 @@ import PriceRulesPage from '../features/payment/pages/PriceRulesPage.jsx'
 export function paymentRoutes(authState) {
   return [
     {
-      path: '/partner/price-rules',
+      path: '/owner/price-rules',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <PriceRulesPage />

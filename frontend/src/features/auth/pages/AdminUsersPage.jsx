@@ -6,7 +6,7 @@ import './AdminUsersPage.css'
 
 const roleOptions = [
   { value: 'PLAYER', label: 'Sportist' },
-  { value: 'OWNER', label: 'Partner / pronar' },
+  { value: 'OWNER', label: 'Pronar' },
   { value: 'ADMIN', label: 'Administrator' },
 ]
 
@@ -78,7 +78,7 @@ export default function AdminUsersPage() {
       <main className="admin-users-page">
         <Link className="admin-users-back" to="/admin/reviews">Kthehu te administrimi</Link>
         <h1>Rolet e përdoruesve</h1>
-        <p className="admin-users-intro">Cakto rolet Sportist, Partner/pronar dhe Administrator.</p>
+        <p className="admin-users-intro">Cakto rolet Sportist, Pronar dhe Administrator.</p>
 
         {loading && <p role="status">Duke ngarkuar përdoruesit…</p>}
         {error && <p className="admin-users-error" role="alert">Përdoruesit nuk u ngarkuan: {error}</p>}

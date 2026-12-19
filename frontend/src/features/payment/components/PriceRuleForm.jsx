@@ -44,7 +44,7 @@ export default function PriceRuleForm({ courtID, rule, saving, onSave, onCancel 
   }
 
   return (
-    <form className="partner-form price-rule-form" onSubmit={submit}>
+    <form className="owner-form price-rule-form" onSubmit={submit}>
       <label>
         Emri i rregullit
         <input name="name" maxLength={255} defaultValue={rule?.name ?? ''} required />

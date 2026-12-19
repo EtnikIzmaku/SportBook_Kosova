@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { getMyFacilities } from '../../facility/services/facilityService.js'
 import { getFacilityReviews, replyToReview } from '../services/reviewService.js'
 import OwnerReviewCard from '../components/OwnerReviewCard.jsx'
@@ -42,6 +43,7 @@ export default function OwnerReviewsPage() {
   return (
     <div className="home">
       <main className="owner-reviews-page">
+        <Link to="/owner/dashboard">Kthehu te dashboard-i</Link>
         <h1>Vlerësimet e objektit</h1>
         <p className="owner-reviews-intro">Shiko vlerësimet e aprovuara dhe përgjigju klientëve.</p>
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getPendingFacilities, reviewFacility } from '../services/facilityService.js'
 import './HomePage.css'
-import './PartnerPage.css'
+import './OwnerPage.css'
 
 export default function FacilityApprovalPage() {
   const [facilities, setFacilities] = useState(null)
@@ -29,15 +29,15 @@ export default function FacilityApprovalPage() {
 
   return (
     <div className="home">
-      <main className="partner">
+      <main className="owner">
         <h1>Miratimi i objekteve</h1>
-        <p className="partner-text">Objektet e reja shfaqen në kërkim vetëm pasi t'i miratosh.</p>
+        <p className="owner-text">Objektet e reja shfaqen në kërkim vetëm pasi t'i miratosh.</p>
         {error && <p className="court-empty" role="alert">{error}</p>}
         {notice && <p className="court-empty" role="status">{notice}</p>}
-        {!facilities && !error && <p className="partner-text">Duke ngarkuar objektet</p>}
+        {!facilities && !error && <p className="owner-text">Duke ngarkuar objektet</p>}
         {facilities?.length === 0 && <p className="court-empty">Nuk ka objekte që presin miratim.</p>}
         {facilities?.length > 0 && (
-          <table className="partner-table">
+          <table className="owner-table">
             <thead>
               <tr>
                 <th scope="col">Objekti</th>

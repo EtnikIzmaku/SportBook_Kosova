@@ -6,7 +6,7 @@ import OwnerBookingsPage from '../features/booking/pages/OwnerBookingsPage.jsx'
 export function bookingRoutes(authState) {
   return [
     {
-      path: '/partner/bookings',
+      path: '/owner/bookings',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <OwnerBookingsPage />

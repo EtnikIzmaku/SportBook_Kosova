@@ -49,7 +49,7 @@ export default function OwnerBookingsPage() {
   return (
     <div className="home">
       <main className="bookings-page">
-        <Link className="booking-link" to="/partner/facilities">Kthehu te objektet e mia</Link>
+        <Link className="booking-link" to="/owner/dashboard">Kthehu te dashboard-i</Link>
         <h1>Rezervimet e objekteve të mia</h1>
         <label className="owner-bookings-date" htmlFor="owner-bookings-date">
           Filtro sipas datës

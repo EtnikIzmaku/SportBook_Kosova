@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { getMyFacilities } from '../services/facilityService.js'
 import './HomePage.css'
-import './PartnerPage.css'
+import './OwnerPage.css'
 
 const statusLabels = {
   PENDING: 'Në pritje të miratimit',
@@ -23,17 +23,18 @@ export default function MyFacilitiesPage() {
 
   return (
     <div className="home">
-      <main className="partner">
-        <div className="partner-head">
+      <main className="owner">
+        <Link className="back-link" to="/owner/dashboard">Kthehu te dashboard-i</Link>
+        <div className="owner-head">
           <h1>Objektet e mia</h1>
-          <Link className="button" to="/partner/facilities/new">Shto objekt</Link>
+          <Link className="button" to="/owner/facilities/new">Shto objekt</Link>
         </div>
-        <p className="partner-text">Objektet që ke regjistruar dhe statusi i miratimit të tyre.</p>
+        <p className="owner-text">Objektet që ke regjistruar dhe statusi i miratimit të tyre.</p>
         {error && <p className="court-empty" role="alert">Objektet nuk u hapën: {error}</p>}
-        {!facilities && !error && <p className="partner-text">Duke ngarkuar objektet</p>}
+        {!facilities && !error && <p className="owner-text">Duke ngarkuar objektet</p>}
         {facilities?.length === 0 && <p className="court-empty">Nuk ke ende asnjë objekt të regjistruar.</p>}
         {facilities?.length > 0 && (
-          <table className="partner-table">
+          <table className="owner-table">
             <thead>
               <tr>
                 <th scope="col">Objekti</th>
@@ -53,8 +54,8 @@ export default function MyFacilitiesPage() {
                   <td>{f.avgRating != null ? `★ ${f.avgRating}` : 'Pa vlerësime'}</td>
                   <td><span className={`status status-${f.status.toLowerCase()}`}>{statusLabels[f.status]}</span></td>
                   <td className="row-links">
-                    <Link to={`/partner/facilities/${f.facilityID}/courts`}>Fushat</Link>
-                    <Link to={`/partner/facilities/${f.facilityID}/edit`}>Ndrysho</Link>
+                    <Link to={`/owner/facilities/${f.facilityID}/courts`}>Fushat</Link>
+                    <Link to={`/owner/facilities/${f.facilityID}/edit`}>Ndrysho</Link>
                   </td>
                 </tr>
               ))}

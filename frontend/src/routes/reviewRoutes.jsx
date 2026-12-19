@@ -16,7 +16,7 @@ export function reviewRoutes(authState) {
     },
     { path: '/reviews', element: <RoutePlaceholder title="Vlerësimet" /> },
     {
-      path: '/partner/reviews',
+      path: '/owner/reviews',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <OwnerReviewsPage />

@@ -14,7 +14,7 @@ export function facilityRoutes(authState) {
     { path: '/facilities', element: <RoutePlaceholder title="Fushat sportive" /> },
     { path: '/courts/:courtID', element: <FacilityDetailsRoute /> },
     {
-      path: '/partner/facilities',
+      path: '/owner/facilities',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <MyFacilitiesPage />
@@ -22,7 +22,7 @@ export function facilityRoutes(authState) {
       ),
     },
     {
-      path: '/partner/facilities/new',
+      path: '/owner/facilities/new',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <FacilityFormPage />
@@ -30,7 +30,7 @@ export function facilityRoutes(authState) {
       ),
     },
     {
-      path: '/partner/facilities/:facilityID/edit',
+      path: '/owner/facilities/:facilityID/edit',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <FacilityFormPage />
@@ -38,7 +38,7 @@ export function facilityRoutes(authState) {
       ),
     },
     {
-      path: '/partner/facilities/:facilityID/courts',
+      path: '/owner/facilities/:facilityID/courts',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <FacilityCourtsPage />
@@ -54,7 +54,7 @@ export function facilityRoutes(authState) {
       ),
     },
     {
-      path: '/partner/courts/:courtID/schedule',
+      path: '/owner/courts/:courtID/schedule',
       element: (
         <ProtectedRoute authState={authState} allowedRoles={['OWNER']}>
           <CourtSchedulePage />

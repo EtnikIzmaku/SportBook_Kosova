@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { cities } from '../cities.js'
 import { getMyFacilities, saveFacility } from '../services/facilityService.js'
 import './HomePage.css'
-import './PartnerPage.css'
+import './OwnerPage.css'
 
 export default function FacilityFormPage() {
   const { facilityID } = useParams()
@@ -29,24 +29,24 @@ export default function FacilityFormPage() {
     setError('')
     setLoading(true)
     saveFacility(facilityID, { ...data, ...cities[data.city] })
-      .then(() => navigate('/partner/facilities'))
+      .then(() => navigate('/owner/facilities'))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
   }
 
   return (
     <div className="home">
-      <main className="partner">
-        <Link className="back-link" to="/partner/facilities">Kthehu te objektet e mia</Link>
+      <main className="owner">
+        <Link className="back-link" to="/owner/facilities">Kthehu te objektet e mia</Link>
         <h1>{facilityID ? 'Ndrysho objektin' : 'Shto objekt'}</h1>
-        <p className="partner-text">
+        <p className="owner-text">
           {facilityID
             ? 'Ndryshimet ruhen menjëherë te objekti yt.'
             : 'Objekti i ri shfaqet në kërkim pasi ta miratojë administratori.'}
         </p>
-        {!facility && !error && <p className="partner-text">Duke ngarkuar objektin</p>}
+        {!facility && !error && <p className="owner-text">Duke ngarkuar objektin</p>}
         {facility && (
-          <form className="partner-form" onSubmit={submit}>
+          <form className="owner-form" onSubmit={submit}>
             <label>
               Emri i objektit
               <input name="name" defaultValue={facility.name} maxLength={255} required />

@@ -8,10 +8,11 @@ const roleLinks = {
     { to: '/payments', label: 'Pagesat e mia' },
   ],
   OWNER: [
-    { to: '/partner/facilities', label: 'Fushat e mia' },
-    { to: '/partner/bookings', label: 'Rezervimet' },
-    { to: '/partner/price-rules', label: 'Çmimet' },
-    { to: '/partner/reviews', label: 'Vlerësimet' },
+    { to: '/owner/dashboard', label: 'Dashboard' },
+    { to: '/owner/facilities', label: 'Fushat e mia' },
+    { to: '/owner/bookings', label: 'Rezervimet' },
+    { to: '/owner/price-rules', label: 'Çmimet' },
+    { to: '/owner/reviews', label: 'Vlerësimet' },
   ],
   ADMIN: [
     { to: '/admin/users', label: 'Përdoruesit' },
