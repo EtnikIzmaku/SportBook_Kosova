@@ -11,6 +11,7 @@ import { reviewRoutes } from './reviewRoutes.jsx'
 import RoutePlaceholder from './RoutePlaceholder.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 import OwnerDashboard from '../shared/layouts/OwnerDashboard.jsx'
+import AdminDashboard from '../shared/layouts/AdminDashboard.jsx'
 
 export default function AppRouter() {
   const authState = useAuth()
@@ -19,6 +20,14 @@ export default function AppRouter() {
     ...bookingRoutes(authState),
     ...paymentRoutes(authState),
     ...reviewRoutes(authState),
+    {
+      path: '/admin/dashboard',
+      element: (
+        <ProtectedRoute authState={authState} allowedRoles={['ADMIN']}>
+          <AdminDashboard />
+        </ProtectedRoute>
+      ),
+    },
     {
       path: '/owner/dashboard',
       element: (

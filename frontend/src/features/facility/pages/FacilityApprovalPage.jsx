@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { getPendingFacilities, reviewFacility } from '../services/facilityService.js'
 import './HomePage.css'
 import './OwnerPage.css'
@@ -30,6 +31,7 @@ export default function FacilityApprovalPage() {
   return (
     <div className="home">
       <main className="owner">
+        <Link className="back-link" to="/admin/dashboard">Kthehu te dashboard-i</Link>
         <h1>Miratimi i objekteve</h1>
         <p className="owner-text">Objektet e reja shfaqen në kërkim vetëm pasi t'i miratosh.</p>
         {error && <p className="court-empty" role="alert">{error}</p>}

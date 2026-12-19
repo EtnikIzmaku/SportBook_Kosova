@@ -1,0 +1,26 @@
+.admin-dashboard {
+  min-height: 70vh;
+  padding: 40px max(24px, calc((100% - 1152px) / 2)) 64px;
+  background: #f3f5f9;
+  color: #142a62;
+}
+.admin-dashboard-header { margin-bottom: 28px; }
+.admin-dashboard-header h1 {
+  margin: 4px 0 10px;
+  color: #142a62;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 750;
+}
+.admin-dashboard-header p { color: #485572; }
+.admin-dashboard-header .admin-dashboard-eyebrow {
+  color: #244aa5;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.admin-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
+}

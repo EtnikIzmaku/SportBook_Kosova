@@ -15,6 +15,7 @@ const roleLinks = {
     { to: '/owner/reviews', label: 'Vlerësimet' },
   ],
   ADMIN: [
+    { to: '/admin/dashboard', label: 'Dashboard' },
     { to: '/admin/users', label: 'Përdoruesit' },
     { to: '/admin/facilities', label: 'Fushat' },
     { to: '/admin/reviews', label: 'Vlerësimet' },

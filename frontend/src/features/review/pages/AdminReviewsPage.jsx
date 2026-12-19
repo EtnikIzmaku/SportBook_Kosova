@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import {
   getPendingReports,
   getPendingReviews,
@@ -65,6 +66,7 @@ export default function AdminReviewsPage() {
   return (
     <div className="home">
       <main className="admin-reviews-page">
+        <Link to="/admin/dashboard">Kthehu te dashboard-i</Link>
         <h1>Menaxhimi i vlerësimeve</h1>
         <p className="admin-reviews-intro">Shqyrto vlerësimet dhe raportimet që janë në pritje.</p>
         {error && <p className="admin-reviews-error" role="alert">{error}</p>}

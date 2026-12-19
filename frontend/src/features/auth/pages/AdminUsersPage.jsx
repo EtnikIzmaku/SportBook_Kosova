@@ -76,7 +76,7 @@ export default function AdminUsersPage() {
   return (
     <div className="home">
       <main className="admin-users-page">
-        <Link className="admin-users-back" to="/admin/reviews">Kthehu te administrimi</Link>
+        <Link className="admin-users-back" to="/admin/dashboard">Kthehu te dashboard-i</Link>
         <h1>Rolet e përdoruesve</h1>
         <p className="admin-users-intro">Cakto rolet Sportist, Pronar dhe Administrator.</p>
 

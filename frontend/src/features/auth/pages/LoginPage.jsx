@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
 
 function homeForRole(roles = []) {
-  if (roles.includes('ADMIN')) return '/admin/reviews'
+  if (roles.includes('ADMIN')) return '/admin/dashboard'
   if (roles.includes('OWNER')) return '/owner/dashboard'
   return '/bookings'
 }
