@@ -44,7 +44,7 @@ Paketat e backend-it janë nën `com.sportbook`. Klasat e moduleve ndajnë paket
     <tr>
       <td>Pricing &amp; Payment</td>
       <td>Rinor</td>
-      <td>Rregullat e çmimeve, përllogaritja e ofertës, pagesat e simuluara dhe rimbursimet.</td>
+      <td>Rregullat e çmimeve, përllogaritja e ofertës, pagesat dhe rimbursimet.</td>
       <td><code>api.controller</code> — <code>PricingController</code>, <code>QuoteController</code>, <code>PaymentController</code><br><code>api.dto</code> — <code>PriceRuleRequest</code>, <code>PriceRuleResponse</code>, <code>QuoteRequest</code>, <code>QuoteResponse</code>, <code>PaymentRequest</code>, <code>PaymentResponse</code>, <code>RefundRequest</code><br><code>service</code> — <code>PricingService</code>, <code>CourtPricing</code>, <code>QuoteService</code>, <code>PaymentService</code> dhe realizimet e tyre, <code>RefundCancellationService</code><br><code>domain</code> — <code>PriceRule</code>, <code>Quote</code>, <code>Payment</code>, <code>PaymentStatus</code><br><code>repository</code> — <code>PriceRuleEntity</code>, <code>PriceRuleMapper</code>, <code>PriceRuleRepository</code>, <code>PaymentEntity</code>, <code>PaymentMapper</code>, <code>PaymentRepository</code><br><code>frontend/src/features/payment</code></td>
     </tr>
     <tr>
@@ -103,39 +103,3 @@ Dokumentimi në shqip është mbledhur në [SportBook Kosova Dokumentimi](docs/S
 ├── frontend/    Ndërfaqja React
 └── docs/        Dokumentimi dhe burimet e diagrameve
 ```
-
-## Nisja lokale
-
-Për backend-in nevojiten Java 21 dhe MySQL me databazën lokale `sportbook_db`. Përdorni konfigurimin lokal të databazës së projektit.
-
-Nga `backend` në PowerShell
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-Nga `frontend` në një terminal tjetër
-
-```powershell
-npm install
-npm run dev
-```
-
-Hapni adresën që shfaq Vite në terminal. Backend-i duhet të jetë aktiv për faqet që marrin të dhëna.
-
-## Testimi
-
-Nga `backend`
-
-```powershell
-.\mvnw.cmd test
-```
-
-Nga `frontend`
-
-```powershell
-npm run build
-npm run lint
-```
-
-Testi i nisjes së backend-it kërkon lidhje funksionale me databazën lokale.
