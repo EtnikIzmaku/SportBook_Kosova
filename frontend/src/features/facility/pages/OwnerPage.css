@@ -229,3 +229,32 @@
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
+
+.status-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 24px;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.status-tabs button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 600 15px var(--font-body);
+}
+
+.status-tabs button:hover {
+  color: var(--blue-deep);
+}
+
+.status-tabs button[aria-pressed="true"] {
+  background: var(--blue-deep);
+  color: var(--white);
+}

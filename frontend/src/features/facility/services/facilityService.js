@@ -10,8 +10,16 @@ export function saveFacility(facilityID, facility) {
     : apiRequest('/api/facilities', { method: 'POST', body: facility })
 }
 
+export function getFacilities(status) {
+  return apiRequest(`/api/facilities?status=${status}`)
+}
+
 export function getPendingFacilities() {
-  return apiRequest('/api/facilities?status=PENDING')
+  return getFacilities('PENDING')
+}
+
+export function deactivateFacility(facilityID) {
+  return apiRequest(`/api/facilities/${facilityID}/status`, { method: 'PUT', body: { status: 'INACTIVE' } })
 }
 
 export function reviewFacility(facilityID, approved) {

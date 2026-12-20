@@ -1,44 +1,70 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { getPendingFacilities, reviewFacility } from '../services/facilityService.js'
+import { deactivateFacility, getFacilities, reviewFacility } from '../services/facilityService.js'
 import './HomePage.css'
 import './OwnerPage.css'
 
+const tabs = [
+  { status: 'PENDING', label: 'Në pritje', empty: 'Nuk ka objekte që presin miratim.' },
+  { status: 'APPROVED', label: 'Të miratuara', empty: 'Nuk ka objekte të miratuara.' },
+  { status: 'INACTIVE', label: 'Të çaktivizuara', empty: 'Nuk ka objekte të çaktivizuara.' },
+  { status: 'REJECTED', label: 'Të refuzuara', empty: 'Nuk ka objekte të refuzuara.' },
+]
+
 export default function FacilityApprovalPage() {
-  const [facilities, setFacilities] = useState(null)
+  const [tab, setTab] = useState(tabs[0])
+  const [data, setData] = useState({ status: null, list: [] })
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const loaded = data.status === tab.status
 
   useEffect(() => {
-    getPendingFacilities()
-      .then(setFacilities)
-      .catch((e) => setError(e.message))
-  }, [])
+    let active = true
+    getFacilities(tab.status)
+      .then((list) => { if (active) setData({ status: tab.status, list }) })
+      .catch((e) => { if (active) setError(e.message) })
+    return () => { active = false }
+  }, [tab])
 
-  const decide = (facility, approved) => {
+  const openTab = (next) => {
+    setTab(next)
     setError('')
     setNotice('')
-    reviewFacility(facility.facilityID, approved)
+  }
+
+  const run = (request, facility, message) => {
+    setError('')
+    setNotice('')
+    request
       .then(() => {
-        setFacilities(facilities.filter((f) => f.facilityID !== facility.facilityID))
-        setNotice(approved
-          ? `Objekti „${facility.name}" u miratua dhe tani shfaqet në kërkim.`
-          : `Objekti „${facility.name}" u refuzua.`)
+        setData({ status: tab.status, list: data.list.filter((f) => f.facilityID !== facility.facilityID) })
+        setNotice(message)
       })
       .catch((err) => setError(err.message))
   }
+
+  const approve = (f) => run(reviewFacility(f.facilityID, true), f, `Objekti „${f.name}" u miratua dhe tani shfaqet në kërkim.`)
+  const reject = (f) => run(reviewFacility(f.facilityID, false), f, `Objekti „${f.name}" u refuzua.`)
+  const deactivate = (f) => run(deactivateFacility(f.facilityID), f, `Objekti „${f.name}" u çaktivizua dhe nuk shfaqet më në kërkim.`)
 
   return (
     <div className="home">
       <main className="owner">
         <Link className="back-link" to="/admin/dashboard">Kthehu te dashboard-i</Link>
         <h1>Miratimi i objekteve</h1>
-        <p className="owner-text">Objektet e reja shfaqen në kërkim vetëm pasi t'i miratosh.</p>
+        <p className="owner-text">Mirato objektet e reja dhe menaxho ato që janë miratuar më parë.</p>
+        <div className="status-tabs" role="group" aria-label="Statusi i objekteve">
+          {tabs.map((t) => (
+            <button key={t.status} type="button" aria-pressed={t.status === tab.status} onClick={() => openTab(t)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
         {error && <p className="court-empty" role="alert">{error}</p>}
         {notice && <p className="court-empty" role="status">{notice}</p>}
-        {!facilities && !error && <p className="owner-text">Duke ngarkuar objektet</p>}
-        {facilities?.length === 0 && <p className="court-empty">Nuk ka objekte që presin miratim.</p>}
-        {facilities?.length > 0 && (
+        {!loaded && !error && <p className="owner-text">Duke ngarkuar objektet</p>}
+        {loaded && data.list.length === 0 && <p className="court-empty">{tab.empty}</p>}
+        {loaded && data.list.length > 0 && (
           <table className="owner-table">
             <thead>
               <tr>
@@ -50,15 +76,20 @@ export default function FacilityApprovalPage() {
               </tr>
             </thead>
             <tbody>
-              {facilities.map((f) => (
+              {data.list.map((f) => (
                 <tr key={f.facilityID}>
                   <th scope="row">{f.name}</th>
                   <td>{f.city}</td>
                   <td>{f.address}</td>
                   <td>{f.description || 'Pa përshkrim'}</td>
                   <td className="row-actions">
-                    <button className="button" type="button" onClick={() => decide(f, true)}>Mirato</button>
-                    <button className="button-plain" type="button" onClick={() => decide(f, false)}>Refuzo</button>
+                    {tab.status === 'PENDING' && <>
+                      <button className="button" type="button" onClick={() => approve(f)}>Mirato</button>
+                      <button className="button-plain" type="button" onClick={() => reject(f)}>Refuzo</button>
+                    </>}
+                    {tab.status === 'APPROVED' && (
+                      <button className="button-plain" type="button" onClick={() => deactivate(f)}>Çaktivizo</button>
+                    )}
                   </td>
                 </tr>
               ))}
