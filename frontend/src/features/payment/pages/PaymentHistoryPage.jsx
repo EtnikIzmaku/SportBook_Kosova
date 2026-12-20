@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { getMyPayments, refundPayment } from '../services/paymentService.js'
 import './PaymentHistoryPage.css'
 
@@ -33,37 +33,40 @@ export default function PaymentHistoryPage() {
   const [error, setError] = useState('')
   const [refundError, setRefundError] = useState('')
   const [refundingID, setRefundingID] = useState(null)
-
-  const loadPayments = useCallback(async (signal) => {
-    setLoading(true)
-    setError('')
-    try {
-      const result = await getMyPayments({ signal })
-      if (!signal.aborted) setPayments(Array.isArray(result) ? result : [])
-    } catch (requestError) {
-      if (!signal.aborted) setError(requestError.message || 'Historiku i pagesave nuk u ngarkua.')
-    } finally {
-      if (!signal.aborted) setLoading(false)
-    }
-  }, [])
+  const [confirmingID, setConfirmingID] = useState(null)
+  const [refundMessage, setRefundMessage] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
-    loadPayments(controller.signal)
+    getMyPayments({ signal: controller.signal })
+      .then((result) => {
+        if (!controller.signal.aborted) setPayments(Array.isArray(result) ? result : [])
+      })
+      .catch((requestError) => {
+        if (!controller.signal.aborted) setError(requestError.message || 'Historiku i pagesave nuk u ngarkua.')
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
     return () => controller.abort()
-  }, [loadPayments])
+  }, [])
 
   async function handleRefund(payment) {
     const amount = refundableBalance(payment)
     if (amount <= 0) return
 
     setRefundError('')
+    setRefundMessage('')
     setRefundingID(payment.paymentID)
     try {
       const updatedPayment = await refundPayment(payment.paymentID, amount)
       setPayments((current) => current.map((item) => (
         item.paymentID === updatedPayment.paymentID ? updatedPayment : item
       )))
+      setConfirmingID(null)
+      setRefundMessage(updatedPayment.status === 'REFUNDED'
+        ? 'Rimbursimi u krye dhe rezervimi u anulua.'
+        : 'Rimbursimi u krye.')
     } catch (requestError) {
       setRefundError(requestError.message || 'Rimbursimi nuk u krye.')
     } finally {
@@ -85,6 +88,7 @@ export default function PaymentHistoryPage() {
         <p className="payment-history-message">Nuk ke ende pagesa.</p>
       )}
       {refundError && <p className="payment-history-error" role="alert">{refundError}</p>}
+      {refundMessage && <p className="payment-history-message" role="status">{refundMessage}</p>}
 
       {!loading && !error && payments.length > 0 && (
         <ul className="payment-history-list">
@@ -106,11 +110,25 @@ export default function PaymentHistoryPage() {
                   <div><dt>Metoda</dt><dd>{payment.method}</dd></div>
                   <div><dt>Data</dt><dd>{formatDate(payment.createdAt)}</dd></div>
                 </dl>
-                {canRefund && (
+                {canRefund && confirmingID === payment.paymentID ? (
+                  <div>
+                    <p>Rimbursimi i plotë do ta anulojë rezervimin. A dëshiron të vazhdosh?</p>
+                    <button className="payment-refund-button" type="button"
+                      disabled={refundingID !== null} onClick={() => handleRefund(payment)}>
+                      {refundingID === payment.paymentID ? 'Duke rimbursuar…' : 'Konfirmo rimbursimin'}
+                    </button>
+                    <button type="button" disabled={refundingID !== null}
+                      onClick={() => setConfirmingID(null)}>Kthehu</button>
+                  </div>
+                ) : canRefund && (
                   <button
                     className="payment-refund-button"
                     type="button"
-                    onClick={() => handleRefund(payment)}
+                    onClick={() => {
+                      setRefundError('')
+                      setRefundMessage('')
+                      setConfirmingID(payment.paymentID)
+                    }}
                     disabled={refundingID !== null}
                   >
                     {refundingID === payment.paymentID ? 'Duke kërkuar…' : `Kërko rimbursim (${formatPrice(refundableBalance(payment), payment.currency)})`}

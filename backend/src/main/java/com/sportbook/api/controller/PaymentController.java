@@ -6,6 +6,7 @@ import com.sportbook.service.BookingService;
 import com.sportbook.domain.Payment;
 import com.sportbook.domain.Quote;
 import com.sportbook.service.PaymentService;
+import com.sportbook.service.RefundCancellationService;
 import com.sportbook.service.QuoteService;
 import com.sportbook.common.security.CurrentUser;
 import com.sportbook.api.dto.PaymentRequest;
@@ -31,18 +32,20 @@ import org.springframework.web.server.ResponseStatusException;
 public class PaymentController {
 
     private final PaymentService paymentService;
+    private final RefundCancellationService refundCancellationService;
     private final BookingService bookingService;
     private final QuoteService quoteService;
     private final CurrentUser currentUser;
     private final long pendingTimeoutMillis;
 
-    public PaymentController(PaymentService paymentService, BookingService bookingService,
+    public PaymentController(PaymentService paymentService, RefundCancellationService refundCancellationService, BookingService bookingService,
                              QuoteService quoteService, CurrentUser currentUser,
                              @Value("${app.booking.pending-timeout-ms:900000}") long pendingTimeoutMillis) {
         if (pendingTimeoutMillis <= 0) {
             throw new IllegalArgumentException("Booking pending timeout must be positive");
         }
         this.paymentService = paymentService;
+        this.refundCancellationService = refundCancellationService;
         this.bookingService = bookingService;
         this.quoteService = quoteService;
         this.currentUser = currentUser;
@@ -86,7 +89,7 @@ public class PaymentController {
 
     @PostMapping("/{paymentID}/refunds")
     public PaymentResponse refund(@PathVariable int paymentID, @Valid @RequestBody RefundRequest request) {
-        return PaymentResponse.from(paymentService.refundPayment(
+        return PaymentResponse.from(refundCancellationService.refund(
                 paymentID, currentUser.getCurrentUser().userID(), request.amount()));
     }
 }

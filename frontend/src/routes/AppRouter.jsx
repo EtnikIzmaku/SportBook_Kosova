@@ -1,4 +1,4 @@
-import { useRoutes } from 'react-router'
+import { Navigate, useRoutes } from 'react-router'
 import LoginPage from '../features/auth/pages/LoginPage.jsx'
 import RegisterPage from '../features/auth/pages/RegisterPage.jsx'
 import AdminUsersPage from '../features/auth/pages/AdminUsersPage.jsx'
@@ -47,7 +47,7 @@ export default function AppRouter() {
     { path: '/', element: <HomePage /> },
     { path: '/login', element: <LoginPage /> },
     { path: '/register', element: <RegisterPage /> },
-    { path: '/unauthorized', element: <RoutePlaceholder title="Nuk ke qasje në këtë faqe" /> },
+    { path: '/unauthorized', element: <Navigate to="/" replace /> },
     { path: '*', element: <RoutePlaceholder title="Faqja nuk u gjet" /> },
   ])
 
