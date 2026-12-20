@@ -2,24 +2,58 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  padding: 24px;
-  border: 1px solid #d5dae4;
-  border-radius: 12px;
+  gap: 10px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
   background: #fff;
-  box-shadow: 0 3px 12px rgb(20 42 98 / 5%);
+  box-shadow: 0 4px 14px rgb(24 55 46 / 4%);
+  scroll-margin-top: 96px;
 }
-.dashboard-card h2 { margin: 0; color: #142a62; font-weight: 700; }
-.dashboard-card > p { color: #485572; }
-.dashboard-card-details { width: 100%; margin-top: auto; font-size: .9rem; }
+.dashboard-card-heading { display: flex; align-items: center; gap: 12px; }
+.dashboard-card-icon { width: 42px; height: 42px; border-radius: 13px; }
+.dashboard-card h3 { color: var(--blue-deep); font-size: 19px; font-weight: 720; }
+.dashboard-card > p { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.dashboard-card-details {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+}
+.dashboard-card-details p {
+  display: inline-flex;
+  margin: 0 6px 4px 0;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #edf5eb;
+  color: #245c42;
+  font-size: 12px;
+  font-weight: 650;
+}
 .dashboard-card [role="alert"] { color: #a12622; }
+.dashboard-card-details [role="alert"] { background: #fff1ef; }
+.dashboard-card > .dashboard-link:last-child { margin-top: auto; }
 .dashboard-link {
   display: inline-flex;
-  gap: 8px;
   align-items: center;
-  color: #244aa5;
+  gap: 7px;
+  margin-top: 2px;
+  color: var(--blue);
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
 }
 .dashboard-link:hover { text-decoration: underline; }
-.dashboard-link:focus-visible { outline: 3px solid #b58932; outline-offset: 3px; }
+.owner-dashboard-select { display: grid; gap: 6px; margin-bottom: 10px; font-weight: 600; }
+.owner-dashboard-select select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--blue-deep);
+  font: inherit;
+}

@@ -12,7 +12,7 @@ export default function ModerationDashboardCard() {
     return () => { active = false }
   }, [])
   return (
-    <DashboardCard title="Moderimi i vlerësimeve" description="Shqyrto vlerësimet dhe raportimet në pritje."
+    <DashboardCard icon="review" title="Moderimi i vlerësimeve" description="Shqyrto vlerësimet dhe raportimet në pritje."
       to="/admin/reviews" action="Hap moderimin">
       {!queues ? <p>Duke ngarkuar…</p> : <>
         {queues.reviews.status === 'fulfilled'

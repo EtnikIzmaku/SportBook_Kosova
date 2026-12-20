@@ -3,8 +3,8 @@
   min-height: 100vh;
   place-items: center;
   padding: 32px 20px;
-  background: var(--paper, #f3f5f9);
-  color: var(--blue-deep, #142a62);
+  background: var(--paper, var(--paper));
+  color: var(--blue-deep, var(--blue-deep));
   font-family: var(--font-body, system-ui, sans-serif);
 }
 
@@ -19,21 +19,21 @@
 
 .payment-eyebrow {
   margin: 0 0 8px;
-  color: var(--blue, #244aa5);
+  color: var(--blue, var(--blue));
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+
 }
 
 .payment-card h1,
 .payment-summary h2 {
   margin: 0;
-  color: var(--blue, #244aa5);
+  color: var(--blue, var(--blue));
   font-family: var(--font-display, system-ui, sans-serif);
   font-weight: 800;
   line-height: 1.1;
-  text-transform: uppercase;
+
 }
 
 .payment-card h1 {
@@ -44,7 +44,7 @@
   margin-top: 28px;
   padding: 20px;
   border-left: 4px solid var(--gold, #d0a650);
-  background: var(--paper, #f3f5f9);
+  background: var(--paper, var(--paper));
 }
 
 .payment-summary h2 {
@@ -68,12 +68,12 @@
   align-items: flex-start;
   gap: 10px;
   margin: 16px 0;
-  color: var(--muted, #566078);
+  color: var(--muted, var(--muted));
 }
 
 .payment-failure-option input {
   margin-top: 4px;
-  accent-color: var(--blue, #244aa5);
+  accent-color: var(--blue, var(--blue));
 }
 
 .payment-button {
@@ -82,14 +82,14 @@
   padding: 14px 20px;
   border: 0;
   border-radius: 4px;
-  background: var(--blue, #244aa5);
+  background: var(--blue, var(--blue));
   color: var(--white, #fff);
   font: 700 18px/1.2 var(--font-body, system-ui, sans-serif);
   cursor: pointer;
 }
 
 .payment-button:hover:not(:disabled) {
-  background: var(--blue-deep, #142a62);
+  background: var(--blue-deep, var(--blue-deep));
 }
 
 .payment-button:disabled {

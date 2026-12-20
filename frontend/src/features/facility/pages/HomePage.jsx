@@ -35,11 +35,14 @@ export default function HomePage() {
       <main>
         <HeroSlider />
         <section id="search" className="home-search">
-          <h2>Gjej fushën</h2>
+          <h2>Kërko një fushë</h2>
           <p>Zgjidh qytetin dhe sportin për të parë fushat e lira.</p>
           <SearchBar onSearch={search} loading={loading} />
           {error && <p className="court-empty" role="alert">Kërkimi nuk u krye: {error}</p>}
-          {courts && <CourtList courts={courts} />}
+          {courts && <>
+            <p className="search-result-count" role="status">{courts.length} rezultate</p>
+            <CourtList courts={courts} />
+          </>}
         </section>
       </main>
     </div>

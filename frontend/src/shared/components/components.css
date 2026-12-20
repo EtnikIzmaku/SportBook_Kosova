@@ -11,14 +11,14 @@
   font-weight: 600;
   cursor: pointer;
 }
-.sb-button--primary { background: #244aa5; color: #fff; }
-.sb-button--secondary { background: #fff; color: #244aa5; border-color: #244aa5; }
+.sb-button--primary { background: var(--blue); color: #fff; }
+.sb-button--secondary { background: #fff; color: var(--blue); border-color: var(--blue); }
 .sb-button--danger { background: #b42318; color: #fff; }
 .sb-button:not(:disabled):hover { filter: brightness(0.92); }
 .sb-button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .sb-field { display: grid; gap: 6px; }
-.sb-field-label { color: #142a62; font-weight: 600; }
+.sb-field-label { color: var(--blue-deep); font-weight: 600; }
 .sb-input {
   box-sizing: border-box;
   width: 100%;
@@ -27,34 +27,34 @@
   border: 1px solid #aab4c5;
   border-radius: 7px;
   background: #fff;
-  color: #142a62;
+  color: var(--blue-deep);
   font: inherit;
 }
 .sb-input--error { border-color: #b42318; }
-.sb-input:disabled { background: #f3f5f9; }
+.sb-input:disabled { background: var(--paper); }
 .sb-field-error { color: #b42318; font-size: 0.875rem; }
-.sb-field-hint { color: #566078; font-size: 0.875rem; }
+.sb-field-hint { color: var(--muted); font-size: 0.875rem; }
 .sb-button:focus-visible, .sb-input:focus-visible {
-  outline: 2px solid #244aa5;
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 
 .sb-card {
   padding: 20px;
-  border: 1px solid #d5dae4;
+  border: 1px solid var(--rule);
   border-radius: 10px;
   background: #fff;
-  color: #142a62;
+  color: var(--blue-deep);
   box-shadow: 0 2px 8px rgb(20 42 98 / 6%);
 }
 .sb-card-title { margin: 0 0 12px; font-size: 1.25rem; font-weight: 700; }
 
-.sb-loader { display: flex; align-items: center; gap: 10px; color: #244aa5; }
+.sb-loader { display: flex; align-items: center; gap: 10px; color: var(--blue); }
 .sb-loader-spinner {
   width: 20px;
   height: 20px;
-  border: 3px solid #d5dae4;
-  border-top-color: #244aa5;
+  border: 3px solid var(--rule);
+  border-top-color: var(--blue);
   border-radius: 50%;
   animation: sb-loader-spin 0.8s linear infinite;
 }

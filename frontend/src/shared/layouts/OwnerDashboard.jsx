@@ -3,23 +3,25 @@ import FacilityDashboardCards from '../../features/facility/components/FacilityD
 import BookingDashboardCard from '../../features/booking/components/BookingDashboardCard.jsx'
 import PriceDashboardCard from '../../features/payment/components/PriceDashboardCard.jsx'
 import ReviewDashboardCard from '../../features/review/components/ReviewDashboardCard.jsx'
-import './OwnerDashboard.css'
+import DashboardWorkspace from './DashboardWorkspace.jsx'
+
+const navigation = [
+  { label: 'Objektet dhe fushat', to: '/owner/facilities', icon: 'building' },
+  { label: 'Orari', to: '#owner-schedule', icon: 'calendar', anchor: true },
+  { label: 'Rezervimet', to: '/owner/bookings', icon: 'booking' },
+  { label: 'Çmimet', to: '/owner/price-rules', icon: 'price' },
+  { label: 'Vlerësimet', to: '/owner/reviews', icon: 'review' },
+]
 
 export default function OwnerDashboard() {
   const data = useOwnerFacilities()
   return (
-    <main className="owner-dashboard">
-      <header className="owner-dashboard-header">
-        <p className="owner-dashboard-eyebrow">SportBook Kosova</p>
-        <h1>Dashboard-i i Pronarit</h1>
-        <p>Menaxho objektet, fushat dhe aktivitetin e tyre nga një vend.</p>
-      </header>
-      <section className="owner-dashboard-grid" aria-label="Modulet e Pronarit">
+    <DashboardWorkspace role="Owner" title="Dashboard-i i Pronarit" home="/owner/dashboard" navigation={navigation}
+      description="Menaxho objektet, fushat dhe aktivitetin e tyre nga një vend.">
         <FacilityDashboardCards {...data} />
         <BookingDashboardCard />
         <PriceDashboardCard courts={data.courts} loading={data.loading} error={data.error || data.courtsError} />
         <ReviewDashboardCard facilities={data.facilities} loading={data.loading} error={data.error} />
-      </section>
-    </main>
+    </DashboardWorkspace>
   )
 }

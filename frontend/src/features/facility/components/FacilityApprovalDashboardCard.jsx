@@ -12,7 +12,7 @@ export default function FacilityApprovalDashboardCard() {
     return () => { active = false }
   }, [])
   return (
-    <DashboardCard title="Miratimi i objekteve" description="Shqyrto objektet e reja dhe vendos për miratimin e tyre."
+    <DashboardCard icon="approval" title="Miratimi i objekteve" description="Shqyrto objektet e reja dhe vendos për miratimin e tyre."
       to="/admin/facilities" action="Shqyrto objektet">
       {result?.error ? <p role="alert">{result.error}</p> : <p>{result ? `${result.count} në pritje` : 'Duke ngarkuar…'}</p>}
     </DashboardCard>

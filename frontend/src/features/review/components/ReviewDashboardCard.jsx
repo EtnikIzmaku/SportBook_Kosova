@@ -14,7 +14,7 @@ export default function ReviewDashboardCard({ facilities, loading, error }) {
     return () => { active = false }
   }, [facilities, loading, error])
   return (
-    <DashboardCard title="Vlerësimet" description="Lexo vlerësimet e klientëve dhe shkruaj përgjigje."
+    <DashboardCard icon="review" title="Vlerësimet" description="Lexo vlerësimet e klientëve dhe shkruaj përgjigje."
       to="/owner/reviews" action="Përgjigju vlerësimeve">
       {error || result?.error ? <p role="alert">{error || result.error}</p>
         : <p>{loading || !result ? 'Duke ngarkuar…' : `${result.count} pa përgjigje`}</p>}

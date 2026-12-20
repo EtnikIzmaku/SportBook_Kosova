@@ -1,7 +1,6 @@
 import '../../facility/pages/HomePage.css'
 import './AuthLayout.css'
-
-const stadium = 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Fadil_Vokrri_Stadium_2024.jpg/1920px-Fadil_Vokrri_Stadium_2024.jpg'
+import stadium from '../../../assets/football-stadium.jpg'
 
 export default function AuthLayout({ title, text, children }) {
   return (

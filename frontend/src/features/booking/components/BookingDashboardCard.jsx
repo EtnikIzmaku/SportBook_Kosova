@@ -12,7 +12,7 @@ export default function BookingDashboardCard() {
     return () => controller.abort()
   }, [])
   return (
-    <DashboardCard title="Rezervimet" description="Shiko rezervimet e fushave dhe filtroji sipas datës."
+    <DashboardCard icon="booking" title="Rezervimet" description="Shiko rezervimet e fushave dhe filtroji sipas datës."
       to="/owner/bookings" action="Shiko rezervimet">
       {result.error ? <p role="alert">{result.error}</p> : <p>{result.loading ? 'Duke ngarkuar…' : `${result.bookings.length} rezervime`}</p>}
     </DashboardCard>

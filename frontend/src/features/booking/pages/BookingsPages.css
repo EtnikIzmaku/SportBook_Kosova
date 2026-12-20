@@ -9,7 +9,7 @@
   margin: 0 0 24px;
   color: var(--blue);
   font: 800 clamp(36px, 6vw, 56px)/1.05 var(--font-display);
-  text-transform: uppercase;
+
 }
 
 .booking-list {
@@ -66,7 +66,7 @@
 .booking-status-pending { background: #fff3cf; color: #765400; }
 .booking-status-confirmed { background: #e5f4e9; color: #20633b; }
 .booking-status-cancelled { background: #fce8e6; color: #9b2c2c; }
-.booking-status-completed { background: #e7edfb; color: #244aa5; }
+.booking-status-completed { background: #e7edfb; color: var(--blue); }
 
 .booking-link,
 .booking-action-link {

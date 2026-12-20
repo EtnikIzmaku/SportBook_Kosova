@@ -7,7 +7,7 @@
   margin: 16px 0 8px;
   color: var(--blue);
   font: 800 clamp(36px, 6vw, 56px)/1.05 var(--font-display);
-  text-transform: uppercase;
+
 }
 
 .admin-users-back,

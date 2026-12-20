@@ -14,7 +14,7 @@ export default function PriceDashboardCard({ courts, loading, error }) {
     return () => { active = false }
   }, [courts, loading, error])
   return (
-    <DashboardCard title="Rregullat e çmimeve" description="Krijo dhe menaxho çmimet sipas fushës dhe orarit."
+    <DashboardCard icon="price" title="Rregullat e çmimeve" description="Krijo dhe menaxho çmimet sipas fushës dhe orarit."
       to="/owner/price-rules" action="Menaxho çmimet">
       {error || result?.error ? <p role="alert">{error || result.error}</p>
         : <p>{loading || !result ? 'Duke ngarkuar…' : `${result.count} rregulla aktive`}</p>}
