@@ -29,6 +29,7 @@ export default function BookingForm({ courtID, courtName, slot }) {
   const [endTime, setEndTime] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [hasPrice, setHasPrice] = useState(false)
 
   const validRange = Boolean(startTime && endTime && startTime >= windowStart
     && endTime <= windowEnd && endTime > startTime)
@@ -45,6 +46,7 @@ export default function BookingForm({ courtID, courtName, slot }) {
       setError('Zgjidh një interval të vlefshëm brenda kohës së lirë.')
       return
     }
+    if (!hasPrice) return
 
     setSubmitting(true)
     try {
@@ -87,6 +89,7 @@ export default function BookingForm({ courtID, courtName, slot }) {
               min={windowStart}
               max={windowEnd}
               onChange={(event) => {
+                setHasPrice(false)
                 setStartTime(event.target.value)
                 if (endTime && event.target.value >= endTime) setEndTime('')
               }}
@@ -100,14 +103,17 @@ export default function BookingForm({ courtID, courtName, slot }) {
               value={endTime}
               min={startTime || windowStart}
               max={windowEnd}
-              onChange={(event) => setEndTime(event.target.value)}
+              onChange={(event) => {
+                setHasPrice(false)
+                setEndTime(event.target.value)
+              }}
               required
             />
           </label>
 
-          <PriceQuote courtID={courtID} start={quoteStart} end={quoteEnd} />
+          <PriceQuote courtID={courtID} start={quoteStart} end={quoteEnd} onPriceChange={setHasPrice} />
           {error && <p className="booking-form-error" role="alert">{error}</p>}
-          <button className="booking-form-submit" type="submit" disabled={submitting || !validRange}>
+          <button className="booking-form-submit" type="submit" disabled={submitting || !validRange || !hasPrice}>
             {submitting ? 'Duke krijuar rezervimin…' : 'Vazhdo te pagesa'}
           </button>
         </form>

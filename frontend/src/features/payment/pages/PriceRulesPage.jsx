@@ -169,14 +169,14 @@ export default function PriceRulesPage() {
                   setShowForm(true)
                   setError('')
                 }}>
-                  Shto rregull
+                  Krijo një çmim
                 </button>
               )}
             </div>
 
             {showForm && (
               <section className="price-rule-editor">
-                <h3>{editingRule ? 'Ndrysho rregullin' : 'Krijo rregull'}</h3>
+                <h3>{editingRule ? 'Ndrysho çmimin' : 'Krijo një çmim'}</h3>
                 <PriceRuleForm
                   key={editingRule?.pRuleID ?? 'new'}
                   courtID={courtID}

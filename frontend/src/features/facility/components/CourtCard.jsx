@@ -8,7 +8,7 @@ export default function CourtCard({ court }) {
       <p className="court-address">{court.address}</p>
       <div className="court-facts">
         {court.currentPrice != null
-          ? <p className="court-price">{court.currentPrice} €<span> / orë</span></p>
+          ? <p className="court-price"><span>nga </span>{court.currentPrice} €<span> / orë</span></p>
           : <p className="court-no-price">Pa çmim ende</p>}
         <div className="court-meta">
           <p>{court.distanceKm.toFixed(1)} km larg</p>

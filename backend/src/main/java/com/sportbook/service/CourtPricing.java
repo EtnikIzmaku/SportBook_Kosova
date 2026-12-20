@@ -6,4 +6,6 @@ import java.math.BigDecimal;
 public interface CourtPricing {
 
     BigDecimal getCurrentPrice(int courtID);
+
+    BigDecimal getStartingPrice(int courtID);
 }

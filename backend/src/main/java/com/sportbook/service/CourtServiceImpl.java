@@ -99,7 +99,7 @@ public class CourtServiceImpl implements CourtService {
                 .map(courtMapper::toModel)
                 .map(court -> new CourtSearchResult(court,
                         distanceStrategy.distance(from, court.getFacility().getLocation()),
-                        courtPricing.getCurrentPrice(court.getCourtID())))
+                        courtPricing.getStartingPrice(court.getCourtID())))
                 .sorted(Comparator.comparingDouble(CourtSearchResult::distanceKm))
                 .toList();
     }

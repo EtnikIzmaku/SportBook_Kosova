@@ -46,7 +46,7 @@ export default function PriceRuleForm({ courtID, rule, saving, onSave, onCancel 
   return (
     <form className="owner-form price-rule-form" onSubmit={submit}>
       <label>
-        Emri i rregullit
+        Emri i çmimit
         <input name="name" maxLength={255} defaultValue={rule?.name ?? ''} required />
       </label>
       <label>
@@ -95,7 +95,7 @@ export default function PriceRuleForm({ courtID, rule, saving, onSave, onCancel 
       </label>
       <div className="price-rule-form-actions">
         <button className="button" type="submit" disabled={saving}>
-          {saving ? 'Duke ruajtur…' : rule ? 'Ruaj ndryshimet' : 'Krijo rregullin'}
+          {saving ? 'Duke ruajtur…' : rule ? 'Ruaj ndryshimet' : 'Krijo çmimin'}
         </button>
         {rule && <button className="button-plain" type="button" onClick={onCancel}>Anulo</button>}
       </div>
