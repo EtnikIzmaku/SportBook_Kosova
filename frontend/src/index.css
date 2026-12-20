@@ -34,3 +34,28 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+main:is(.admin-users-page, .admin-reviews-page, .owner-reviews-page, .bookings-page:has(.owner-bookings-date)) > a:first-child {
+  display: inline-block;
+  margin: 0 0 32px;
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+main:is(.admin-users-page, .admin-reviews-page, .owner-reviews-page, .bookings-page:has(.owner-bookings-date)) > h1 {
+  margin: 0;
+  color: var(--blue);
+  font: 720 clamp(40px, 6vw, 64px)/1.12 var(--font-display);
+  letter-spacing: -.045em;
+}
+
+main:is(.admin-users-page, .admin-reviews-page, .owner-reviews-page, .bookings-page:has(.owner-bookings-date)) > h1 + p {
+  margin: 8px 0 32px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+main.bookings-page:has(.owner-bookings-date) > h1 {
+  margin-bottom: 32px;
+}
