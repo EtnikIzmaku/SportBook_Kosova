@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import football from '../../../assets/football-stadium.jpg'
+import football from '../../../assets/football-pitch.jpg'
 import basketball from '../../../assets/basketball-hero.jpg'
 import tennis from '../../../assets/tennis-court.jpg'
 

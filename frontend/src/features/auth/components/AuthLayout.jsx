@@ -1,6 +1,6 @@
 import '../../facility/pages/HomePage.css'
 import './AuthLayout.css'
-import stadium from '../../../assets/football-stadium.jpg'
+import stadium from '../../../assets/fadil-vokrri-stadium.webp'
 
 export default function AuthLayout({ title, text, children }) {
   return (
