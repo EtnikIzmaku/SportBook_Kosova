@@ -42,6 +42,13 @@ public class PricingController {
         return PriceRuleResponse.from(pricingService.createPriceRule(currentUser.getCurrentUser(), request.toModel()));
     }
 
+    @PostMapping("/price-rules/weekly")
+    @ResponseStatus(HttpStatus.CREATED)
+    public List<PriceRuleResponse> createWeekly(@Valid @RequestBody PriceRuleRequest request) {
+        return pricingService.createWeeklyPriceRules(currentUser.getCurrentUser(), request.toModel())
+                .stream().map(PriceRuleResponse::from).toList();
+    }
+
     @PutMapping("/price-rules/{ruleID}")
     public PriceRuleResponse update(@PathVariable int ruleID, @Valid @RequestBody PriceRuleRequest request) {
         PriceRule changes = request.toModel();

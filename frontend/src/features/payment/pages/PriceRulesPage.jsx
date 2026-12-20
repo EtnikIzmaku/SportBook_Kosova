@@ -6,6 +6,7 @@ import PriceRuleForm from '../components/PriceRuleForm.jsx'
 import {
   activatePriceRule,
   createPriceRule,
+  createWeeklyPriceRules,
   deactivatePriceRule,
   getPriceRules,
   updatePriceRule,
@@ -52,7 +53,10 @@ export default function PriceRulesPage() {
         if (!active) return
         const ownedCourts = courtLists.flat()
         setCourts(ownedCourts)
-        if (ownedCourts.length > 0) setCourtID(String(ownedCourts[0].courtID))
+        if (ownedCourts.length > 0) {
+          setLoadingRules(true)
+          setCourtID(String(ownedCourts[0].courtID))
+        }
       })
       .catch((requestError) => {
         if (active) setError(requestError.message || 'Fushat e tua nuk u ngarkuan.')
@@ -66,13 +70,7 @@ export default function PriceRulesPage() {
 
   useEffect(() => {
     let active = true
-    if (!courtID) {
-      setRules([])
-      return () => { active = false }
-    }
-
-    setLoadingRules(true)
-    setError('')
+    if (!courtID) return () => { active = false }
     getPriceRules(courtID)
       .then((result) => {
         if (active) setRules(Array.isArray(result) ? result : [])
@@ -87,7 +85,7 @@ export default function PriceRulesPage() {
     return () => { active = false }
   }, [courtID])
 
-  async function saveRule(ruleData) {
+  async function saveRule(ruleData, weekly = false) {
     setError('')
     setNotice('')
     setSaving(true)
@@ -96,6 +94,10 @@ export default function PriceRulesPage() {
         const updated = await updatePriceRule(editingRule.pRuleID, ruleData)
         setRules((current) => current.map((rule) => rule.pRuleID === updated.pRuleID ? updated : rule))
         setNotice('Rregulli i çmimit u ndryshua.')
+      } else if (weekly) {
+        const created = await createWeeklyPriceRules(ruleData)
+        setRules((current) => [...current, ...created].sort((a, b) => a.pricePerHour - b.pricePerHour))
+        setNotice('Çmimi u krijua për të gjitha ditët e javës.')
       } else {
         const created = await createPriceRule(ruleData)
         setRules((current) => [...current, created].sort((a, b) => a.pricePerHour - b.pricePerHour))
@@ -104,7 +106,9 @@ export default function PriceRulesPage() {
       setEditingRule(null)
       setShowForm(false)
     } catch (requestError) {
-      setError(requestError.message || 'Rregulli nuk u ruajt.')
+      setError(requestError.message?.includes('Active price rules cannot overlap')
+        ? 'Ky orar përputhet me një çmim aktiv. Çaktivizo ose ndrysho çmimin ekzistues dhe provo përsëri.'
+        : requestError.message || 'Rregulli nuk u ruajt.')
     } finally {
       setSaving(false)
     }
@@ -149,6 +153,8 @@ export default function PriceRulesPage() {
               Zgjidh fushën
               <select value={courtID} onChange={(event) => {
                 setCourtID(event.target.value)
+                setLoadingRules(true)
+                setError('')
                 setShowForm(false)
                 setEditingRule(null)
                 setNotice('')

@@ -8,6 +8,8 @@ public interface PricingService {
 
     PriceRule createPriceRule(User actor, PriceRule rule);
 
+    List<PriceRule> createWeeklyPriceRules(User actor, PriceRule rule);
+
     PriceRule updatePriceRule(User actor, int ruleID, PriceRule changes);
 
     PriceRule activatePriceRule(User actor, int ruleID);

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 const days = [
   ['MONDAY', 'E hënë'],
   ['TUESDAY', 'E martë'],
@@ -26,21 +28,25 @@ function defaultValidTo() {
 }
 
 export default function PriceRuleForm({ courtID, rule, saving, onSave, onCancel }) {
+  const [day, setDay] = useState(rule?.dayOfWeek ?? 'MONDAY')
+  const [allDay, setAllDay] = useState(true)
+  const weekly = day === 'ALL_DAYS'
+
   function submit(event) {
     event.preventDefault()
     const values = Object.fromEntries(new FormData(event.currentTarget))
     onSave({
       courtID: Number(courtID),
       name: values.name.trim(),
-      dayOfWeek: values.dayOfWeek,
-      startTime: values.startTime,
-      endTime: values.endTime,
+      dayOfWeek: weekly ? 'MONDAY' : day,
+      startTime: weekly && allDay ? '00:00:00' : values.startTime,
+      endTime: weekly && allDay ? '23:59:59' : values.endTime,
       pricePerHour: Number(values.pricePerHour),
       currency: values.currency,
       validFrom: values.validFrom,
       validTo: values.validTo,
       active: values.active === 'on',
-    })
+    }, weekly)
   }
 
   return (
@@ -51,20 +57,32 @@ export default function PriceRuleForm({ courtID, rule, saving, onSave, onCancel 
       </label>
       <label>
         Dita e javës
-        <select name="dayOfWeek" defaultValue={rule?.dayOfWeek ?? 'MONDAY'} required>
+        <select name="dayOfWeek" value={day} onChange={(event) => setDay(event.target.value)} required>
+          {!rule && <option value="ALL_DAYS">E hënë – E diel (të gjitha ditët)</option>}
           {days.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </label>
-      <div className="form-row">
+      {weekly && (
+        <>
+          <label className="check">
+            <input type="checkbox" checked={allDay} onChange={(event) => setAllDay(event.target.checked)} />
+            Tërë ditën
+          </label>
+          <small>Çmimi krijohet për secilën nga shtatë ditët.</small>
+        </>
+      )}
+      {weekly && allDay ? <small>Orari 00:00–23:59, çdo ditë.</small> : <div className="form-row">
         <label>
           Ora e fillimit
-          <input name="startTime" type="time" defaultValue={rule?.startTime?.slice(0, 5) ?? '09:00'} required />
+          <input name="startTime" type="time" defaultValue={rule?.startTime?.slice(0, 5) ?? '09:00'}
+            disabled={weekly && allDay} required />
         </label>
         <label>
           Ora e përfundimit
-          <input name="endTime" type="time" defaultValue={rule?.endTime?.slice(0, 5) ?? '10:00'} required />
+          <input name="endTime" type="time" defaultValue={rule?.endTime?.slice(0, 5) ?? '10:00'}
+            disabled={weekly && allDay} required />
         </label>
-      </div>
+      </div>}
       <div className="form-row">
         <label>
           Çmimi për orë

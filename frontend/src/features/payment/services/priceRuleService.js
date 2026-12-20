@@ -9,6 +9,10 @@ export function createPriceRule(rule) {
   return apiRequest('/api/payment/price-rules', { method: 'POST', body: rule })
 }
 
+export function createWeeklyPriceRules(rule) {
+  return apiRequest('/api/payment/price-rules/weekly', { method: 'POST', body: rule })
+}
+
 export function updatePriceRule(ruleID, rule) {
   return apiRequest(`/api/payment/price-rules/${encodeURIComponent(ruleID)}`, {
     method: 'PUT',

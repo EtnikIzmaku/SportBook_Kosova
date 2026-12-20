@@ -7,6 +7,8 @@ import com.sportbook.repository.PriceRuleEntity;
 import com.sportbook.repository.PriceRuleMapper;
 import com.sportbook.repository.PriceRuleRepository;
 import com.sportbook.common.security.User;
+import java.time.DayOfWeek;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,6 +38,17 @@ public class PricingServiceImpl implements PricingService {
             requireNoOverlap(rule, null);
         }
         return priceRuleMapper.toDomain(priceRuleRepository.save(priceRuleMapper.toEntity(rule)));
+    }
+
+    @Override
+    @Transactional
+    public List<PriceRule> createWeeklyPriceRules(User actor, PriceRule rule) {
+        List<PriceRule> created = new ArrayList<>();
+        for (DayOfWeek day : DayOfWeek.values()) {
+            rule.setDayOfWeek(day);
+            created.add(createPriceRule(actor, rule));
+        }
+        return created;
     }
 
     @Override
